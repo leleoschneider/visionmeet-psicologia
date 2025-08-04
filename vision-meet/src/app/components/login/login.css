@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 100vw;
+  background-color: #f0f2f5;
+}
+
+.login-container {
+  display: flex;
+  height: 100%;
+}
+
+.image-panel {
+  flex: 1;
+  background-image: url('/assets/images/homemsorriso.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.form-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.form-content {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-container {
+  margin-bottom: 30px;
+}
+
+.logo-container img {
+  max-width: 180px;
+}
+
+.login-card {
+  width: 100%;
+  padding: 20px; 
+}
+
+.mat-card-header {
+  justify-content: center;
+}
+
+.mat-card-title {
+  font-size: 28px !important;
+  color: #0b204c;
+  font-weight: 700 !important; 
+  letter-spacing: 1px;
+}
+
+mat-card-content form {
+  display: flex;
+  flex-direction: column;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-top: 10px;
+}
+
+mat-form-field .mat-label {
+  font-weight: 500; 
+}
+
+.btn-login {
+   width: 100%;
+  padding: 18px 0 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  margin-top: 20px;
+  background-color: #0b204c !important;
+}
+
+.forgot-link {
+  margin-top: 4px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.signup-link {
+  margin-top: 25px;
+  font-size: 14px;
+  color: #333;
+  text-align: center;
+}
+
+.forgot-link a, .signup-link a {
+  color: #4a5a9c;
+  text-decoration: none;
+  font-weight: 500; 
+}
+
+.forgot-link a:hover, .signup-link a:hover {
+  text-decoration: underline;
+}
