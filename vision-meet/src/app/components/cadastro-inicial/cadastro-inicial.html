@@ -1,0 +1,75 @@
+<div class="cadastro-container">
+    <div class="image-panel"></div>
+    <div class="form-panel">
+        <mat-card class="card-cadastro" appearance="outlined">
+            <mat-card-header>
+                <mat-card-title>Cadastre-se</mat-card-title>
+                <mat-card-subtitle>Preencha os campos e crie seu perfil</mat-card-subtitle>
+                <mat-divider></mat-divider>
+            </mat-card-header>
+            <mat-card-content>
+                <form>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Nome</mat-label>
+                        <input matInput type="text" placeholder="Nome Completo">
+                    </mat-form-field>
+                    <div class="box"> //flexDirection= "collumn;
+                        <div class="mini-box"> //flexDirection= "row";
+                            <mat-form-field appearance="outline">
+                                <mat-label>CPF</mat-label>
+                                <input matInput type="text" placeholder="Seu CPF">
+                            </mat-form-field>
+                            <mat-form-field appearance="outline">
+                                <mat-label>Data de Nascimento</mat-label>
+                                <input matInput type="date" placeholder="dd/mm/yyyy">
+                            </mat-form-field>
+                        </div>
+                        <div class="mini-box"> //flexDirection= "row";
+                            <mat-form-field appearance="outline">
+                                <mat-label>Telefone</mat-label>
+                                <input matInput type="tel" placeholder="(00) 00 - 00000.0000">
+                            </mat-form-field>
+                            <mat-form-field appearance="outline">
+                                <mat-label>Gênero</mat-label>
+                                <select matNativeControl required>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="feminino">Feminino</option>
+                                    <option value="outros">Outros</option>
+                                    <option value="prefiro não informar">Prefiro Não Informar</option>
+                                </select>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Email</mat-label>
+                        <input matInput type="email" placeholder="Email">
+                    </mat-form-field>
+                    <div class="mini-box"> //flexDirection= "row";
+                        <mat-form-field appearance="outline">
+                            <mat-label>Senha</mat-label>
+                            <input matInput type="password" placeholder="Sua Senha">
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Confirmar Senha</mat-label>
+                            <input matInput type="password" placeholder="Sua Senha">
+                        </mat-form-field>
+                    </div>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Como nos Conheceu?</mat-label>
+                        <select matNativeControl required>
+                            <option value="redes sociais">Redes Sociais</option>
+                            <option value="notícias">Notícias</option>
+                            <option value="amigos ou familiares">Amigos ou Familiares</option>
+                            <option value="anuncios">Anuncios</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </mat-form-field>
+                    <button mat-raised-button color="primary" class="btn-proximo" type="submit">Próximo</button>
+                    <p class="signup-link">Já possui uma conta? <br>
+                        <a routerLink="/LoginComponent">Entrar</a>
+                    </p>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
