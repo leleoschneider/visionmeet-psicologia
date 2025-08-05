@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 100vw;
+  background-color: #f0f2f5;
+  font-family: 'Roboto', sans-serif;
+}
+
+.page-container {
+  display: flex;
+  height: 100%;
+}
+
+
+.image-panel {
+  flex: 0 0 40%;
+  background-image: url('/assets/images/register-background.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.content-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.profile-content {
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0b204c;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #6c757d;
+  margin-bottom: 40px;
+}
+
+.profiles-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.profile-card {
+  width: 250px;
+  padding: 40px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease-in-out;
+}
+
+.profile-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.profile-card h2 {
+  font-size: 22px;
+  font-weight: 500;
+  color: #0b204c;
+  margin: 0;
+}
+
+.profile-card hr {
+  width: 50%;
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 15px 0;
+}
+
+.profile-card p {
+  font-size: 14px;
+  color: #333;
+  text-align: center;
+  margin: 0;
+  height: 40px;
+}
+
+.profile-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.profile-card.selected {
+  border-color: #0b204c;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-next {
+  width: 100%;
+  max-width: 400px;
+  padding: 18px 0 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  background-color: #0b204c !important;
+  color: white;
+}
+
+.btn-next:disabled {
+  background-color: rgba(0, 0, 0, 0.12) !important;
+  color: rgba(0, 0, 0, 0.26) !important;
+}
+
+.login-link {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #4a5a9c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}

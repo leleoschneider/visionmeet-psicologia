@@ -1,0 +1,44 @@
+<div class="page-container">
+  <div class="image-panel"></div>
+  <div class="content-panel">
+    <div class="profile-content">
+      <h1>Escolha o seu perfil</h1>
+      <p class="subtitle">Escolha a opção que melhor representa a sua atuação na psicologia</p>
+
+      <div class="profiles-container">
+        <mat-card
+          class="profile-card"
+          (click)="selectProfile('psicologo')"
+          [ngClass]="{'selected': selectedProfile === 'psicologo'}">
+          <img src="assets/images/user.png" alt="Ícone de Psicólogo">
+          <h2>Psicólogo</h2>
+          <hr>
+          <p>Atua como Psicólogo Profissional</p>
+        </mat-card>
+
+        <mat-card
+          class="profile-card"
+          (click)="selectProfile('supervisor')"
+          [ngClass]="{'selected': selectedProfile === 'supervisor'}">
+          <img src="assets/images/supervisor.png" alt="Ícone de Supervisor">
+          <h2>Supervisor</h2>
+          <hr>
+          <p>Supervisor graduado em Psicologia</p>
+        </mat-card>
+      </div>
+
+      <button
+        mat-raised-button
+        class="btn-next"
+        [disabled]="!selectedProfile"
+        (click)="nextStep()">
+        Próximo
+      </button>
+
+      <p class="login-link">
+        Já possui uma conta? <a routerLink="/">Entrar</a>
+      </p>
+
+    </div>
+  </div>
+</div>
