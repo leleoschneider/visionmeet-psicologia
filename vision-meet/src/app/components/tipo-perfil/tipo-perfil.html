@@ -26,14 +26,15 @@
           <p>Supervisor graduado em Psicologia</p>
         </mat-card>
       </div>
-
-      <button
-        mat-raised-button
-        class="btn-next"
-        [disabled]="!selectedProfile"
-        (click)="nextStep()">
-        Próximo
-      </button>
+      <a routerLink="/cadastro-inicial">
+        <button
+          mat-raised-button
+          class="btn-next"
+          
+          (click)="nextStep()">
+          Próximo
+        </button>
+      </a>
 
       <p class="login-link">
         Já possui uma conta? <a routerLink="/">Entrar</a>

@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login';
 import { TipoPerfilComponent } from './components/tipo-perfil/tipo-perfil';
-import { CadastroComponent } from './components/cadastro-inicial/cadastro-inicial';
+import { CadastroInicialComponent } from './components/cadastro-inicial/cadastro-inicial';
 
 export const routes: Routes = [
   {
@@ -17,8 +17,8 @@ export const routes: Routes = [
   },
 
   {
-    path: 'cadastro',
-    component: CadastroComponent,
+    path: 'cadastro-inicial',
+    component: CadastroInicialComponent,
     title: 'Cadastro'
   },
 
