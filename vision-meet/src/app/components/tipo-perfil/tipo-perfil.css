@@ -13,10 +13,12 @@
 
 
 .image-panel {
-  flex: 0 0 40%;
-  background-image: url('/assets/images/register-background.jpg');
+  display: flex;
+  background-image: url('/assets/images/tipo-perfil.jpg');
   background-size: cover;
   background-position: center;
+  width: 25%;
+  height: 100%;
 }
 
 .content-panel {
@@ -53,7 +55,7 @@ h1 {
 }
 
 .profile-card {
-  width: 250px;
+  width: 450px;
   padding: 40px 25px;
   display: flex;
   flex-direction: column;
@@ -108,7 +110,9 @@ h1 {
   font-size: 16px !important;
   font-weight: 500 !important;
   background-color: #0b204c !important;
-  color: white;
+  color: white !important;
+  border-radius: 4px;
+
 }
 
 .btn-next:disabled {

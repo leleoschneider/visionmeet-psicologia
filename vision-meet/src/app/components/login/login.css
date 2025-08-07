@@ -82,6 +82,7 @@ mat-form-field .mat-label {
   margin-top: 20px;
   background-color: #0b204c !important;
   color: #fff !important;
+  border-radius: 4px;
 }
 
 .forgot-link {
