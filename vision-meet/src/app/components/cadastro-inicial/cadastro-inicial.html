@@ -37,7 +37,7 @@
         <!-- linha com Telefone e Gênero -->
         <div class="form-row">
           <mat-form-field appearance="outline">
-            <mat-label>Telefone</mat-label>
+            <mat-label>Telefone:</mat-label>
             <input matInput>
           </mat-form-field>
           <mat-form-field appearance="outline">
@@ -53,18 +53,18 @@
 
         <!-- email -->
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Email</mat-label>
+          <mat-label>Email:</mat-label>
           <input matInput type="email">
         </mat-form-field>
         
         <!-- linha com Senha e Confirmação -->
         <div class="form-row">
           <mat-form-field appearance="outline">
-            <mat-label>Senha</mat-label>
+            <mat-label>Senha:</mat-label>
             <input matInput type="password">
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>Confirmação da Senha</mat-label>
+            <mat-label>Confirmação da Senha:</mat-label>
             <input matInput type="password">
           </mat-form-field>
         </div>
@@ -82,11 +82,15 @@
         </mat-form-field>
 
         <!-- botão de ação -->
-        <button mat-flat-button class="botao-proximo">Próximo</button>
+        <a routerLink="/cadastro-complementar">
+          <button mat-flat-button class="botao-proximo">Próximo</button>
+        </a>
+
+
       </form>
 
       <div class="login-link">
-        <p>Já possui uma conta? <a href="#">Entrar</a></p>
+        <p>Já possui uma conta? <a routerLink="''">Entrar</a></p>
       </div>
 
     </div>

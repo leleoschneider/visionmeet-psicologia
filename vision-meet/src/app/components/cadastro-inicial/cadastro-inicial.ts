@@ -6,6 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker'; 
 import { MatNativeDateModule } from '@angular/material/core';      
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro-inicial',
@@ -17,7 +18,8 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatSelectModule,
     MatButtonModule,
     MatDatepickerModule, 
-    MatNativeDateModule  
+    MatNativeDateModule ,
+    RouterLink
   ],
   templateUrl: './cadastro-inicial.html',
   styleUrls: ['./cadastro-inicial.css']
