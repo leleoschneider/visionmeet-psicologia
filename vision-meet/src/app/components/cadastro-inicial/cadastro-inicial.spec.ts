@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CadastroComponent } from './cadastro-inicial';
+import { CadastroInicialComponent } from './cadastro-inicial';
 
 describe('CadastroInicial', () => {
-  let component: CadastroComponent;
-  let fixture: ComponentFixture<CadastroComponent>;
+  let component: CadastroInicialComponent;
+  let fixture: ComponentFixture<CadastroInicialComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CadastroComponent]
+      imports: [CadastroInicialComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CadastroComponent);
+    fixture = TestBed.createComponent(CadastroInicialComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
