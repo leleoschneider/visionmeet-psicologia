@@ -1,4 +1,3 @@
-<p>login works!</p>
 <div class="login-container">
 
   <div class="image-panel"></div>
@@ -6,30 +5,31 @@
   <div class="form-panel">
     <div class="form-content">
       <div class="logo-container">
-        <img src="assets/images/logovisionmeet.png" alt="Vision Meet Logo">
+        <img src="/assets/images/logovisionmeet.png">
       </div>
-
       
       <mat-card class="login-card">
-        <mat-card-header>
-          <mat-card-title>LOGIN</mat-card-title>
-        </mat-card-header>
 
+        <div class="textlogin">
+          <p>  LOGIN </p>
+        </div>
+        
+        <hr>
 
         <!-- campo de entrada input email -->
         <mat-card-content>
           <form>
 
             <mat-form-field appearance="outline">
-              <mat-label>Email</mat-label>
-              <input matInput type="email" placeholder="seuemail@exemplo.com">
+              <mat-label>Email:</mat-label>
+              <input matInput type="email" placeholder="email@gmail.com">
             </mat-form-field>
-            <p class="forgot-link">Esqueci meu <a href="#">email.</a></p>
+            
 
             <mat-form-field appearance="outline">
 
         <!-- campo de entrada input senha  --> 
-        <mat-label>Senha</mat-label>
+        <mat-label>Senha:</mat-label>
          <input matInput [type]="hide ? 'password' : 'text'">
 
        
@@ -49,7 +49,7 @@
           </form>
 
         <p class="signup-link">
-           Não possui uma conta? <a routerLink="/cadastro">Cadastre-se</a>
+          Não possui uma conta? <a routerLink="/tipo-perfil">Cadastre-se</a>
         </p>
         </mat-card-content>
       </mat-card>
