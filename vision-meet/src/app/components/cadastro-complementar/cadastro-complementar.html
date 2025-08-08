@@ -1,80 +1,76 @@
 <div class="cadastro-container">
-
     <!-- coluna da esquerda: imagem -->
-   <div class="image-panel"></div>
+    <div class="image-panel"></div>
 
-  <div class="coluna-formulario">
-    <div class="form-card">
-      <div class="form-header">
-        <h2>Cadastre-se</h2>
-        <p>Preencha os campos e crie seu perfil</p>
-      </div>
+    <!-- coluna da direita: formulário -->
+    <div class="coluna-formulario">
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Cadastre-se</h2>
+                <p>Preencha os campos e crie seu perfil</p>
+                <hr>
+            </div>
 
-      <form>
+            <form>
+                <!-- Linha Teórica -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Linha Teórica</mat-label>
+                    <input matInput>
+                </mat-form-field>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Linha Teórica</mat-label>
-          <input matInput placeholder="Linha Teórica">
-        </mat-form-field>
-        
-        
+                <!-- Outras Abordagens Teóricas -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Outras Abordagens Teóricas (se aplicável)</mat-label>
+                    <mat-select>
+                        <mat-option value="psicanalise">Psicanálise</mat-option>
+                        <mat-option value="behaviorismo">Behaviorismo</mat-option>
+                        <mat-option value="humanismo">Humanismo</mat-option>
+                    </mat-select>
+                </mat-form-field>
 
-        <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Outras Abordagens Teóricas (se aplicável)</mat-label>
-            <mat-select>
-              <mat-option value="psicanalise">Psicanálise</mat-option>
-              <mat-option value="behaviorismo">Behaviorismo</mat-option>
-              <mat-option value="humanismo">Humanismo</mat-option>
-            </mat-select>
-        </mat-form-field>
+                <!-- Linha com CRP e CNPJ -->
+                <div class="form-row">
+                    <mat-form-field appearance="outline">
+                        <mat-label>CRP</mat-label>
+                        <input matInput>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>CNPJ (Opcional)</mat-label>
+                        <input matInput>
+                    </mat-form-field>
+                </div>
 
-        <div class="form-row">
-          <mat-form-field appearance="outline">
-            <mat-label>CRP</mat-label>
-            <input matInput placeholder="00/000000">
-          </mat-form-field>
-          <mat-form-field appearance="outline">
-            <mat-label>CNPJ (Opcional)</mat-label>
-            <input matInput placeholder="00.000.000/0000-00">
-          </mat-form-field>
+                <!-- Linha com Tempo de Experiência e Ano de Formação -->
+                <div class="form-row">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Tempo de Experiência</mat-label>
+                        <mat-select>
+                            <mat-option value="1">Até 1 ano</mat-option>
+                            <mat-option value="1-3">1 a 3 anos</mat-option>
+                            <mat-option value="3-5">3 a 5 anos</mat-option>
+                            <mat-option value="5+">Mais de 5 anos</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Ano de formação</mat-label>
+                        <input matInput>
+                    </mat-form-field>
+                </div>
+
+                <!-- Instituição onde se formou -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Instituição onde se formou</mat-label>
+                    <input matInput>
+                </mat-form-field>
+
+                <!-- Botões de Ação -->
+                <div class="botoes-acao">
+                    <a routerLink="/cadastro-inicial" style="flex: 1;">
+                        <button mat-flat-button class="botao-anterior">Anterior</button>
+                    </a>
+                    <button mat-flat-button class="botao-finalizar" style="flex: 1;">Finalizar</button>
+                </div>
+            </form>
         </div>
-
-        
-        <div class="form-row">
-          <mat-form-field appearance="outline">
-            <mat-label>Tempo de Experiência</mat-label>
-            <mat-select>
-                <mat-option value="1">Até 1 ano</mat-option>
-                <mat-option value="1-3">1 a 3 anos</mat-option>
-                <mat-option value="3-5">3 a 5 anos</mat-option>
-                <mat-option value="5+">Mais de 5 anos</mat-option>
-            </mat-select>
-          </mat-form-field>
-          <mat-form-field appearance="outline">
-            <mat-label>Ano de formação</mat-label>
-            <input matInput placeholder="yyyy">
-          </mat-form-field>
-        </div>
-
-
-        <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Instituição onde se formou</mat-label>
-            <input matInput placeholder="Nome da Instituição">
-        </mat-form-field>
-
-        <div class="botoes-acao">
-
-
-          <a routerLink="/cadastro-inicial">
-                <button mat-flat-button class="botao-anterior">Anterior</button>
-          </a>
-            
-
-           
-                <button mat-flat-button class="botao-finalizar">Finalizar</button>
-        
-        </div>
-      </form>
     </div>
-  </div>
 </div>
