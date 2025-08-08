@@ -33,6 +33,17 @@
   max-width: 420px;
 }
 
+.formulario-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  
+}
+
+.form-row {
+  margin-bottom: 8px;
+}
+
 .form-header {
   text-align: center;
   margin-bottom: 20px;
@@ -57,35 +68,34 @@ hr {
   margin-bottom: 10px;
 }
 
-form > .form-row,
-form > mat-form-field {
-  display: block; 
-  margin-bottom: 16px; 
-}
-
-.form-row {
-  display: flex;
-  gap: 12px;
-}
-
-.form-row > mat-form-field {
-  flex: 1;
-}
 
 .botoes-acao {
   display: flex;
   gap: 12px;
 }
 
-.botao-proximo,
 .botao-finalizar {
-  flex: 1;
-  width: 100%;
+  width: 50% !important;
   height: 44px;
   background-color: #1a2a55 !important;
   color: white;
   font-size: 15px;
   border-radius: 4px;
+}
+
+
+.botao-anterior {
+  width: 50% !important;
+  height: 44px;
+  font-size: 15px;
+  border-radius: 4px;
+  background-color: #1a2a55 !important; 
+}
+
+.link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500; 
 }
 
 mat-form-field {
@@ -99,16 +109,7 @@ mat-label {
   margin-bottom: 8px;
 }
 
-.botao-anterior {
-  flex: 1;
-  width: 100%;
-  height: 44px;
-  background-color: #e0e0e0;
-  color: #333;
-  font-size: 15px;
-  border-radius: 4px;
-  background-color: #1a2a55 !important;
-}
+
 
 .login-link {
   text-align: center;

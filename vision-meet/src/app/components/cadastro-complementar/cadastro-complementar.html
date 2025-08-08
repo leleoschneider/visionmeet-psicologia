@@ -11,11 +11,19 @@
                 <hr>
             </div>
 
-            <form>
+            <form class="formulario-cadastro">
                 <!-- Linha Teórica -->
+                 <div class="form-row">
                 <mat-form-field appearance="outline" class="full-width">
-                    <mat-label>Linha Teórica</mat-label>
-                    <input matInput>
+                    <mat-label>Abordagem Teórica Principal</mat-label>
+                    <mat-select>
+                        <mat-option value="psicanalise">Psicanálise</mat-option>
+                        <mat-option value="behaviorismo">Behaviorismo</mat-option>
+                        <mat-option value="humanismo">Humanismo</mat-option>
+                        <mat-option value="terapia-cognitivo">Terapia Cognitivo Comportamental</mat-option>
+                        <mat-option value="psicologia-social">Psicologia Social</mat-option>
+                        <mat-option value="gestalt-terapia">Gestalt Terapia</mat-option>  
+                    </mat-select>
                 </mat-form-field>
 
                 <!-- Outras Abordagens Teóricas -->
@@ -25,11 +33,14 @@
                         <mat-option value="psicanalise">Psicanálise</mat-option>
                         <mat-option value="behaviorismo">Behaviorismo</mat-option>
                         <mat-option value="humanismo">Humanismo</mat-option>
+                        <mat-option value="terapia-cognitivo">Terapia Cognitivo Comportamental</mat-option>
+                        <mat-option value="psicologia-social">Psicologia Social</mat-option>
+                        <mat-option value="gestalt-terapia">Gestalt Terapia</mat-option>  
                     </mat-select>
                 </mat-form-field>
 
                 <!-- Linha com CRP e CNPJ -->
-                <div class="form-row">
+                
                     <mat-form-field appearance="outline">
                         <mat-label>CRP</mat-label>
                         <input matInput>
@@ -38,10 +49,10 @@
                         <mat-label>CNPJ (Opcional)</mat-label>
                         <input matInput>
                     </mat-form-field>
-                </div>
+                
 
                 <!-- Linha com Tempo de Experiência e Ano de Formação -->
-                <div class="form-row">
+                
                     <mat-form-field appearance="outline">
                         <mat-label>Tempo de Experiência</mat-label>
                         <mat-select>
@@ -55,7 +66,7 @@
                         <mat-label>Ano de formação</mat-label>
                         <input matInput>
                     </mat-form-field>
-                </div>
+               
 
                 <!-- Instituição onde se formou -->
                 <mat-form-field appearance="outline" class="full-width">
@@ -63,12 +74,25 @@
                     <input matInput>
                 </mat-form-field>
 
+                </div>
+
                 <!-- Botões de Ação -->
                 <div class="botoes-acao">
-                    <a routerLink="/cadastro-inicial" style="flex: 1;">
-                        <button mat-flat-button class="botao-anterior">Anterior</button>
+                    
+                        <button mat-flat-button class="botao-anterior">
+                            <a class="link" routerLink="/cadastro-inicial" >
+                            Anterior
+                        </a>
+                        
+                        </button>
+                         
+                    
+                    <button mat-flat-button class="botao-finalizar" >
+                      <a class="link" routerLink="/#" >  
+                        Finalizar
                     </a>
-                    <button mat-flat-button class="botao-finalizar" style="flex: 1;">Finalizar</button>
+                    </button>
+                
                 </div>
             </form>
         </div>
