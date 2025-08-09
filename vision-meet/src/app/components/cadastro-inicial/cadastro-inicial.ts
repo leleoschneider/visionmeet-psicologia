@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker'; 
 import { MatNativeDateModule } from '@angular/material/core';      
 import { RouterLink } from '@angular/router';
+import { Cadastro } from '../../services/cadastro/cadastro';
 
 @Component({
   selector: 'app-cadastro-inicial',
@@ -25,5 +26,35 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./cadastro-inicial.css']
 })
 export class CadastroInicialComponent {
+
+  nome: string = '';
+  email: string = '';
+  cpf: string = '';
+  dtnsc: string = '';
+  genero: string = '';
+  senha: string = '';
+  confSenha: string = '';
+  telefone: string = '';
+  conheceu: string = 'Rede Sociais';
+  usuario: any = undefined;
+  private readonly userService = inject(Cadastro)
+  
+  async cadastrar(){
+    const dadosForm = {
+      nome: this.nome,
+      cpf: this.cpf,
+      dtnsc: this.dtnsc,
+      genero: this.genero,
+      senha: this.senha,
+      telefone: this.telefone,
+      conheceu: this.conheceu
+    };
+    let usuario;
+    usuario = dadosForm;
+    const resp = await this.userService.inserir(usuario);
+    console.log`O usuário ${usuario.nome} foi cadastrado com sucesso`;
+  }
+
+
   // nenhuma lógica de formulário ainda feita
 }
