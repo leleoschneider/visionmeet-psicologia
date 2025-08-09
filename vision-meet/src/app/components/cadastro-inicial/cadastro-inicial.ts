@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker'; 
 import { MatNativeDateModule } from '@angular/material/core';      
 import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { Cadastro } from '../../services/cadastro/cadastro';
 
 @Component({
@@ -14,6 +15,7 @@ import { Cadastro } from '../../services/cadastro/cadastro';
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
@@ -37,7 +39,10 @@ export class CadastroInicialComponent {
   telefone: string = '';
   conheceu: string = 'Rede Sociais';
   usuario: any = undefined;
-  private readonly userService = inject(Cadastro)
+  private readonly userService = inject(Cadastro);
+
+  constructor() { 
+  }
   
   async cadastrar(){
     const dadosForm = {
@@ -52,7 +57,8 @@ export class CadastroInicialComponent {
     let usuario;
     usuario = dadosForm;
     const resp = await this.userService.inserir(usuario);
-    console.log`O usuário ${usuario.nome} foi cadastrado com sucesso`;
+    console.log`Campos iniciais de ${usuario.nome} foram cadastrados com sucesso`;
+    
   }
 
 

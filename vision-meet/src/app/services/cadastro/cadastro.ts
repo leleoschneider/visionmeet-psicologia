@@ -11,7 +11,8 @@ export class Cadastro {
   
   private readonly _APP = inject(Firebase);
   private readonly _DB = getFirestore(this._APP.getConection());
-  private readonly _COLLECTION = collection(this._DB, 'usuarios');
+  private readonly _COLLECTION = collection(this._DB, 'usuários');
+  private _userTEMP = undefined;
 
   constructor () { }
   
@@ -20,4 +21,27 @@ export class Cadastro {
 
     return `Usuário(a) ${usuario.nome} (${userRef.id}) adicionado com sucesso!`
   }
+  
+  async finalizarCadastro(usuario: any){
+    const userRef = doc(this._DB, "usuarios", usuario.id);
+    console.log(userRef);
+    await updateDoc(userRef, 
+    {...usuario}
+  );
+  
+  return `Usuário(a) ${usuario.nome} (${usuario.id}) cadastrado com sucesso!`
+};
+
+  salvarUsuarioTemporario(usuario: any){
+    this._userTEMP = usuario;
+  }
+
+  getUsuarioTemporario(){
+    const usuario = this._userTEMP;
+    this._userTEMP = undefined;
+
+    return usuario;
+  }
 }
+
+

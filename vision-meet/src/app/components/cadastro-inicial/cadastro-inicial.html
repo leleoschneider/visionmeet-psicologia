@@ -15,20 +15,20 @@
         <!-- nome completo -->
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Nome:</mat-label>
-          <input matInput type="text" (ngModel)="nome">
+          <input matInput type="text" [ngModelOptions]="{standalone: true}" [(ngModel)]="nome">
         </mat-form-field>
 
         <!-- linha com CPF e data de Nascimento -->
         <div class="form-row">
           <mat-form-field appearance="outline">
             <mat-label>CPF:</mat-label>
-            <input matInput (ngModel)="cpf">
+            <input matInput [(ngModel)]="cpf" [ngModelOptions]="{standalone: true}" >
           </mat-form-field>
 
           <!-- campo de Data com Datepicker -->
           <mat-form-field appearance="outline">
             <mat-label>Data de Nascimento:</mat-label>
-            <input matInput [matDatepicker]="picker" (ngModel)="dtnsc">
+            <input matInput [matDatepicker]="picker" [(ngModel)]="dtnsc" [ngModelOptions]="{standalone: true}" >
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker></mat-datepicker>
           </mat-form-field>
@@ -38,11 +38,11 @@
         <div class="form-row">
           <mat-form-field appearance="outline">
             <mat-label>Telefone:</mat-label>
-            <input matInput (ngModel)="telefone">
+            <input matInput [(ngModel)]="telefone" [ngModelOptions]="{standalone: true}" >
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Gênero</mat-label>
-            <mat-select (ngModel)="genero">
+            <mat-select [(ngModel)]="genero" [ngModelOptions]="{standalone: true}" >
               <mat-option value="m">Masculino</mat-option>
               <mat-option value="f">Feminino</mat-option>
               <mat-option value="o">Outros</mat-option>
@@ -54,25 +54,25 @@
         <!-- email -->
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Email:</mat-label>
-          <input matInput type="email" (ngModel)="email">
+          <input matInput type="email" [(ngModel)]="email" [ngModelOptions]="{standalone: true}" >
         </mat-form-field>
         
         <!-- linha com Senha e Confirmação -->
         <div class="form-row">
           <mat-form-field appearance="outline">
             <mat-label>Senha:</mat-label>
-            <input matInput type="password" (ngModel)="senha">
+            <input matInput type="password" [(ngModel)]="senha" [ngModelOptions]="{standalone: true}" >
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Confirmação da Senha:</mat-label>
-            <input matInput type="password" (ngModel)="confSenha">
+            <input matInput type="password">
           </mat-form-field>
         </div>
         
         <!-- como nos conheceu -->
          <mat-form-field appearance="outline" class="full-width">
           <mat-label>Como nos conheceu?</mat-label>
-          <mat-select (ngModel)="conheceu">
+          <mat-select>
             <mat-option value="redes-sociais">Rede Sociais</mat-option>
             <mat-option value="redes-sociais">Notícias</mat-option>
             <mat-option value="redes-sociais">Amigos e familiares</mat-option>
