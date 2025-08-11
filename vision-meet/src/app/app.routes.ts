@@ -3,6 +3,7 @@ import { LoginComponent } from './components/login/login';
 import { TipoPerfilComponent } from './components/tipo-perfil/tipo-perfil';
 import { CadastroInicialComponent } from './components/cadastro-inicial/cadastro-inicial';
 import { CadastroComplementarComponent } from './components/cadastro-complementar/cadastro-complementar';
+import { HeaderComponent } from './components/header/header';
 
 export const routes: Routes = [
   {
@@ -23,10 +24,16 @@ export const routes: Routes = [
     title: 'Cadastro'
   },
 
-    {
+  {
     path: 'cadastro-complementar',
     component: CadastroComplementarComponent,
     title: 'Cadastro'
   },
+
+  {
+    path: 'header',
+    component: HeaderComponent,
+  },
+
 
 ];

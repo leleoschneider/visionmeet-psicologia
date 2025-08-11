@@ -1,0 +1,41 @@
+.header-toolbar {
+  background-color: #3f51b5;
+  display: flex;
+}
+
+.header-logo {
+    width: 50%;
+}
+
+.header-links {
+    width: 50%;
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    text-align: right;
+    padding: 10px;
+}
+
+.imagem-logo {
+    height: 90px;
+    width: 90px;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+a {
+    text-decoration: solid;
+    color: white;
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 400;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding: 16px;
+
+}
+
+a:hover { 
+  transform: scale(1.1);    
+}
