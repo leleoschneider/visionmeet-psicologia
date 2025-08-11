@@ -16,8 +16,8 @@ import { MatIconModule } from '@angular/material/icon';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
-    RouterLink
-  ],
+    RouterLink,
+],
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })

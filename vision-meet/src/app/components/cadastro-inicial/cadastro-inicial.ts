@@ -57,6 +57,7 @@ export class CadastroInicialComponent {
     let usuario;
     usuario = dadosForm;
     const resp = await this.userService.inserir(usuario);
+    const save = await this.userService.salvarUsuarioTemporario(usuario);
     console.log`Campos iniciais de ${usuario.nome} foram cadastrados com sucesso`;
     
   }
