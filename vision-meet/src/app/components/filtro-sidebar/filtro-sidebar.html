@@ -1,0 +1,66 @@
+<mat-card class="filter-card">
+  <mat-card-header class="filter-card-header">
+    <h2 class="mat-mdc-card-title">Publicação</h2>
+    <mat-icon>filter_list</mat-icon>
+  </mat-card-header>
+
+  <mat-card-content>
+   
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Especialidade</mat-label>
+      <mat-select [(ngModel)]="especialidadeSelecionada" placeholder="Selecione">
+        <mat-option *ngFor="let esp of especialidades" [value]="esp">
+          {{ esp }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!--  valor -->
+    <p class="section-title">Valor</p>
+    <div class="valor-inputs">
+      <mat-form-field appearance="outline">
+        <mat-label>Valor min.</mat-label>
+        <input matInput type="number" placeholder="Valor min." [(ngModel)]="valorMin">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Valor max.</mat-label>
+        <input matInput type="number" placeholder="Valor max." [(ngModel)]="valorMax">
+      </mat-form-field>
+    </div>
+
+    <!-- estrelas -->
+    <p class="section-title">Avaliação</p>
+    <div class="rating-stars">
+      <button mat-icon-button
+              *ngFor="let star of [1, 2, 3, 4, 5]"
+              (click)="setAvaliacao(star)"
+              [class.rated]="avaliacao >= star">
+        <mat-icon>{{ avaliacao >= star ? 'star' : 'star_border' }}</mat-icon>
+      </button>
+    </div>
+
+    <!-- checkboxes  -->
+    <p class="section-title">Categorias de supervisão</p>
+    <div class="categorias-list">
+      <mat-checkbox *ngFor="let categoria of categorias" [(ngModel)]="categoria.selecionado">
+        {{ categoria.nome }}
+      </mat-checkbox>
+    </div>
+
+    <!-- botões de modalidade -->
+    <mat-button-toggle-group class="modalidade-toggle" [(ngModel)]="modalidade">
+        <mat-button-toggle value="presencial">Presencial</mat-button-toggle>
+        <mat-button-toggle value="hibrido">Híbrido</mat-button-toggle>
+        <mat-button-toggle value="online">Online</mat-button-toggle>
+        <mat-button-toggle value="misto">Misto</mat-button-toggle>
+    </mat-button-toggle-group>
+
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary" class="salvar-button" (click)="salvarFiltros()">
+      SALVAR
+    </button>
+  </mat-card-actions>
+
+</mat-card>
