@@ -6,7 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon'; 
 import { RouterLink } from '@angular/router';
-import { Cadastro } from '../../services/cadastro/cadastro';
+import { Cadastro, Usuario } from '../../services/cadastro/cadastro';
 import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-cadastro-complementar',
@@ -37,25 +37,55 @@ export class CadastroComplementarComponent {
   private readonly userService = inject(Cadastro);
   
 
-  async finalizar(){
+  async preencherCamposOpcionais(dados: Partial<Usuario>) {
+  const usuario = this.userService.getUsuarioTemporario();
 
-    let usuario = await this.userService.getUsuarioTemporario()
-    const dadosForm = {
-      lnTeoricaPrincipal: this.lnTeoricaPrincipal,
-      lnTeoricaOpcional: this.lnTeoricaOpcional,
-      crp: this.crp,
-      cnpj: this.cnpj,
-      tempExp: this.tempExp,
-      faculdade: this.faculdade,
-      anoForm: this.anoForm
-    };
-    let user;
-    user = dadosForm;
-    const fim = await this.userService.inserir(user)
-    
-    console.log`Cadastro Finalizado com sucesso do psicologo(a) de CRP: ${user.crp}`;
-    
+  if (!usuario) {
+    throw new Error('Usuário temporário não encontrado');
   }
+
+  // Atualiza o objeto temporário com os novos campos
+  this.userService.salvarUsuarioTemporario({
+    ...usuario,
+    ...dados
+  });
+}
+
+async finalizar() {
+  const usuario = this.userService.getUsuarioTemporario();
+
+  if (!usuario || !usuario.id) {
+    throw new Error('Usuário não encontrado ou sem ID');
+  }
+
+  // Agora o temporário já tem os campos preenchidos
+  const dadosParaAtualizar: Partial<Usuario> = {
+    lnTeoricaPrincipal: usuario.lnTeoricaPrincipal,
+    lnTeoricaOpcional: usuario.lnTeoricaOpcional,
+    crp: usuario.crp,
+    cnpj: usuario.cnpj,
+    tempExp: usuario.tempExp,
+    faculdade: usuario.faculdade,
+    anoForm: usuario.anoForm
+  };
+
+  await this.userService.atualizar(usuario.id, dadosParaAtualizar);
+
+  console.log(`Cadastro finalizado com sucesso do psicólogo(a) de CRP: ${usuario.crp || 'não informado'}`);
+}
+
+async concluirCadastro(){
+  await this.preencherCamposOpcionais({
+  lnTeoricaPrincipal: this.lnTeoricaPrincipal,
+  lnTeoricaOpcional: this.lnTeoricaOpcional,
+  crp: this.crp,
+  cnpj: this.cnpj,
+  tempExp: this.tempExp,
+  faculdade: this.faculdade,
+  anoForm: this.anoForm
+});
+  this.finalizar()
+}
 
 }
 

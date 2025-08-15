@@ -8,7 +8,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';      
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Cadastro } from '../../services/cadastro/cadastro';
+import { Cadastro, Usuario } from '../../services/cadastro/cadastro';
 
 @Component({
   selector: 'app-cadastro-inicial',
@@ -44,23 +44,25 @@ export class CadastroInicialComponent {
   constructor() { 
   }
   
-  async cadastrar(){
-    const dadosForm = {
-      nome: this.nome,
-      cpf: this.cpf,
-      dtnsc: this.dtnsc,
-      genero: this.genero,
-      senha: this.senha,
-      telefone: this.telefone,
-      conheceu: this.conheceu
-    };
-    let usuario;
-    usuario = dadosForm;
-    const resp = await this.userService.inserir(usuario);
-    const save = await this.userService.salvarUsuarioTemporario(usuario);
-    console.log`Campos iniciais de ${usuario.nome} foram cadastrados com sucesso`;
-    
+  async cadastrar() {
+  const dadosForm: Partial<Usuario> = {
+    nome: this.nome,
+    cpf: this.cpf,
+    dtnsc: this.dtnsc,
+    genero: this.genero,
+    senha: this.senha,
+    telefone: this.telefone,
+    conheceu: this.conheceu
+  };
+
+  try {
+    const resp = await this.userService.inserir(dadosForm);
+    console.log(resp);
+    console.log(`Campos iniciais de ${this.nome} foram cadastrados com sucesso`);
+  } catch (erro) {
+    console.error('Erro ao cadastrar usuário:', erro);
   }
+}
 
 
   // nenhuma lógica de formulário ainda feita
