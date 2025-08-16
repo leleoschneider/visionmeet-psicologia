@@ -4,6 +4,7 @@ import { TipoPerfilComponent } from './components/tipo-perfil/tipo-perfil';
 import { CadastroInicialComponent } from './components/cadastro-inicial/cadastro-inicial';
 import { CadastroComplementarComponent } from './components/cadastro-complementar/cadastro-complementar';
 import { HeaderComponent } from './components/header/header';
+import { PaginaOfertasComponent } from './components/pagina-ofertas/pagina-ofertas';
 
 export const routes: Routes = [
   {
@@ -31,9 +32,12 @@ export const routes: Routes = [
   },
 
   {
-    path: 'header',
-    component: HeaderComponent,
+    path: 'pagina-ofertas',
+    component: PaginaOfertasComponent,
+    title: 'Feed de Ofertas'
   },
+
+
 
 
 ];

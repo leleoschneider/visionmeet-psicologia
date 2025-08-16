@@ -1,0 +1,123 @@
+:host {
+    display: block;
+    font-family: 'Roboto', sans-serif;
+}
+
+.filter-card {
+    max-width: 350px;
+    min-width: 300px;
+    margin: 20px auto;
+    padding: 16px 24px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.filter-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 16px 0;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 16px;
+}
+
+.filter-card-header .mat-mdc-card-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin: 0;
+    color: #1a2a55 !important;
+}
+
+.filter-card-header mat-icon {
+    color:  #1a2a55;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.valor-inputs {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.valor-inputs mat-form-field {
+    flex: 1;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.rating-stars button {
+    color: #ccc;
+}
+
+.rating-stars button.rated {
+    color: #FFC107; 
+}
+
+.categorias-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.categorias-list mat-checkbox {
+    font-size: 16px;
+}
+
+.modalidade-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 24px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+.modalidade-toggle ::ng-deep .mat-button-toggle {
+    flex: 1;
+    padding: 8px;
+    color: white;
+    background-color:  #1a2a55;
+    
+}
+
+.modalidade-toggle .mat-button-toggle.mat-button-toggle-checked {
+
+    
+    color: white;
+}
+
+mat-card-actions {
+    padding: 16px 0 0 0;
+    margin-top: 16px;
+}
+
+mat-card-actions .salvar-button {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    background-color:  #1a2a55; 
+    color: white;
+}
+
+::ng-deep .mat-mdc-form-field-infix input::placeholder,
+::ng-deep .mat-mdc-select-placeholder {
+  color: #bdbdbd !important;
+}
