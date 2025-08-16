@@ -13,7 +13,8 @@ import {
   addDoc,
   updateDoc,
   QuerySnapshot,
-  DocumentData
+  DocumentData,
+  limit
 } from 'firebase/firestore';
 import bcrypt from 'bcryptjs';
 import { Usuario } from '../cadastro/cadastro';
@@ -34,15 +35,15 @@ export class Autenticacao {
   async autenticarLogin(email: string, senha: string): Promise<string> {
     try {
       
-      const referenciaDoc = query(this._COLLECTION, where('email', '==', email));
+      const referenciaDoc = query(this._COLLECTION, where('email', '==', email), limit(1));
       const userRef = await getDocs(referenciaDoc);
 
       if (userRef.empty) {
         throw new Error('email nao encontrado');
       }
       
-      let user: Usuario = {};
-      userRef.forEach(doc => user = doc.data())
+      let user: Usuario = userRef.docs[0].data();
+      
 
       const senhaCorreta = await bcrypt.compare(senha, user.senha!);
 

@@ -6,7 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker'; 
 import { MatNativeDateModule } from '@angular/material/core';      
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Cadastro, Usuario } from '../../services/cadastro/cadastro';
 import bcrypt from 'bcryptjs';
@@ -41,9 +41,10 @@ export class CadastroInicialComponent {
   conheceu: string = 'Rede Sociais';
   usuario: any = undefined;
   private readonly userService = inject(Cadastro);
-
-  constructor() { 
-  }
+  
+  constructor(
+    private router: Router
+  ) { }
   
   async cadastrar() {
   const dadosForm: Partial<Usuario> = {
@@ -59,8 +60,9 @@ export class CadastroInicialComponent {
 
   try {
     const resp = await this.userService.inserir(dadosForm);
-    console.log(resp);
+    console.log({resp});
     console.log(`Campos iniciais de ${this.nome} foram cadastrados com sucesso`);
+    this.router.navigate(['/cadastro-complementar'])
   } catch (erro) {
     console.error('Erro ao cadastrar usuário:', erro);
   }

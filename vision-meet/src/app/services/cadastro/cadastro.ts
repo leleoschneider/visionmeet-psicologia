@@ -1,7 +1,7 @@
 
 import { inject, Injectable } from '@angular/core';
 import { Firebase, } from '../firebase/firebase';
-import { getFirestore, collection, getDocs, doc, getDoc, deleteDoc, addDoc, updateDoc, DocumentReference, documentId, setDoc} from 'firebase/firestore';
+import { getFirestore, collection, getDocs, doc, getDoc, deleteDoc, addDoc, updateDoc, DocumentReference, documentId, setDoc, where, query, or} from 'firebase/firestore';
 
 export type Usuario = Partial <{
 
@@ -38,17 +38,28 @@ export class Cadastro {
   constructor () {}
   
   async inserir(usuario: Usuario){
-    const userRef = doc(this._COLLECTION);
     
-    const usuarioComId: Usuario = {
-      ...usuario,
-      id: userRef.id
-    };
-   
-    await setDoc(userRef, usuarioComId);
-    this.salvarUsuarioTemporario(usuarioComId);
-
-    return `Usuário(a) ${usuario.nome} (${userRef.id}) adicionado com sucesso!`
+      const userRef = doc(this._COLLECTION);
+      const q = query(this._COLLECTION, 
+        or(
+          where('email', '==', usuario?.email), 
+          where('cpf', '==', usuario?.cpf)
+        )
+        );
+      const snapshot = await getDocs(q);
+      console.log(snapshot);
+      if(!snapshot.empty){
+        throw new Error(`Usuario de email: ${usuario.email} ou cpf: ${usuario.cpf} já cadastrado, tente recuperar sua senha!`);
+      }
+      const usuarioComId: Usuario = {
+        ...usuario,
+        id: userRef.id
+      };
+     
+      await setDoc(userRef, usuarioComId);
+      this.salvarUsuarioTemporario(usuarioComId);
+  
+      return `Usuário(a) ${usuario.nome} (${userRef.id}) adicionado com sucesso!`
     
   }
 
