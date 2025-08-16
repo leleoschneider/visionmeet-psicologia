@@ -38,17 +38,14 @@ export class FiltroSidebarComponent {
 
   categorias = [
     { nome: 'Grupos', selecionado: false },
-    { nome: 'Supervisão', selecionado: false },
+    { nome: 'Individual', selecionado: false },
     { nome: 'Testes Psicológicos', selecionado: false },
-    { nome: 'Psicanálise', selecionado: false },
-    { nome: 'Gestalt Terapia', selecionado: false },
+    { nome: 'Outros', selecionado: false },
   ];
 
-  modalidade: string = ''; 
-
+  modalidade: string = '';  
   
-  publicacoes = ['Artigo', 'Curso', 'Supervisão'];
-  especialidades = ['TCC', 'Psicanálise', 'Gestalt', 'Humanista'];
+  especialidades = ['TCC', 'Psicanálise', 'Gestalt', 'Humanista', 'Social', 'Behaviorismo'];
 
   constructor() { }
 

@@ -64,14 +64,6 @@
     color: #ccc;
 }
 
-.rating-stars mat-icon {
-    font-size: 32px;
-    width: 32px;
-    height: 32px;  
-}
-
-
-
 .rating-stars button.rated {
     color: #FFC107; 
 }
@@ -89,10 +81,11 @@
 .modalidade-toggle {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 2px;
     margin-top: 24px;
     width: 100%;
     border: none;
+    border-radius: 12px;
 }
 
 .modalidade-toggle ::ng-deep .mat-button-toggle {
