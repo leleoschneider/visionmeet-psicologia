@@ -22,7 +22,7 @@
 
             <mat-form-field appearance="outline">
               <mat-label>Email:</mat-label>
-              <input matInput type="email" placeholder="email@gmail.com">
+              <input matInput [(ngModel)]="email" type="email" placeholder="email@gmail.com" [ngModelOptions]="{standalone: true}">
             </mat-form-field>
             
 
@@ -30,7 +30,7 @@
 
         <!-- campo de entrada input senha  --> 
         <mat-label>Senha:</mat-label>
-         <input matInput [type]="hide ? 'password' : 'text'">
+         <input matInput [(ngModel)]="senha" [type]="hide ? 'password' : 'text'" [ngModelOptions]="{standalone: true}">
 
        
         <button mat-icon-button matSuffix type="button" (click)="hide = !hide" [attr.aria-label]="'Ocultar/mostrar senha'">
@@ -45,7 +45,7 @@
 
         <!--botão de login do usuário -->
             
-            <button mat-raised-button color="primary" class="btn-login" type="submit">Entrar</button>
+            <button mat-raised-button color="primary" class="btn-login" type="submit" (click)="autenticar()">Entrar</button>
           </form>
 
         <p class="signup-link">

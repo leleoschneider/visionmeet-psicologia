@@ -9,6 +9,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Cadastro, Usuario } from '../../services/cadastro/cadastro';
+import bcrypt from 'bcryptjs';
 
 @Component({
   selector: 'app-cadastro-inicial',
@@ -46,11 +47,12 @@ export class CadastroInicialComponent {
   
   async cadastrar() {
   const dadosForm: Partial<Usuario> = {
+    email: this.email,
     nome: this.nome,
     cpf: this.cpf,
     dtnsc: this.dtnsc,
     genero: this.genero,
-    senha: this.senha,
+    senha: bcrypt.hashSync(this.senha, 10),
     telefone: this.telefone,
     conheceu: this.conheceu
   };
