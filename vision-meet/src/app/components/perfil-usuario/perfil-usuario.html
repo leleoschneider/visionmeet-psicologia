@@ -1,0 +1,147 @@
+<div class="profile-container">
+  <div class="profile-grid">
+
+    <div class="main-content">
+    <div class="box">
+    <div>
+      <mat-card>
+        <div class="user-header">
+          <div class="avatar-placeholder">
+            <span *ngIf="!user.fotoUrl">FOTO</span>
+            <img *ngIf="user.fotoUrl" [src]="user.fotoUrl" alt="Foto de perfil">
+          </div>
+          <div class="user-details">
+            <div class="user-title-line">
+              <h1>{{ user.nome }}</h1>
+              
+              <img src="https://flagcdn.com/br.svg" width="24" alt="Bandeira do Brasil">
+              <button mat-icon-button class="edit-button-dark">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+            <p class="subtitle">{{ user.titulo }}</p>
+            <div class="rating">
+              <mat-icon *ngFor="let filled of stars" [class.filled]="filled">
+                {{ filled ? 'star' : 'star_border' }}
+              </mat-icon>
+            </div>
+            <p class="specialty">{{ user.subtitulo }}</p>
+            <mat-chip-listbox>
+              <mat-chip *ngFor="let grupo of user.grupos">{{ grupo }}</mat-chip>
+            </mat-chip-listbox>
+          </div>
+        </div>
+      </mat-card>
+    
+      
+      <mat-card>
+        <div class="card-header">
+          <h2>Sobre mim</h2>
+          <button mat-icon-button class="edit-button-dark">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+        <div class="card-content">
+          <p>{{ user.sobreMim }}</p>
+        </div>
+      </mat-card>
+      </div>
+
+
+      <div class="sidebar">
+      <mat-card class="profile-completion-card">
+        <div class="card-content">
+          <h3>Preenchimento de perfil</h3>
+          <p class="percentage">{{ user.perfilCompleto }}%</p>
+          <mat-progress-bar mode="determinate" [value]="user.perfilCompleto"></mat-progress-bar>
+          <p class="status-incomplete">Seu perfil está incompleto</p>
+
+          <div class="completion-task">
+            <p>Informe quaisquer trabalhos ou projetos que você tenha concluído anteriormente.</p>
+            <span>+{{ 100 - user.perfilCompleto }}%</span>
+          </div>
+
+          <div class="stats">
+            <div class="stat-item"><span>Realizados</span><span>0</span></div>
+            <div class="stat-item"><span>Em execução</span><span>0</span></div>
+           
+          </div>
+        </div>
+        
+      </mat-card>
+    </div>
+      </div>
+
+      <mat-card class="card-about">
+        <div class="card-header">
+          <h2>Atuação profissional atual</h2>
+          <button mat-icon-button class="edit-button-dark">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+        <div class="card-content">
+          <p>{{ user.atuacaoProfissional }}</p>
+        </div>
+      </mat-card>
+      
+      <mat-card>
+        <div class="card-header">
+          <h2>Histórico profissional</h2>
+          <button mat-icon-button class="edit-button-dark">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+        <div class="card-content">
+          <p>{{ user.historicoProfissional }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card>
+        <div class="card-header">
+          <h2>Cursos e certificados</h2>
+          <div>
+            <button mat-icon-button class="action-button-dark">
+              <mat-icon>add</mat-icon>
+            </button>
+            <button mat-icon-button class="edit-button-dark">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="card-content">
+          <mat-list>
+            <mat-list-item *ngFor="let curso of user.cursos">
+              <div class="list-item-content">
+                <div class="item-icon-placeholder"></div>
+                <div class="item-text">
+                  <h3 matListItemTitle>{{ curso.titulo }}</h3>
+                  <p matListItemLine>{{ curso.instituicao }}</p>
+                  <p matListItemLine class="text-muted">{{ curso.data }}</p>
+                </div>
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </div>
+      </mat-card>
+
+      <mat-card>
+        <div class="card-header">
+          <h2>Idiomas</h2>
+          <button mat-icon-button class="edit-button-dark">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+        <div class="card-content">
+          <p>{{ user.idiomas }}</p>
+        </div>
+      </mat-card>
+    </div>
+
+    
+    
+  </div>
+
+  <div class="save-button-container">
+    <button mat-flat-button class="save-button">SALVAR</button>
+  </div>
+</div>
