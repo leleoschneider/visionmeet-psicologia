@@ -1,0 +1,191 @@
+:host {
+  display: block;
+  background-color: #F0F0F0; 
+  padding: 24px;
+}
+
+.profile-container {
+  max-width: 80%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-grid {
+  margin: 1vh;
+}
+
+.main-content, .sidebar{
+  display: flex;
+  flex-direction: column;
+  height: 45%;
+}
+
+mat-card {
+  border-radius: 30px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+  padding: 24px !important;
+  margin: 15px;
+}
+
+.user-card, .about-card {
+  display: flex;
+  height: 45%;
+}
+
+.user-header {
+  display: flex;
+  gap: 24px;
+}
+.avatar-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: #757575;
+  flex-shrink: 0;
+}
+.user-details h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+.user-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subtitle, .specialty, .text-muted {
+  color: #616161;
+  margin: 4px 0;
+}
+.rating mat-icon {
+  color: #fdd835;
+}
+.rating mat-icon:not(.filled) {
+  color: #e0e0e0;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+.card-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.card-content {
+  color: #424242;
+  line-height: 1.6;
+}
+
+.edit-button-dark, .action-button-dark {
+  background-color: #3f51b5;
+  color: white;
+
+}
+.edit-button-dark {
+  margin-left: auto;
+}
+.action-button-dark {
+  background-color: #212121;
+  margin-right: 10px;
+}
+
+.list-item-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.item-icon-placeholder {
+  width: 40px;
+  height: 40px;
+  background-color: #eeeeee;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.item-text h3 { 
+  margin: 0;
+  font-size: 16px;
+}
+.item-text p {
+  font-size: 14px;
+  margin: 0;
+}
+.profile-completion-card .percentage {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.profile-completion-card .status-incomplete {
+  color: #ef5350;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.completion-task {
+  background-color: #e8eaf6;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.completion-task span {
+  font-weight: bold;
+  color: #3f51b5;
+  white-space: nowrap;
+}
+.stats, .last-login {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #eeeeee;
+}
+.stat-item, .last-login {
+  display: flex;
+  justify-content: space-between;
+}
+
+.save-button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+.save-button {
+  background-color: #2c3e50;
+  color: white;
+  padding: 12px 32px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.box {
+    display: flex;
+    height: 100%;
+}
+
+@media (max-width: 960px) {
+  :host {
+    padding: 8px;
+  }
+  .profile-completion-card{
+    max-height: auto;
+  }
+  .user-card, .about-card {
+    max-height: 35vh;
+  }
+  .box {
+    display: flex;
+    flex-direction: column;
+  }
+}
