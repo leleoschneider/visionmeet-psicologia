@@ -5,6 +5,7 @@ import { CadastroInicialComponent } from './components/cadastro-inicial/cadastro
 import { CadastroComplementarComponent } from './components/cadastro-complementar/cadastro-complementar';
 import { HeaderComponent } from './components/header/header';
 import { PaginaOfertasComponent } from './components/pagina-ofertas/pagina-ofertas';
+import { PerfilUsuarioComponent } from './components/perfil-usuario/perfil-usuario';
 
 export const routes: Routes = [
   {
@@ -37,7 +38,10 @@ export const routes: Routes = [
     title: 'Feed de Ofertas'
   },
 
-
-
+    {
+    path: 'perfil-usuario',
+    component: PerfilUsuarioComponent,
+    title: 'Perfil do usuário'
+  },
 
 ];
