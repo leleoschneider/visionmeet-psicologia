@@ -1,0 +1,15 @@
+.button-modal {
+   margin: 16px 16px;
+   padding: 8px;
+   border-radius: 4px;
+   background-color: #0b204c !important;
+   color: #FFF !important;
+   width: 30%;
+}
+
+.sidebar-button {
+  display: flex;
+  justify-content: start;
+  align-items: left;
+  margin: 8px;
+}   

@@ -1,0 +1,97 @@
+:host {
+  display: block;
+}
+
+.label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0b204c;
+  margin-bottom: 8px;
+}
+
+.label-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.form-logo {
+  width: 150px; 
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; 
+  margin-top: 8px;
+}
+
+.local-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; 
+  margin-top: 8px;
+}
+
+.horario-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+} 
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 12px;
+}
+
+section {
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+.section-label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.options-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.options-container.vertical {
+  flex-direction: column;
+  gap: 0;
+}
+
+.button-salvar {
+  display: flex;
+  justify-content: start;
+  align-items: left;
+  margin: 8px;
+  border-radius: 4px;
+  background-color: #0b204c !important;
+  color: #FFF !important;
+}
+
+.button-cancelar {
+  display: flex;
+  justify-content: start;
+  align-items: left;
+  margin: 8px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr; 
+  }
+}
