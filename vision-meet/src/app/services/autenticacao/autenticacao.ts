@@ -1,4 +1,3 @@
-
 import { inject, Injectable } from '@angular/core';
 import { Firebase } from '../firebase/firebase';
 import {
@@ -7,54 +6,50 @@ import {
   query,
   getDocs,
   where,
-  doc,
-  getDoc,
-  deleteDoc,
-  addDoc,
-  updateDoc,
-  QuerySnapshot,
-  DocumentData,
   limit
 } from 'firebase/firestore';
 import bcrypt from 'bcryptjs';
 import { Usuario } from '../cadastro/cadastro';
-import { buffer } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class Autenticacao {
-
   private readonly _APP = inject(Firebase);
   private readonly _DB = getFirestore(this._APP.getConection());
   private readonly _COLLECTION = collection(this._DB, 'usuários');
-  private _userTEMP = undefined;
 
   constructor() {}
 
-  async autenticarLogin(email: string, senha: string): Promise<string> {
+  async autenticarLogin(email: string, senha: string): Promise<Usuario | null> {
     try {
-      
       const referenciaDoc = query(this._COLLECTION, where('email', '==', email), limit(1));
       const userRef = await getDocs(referenciaDoc);
 
       if (userRef.empty) {
-        throw new Error('email nao encontrado');
+        throw new Error('E-mail não encontrado');
       }
-      
-      let user: Usuario = userRef.docs[0].data();
-      
 
-      const senhaCorreta = await bcrypt.compare(senha, user.senha!);
+      const docSnap = userRef.docs[0];
+      const userData = docSnap.data() as Usuario;
+
+      // adiciona o id do documento
+      const usuario: Usuario = {
+        ...userData,
+        id: docSnap.id,
+      };
+
+      // valida senha com bcrypt
+      const senhaCorreta = await bcrypt.compare(senha, usuario.senha!);
 
       if (!senhaCorreta) {
-        return 'Senha incorreta!';
+        throw new Error('Senha incorreta');
       }
-      return 'Login realizado com sucesso!';
+
+      return usuario;
     } catch (error) {
       console.error('Erro ao autenticar login:', error);
-      return 'Erro interno ao autenticar';
+      return null;
     }
   }
-  
 }
