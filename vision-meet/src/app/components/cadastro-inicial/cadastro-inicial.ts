@@ -1,73 +1,76 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDatepickerModule } from '@angular/material/datepicker'; 
-import { MatNativeDateModule } from '@angular/material/core';      
-import { Router, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { Cadastro, Usuario } from '../../services/cadastro/cadastro';
-import bcrypt from 'bcryptjs';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cadastro-inicial',
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
+    ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
     MatButtonModule,
-    MatDatepickerModule, 
-    MatNativeDateModule ,
-    RouterLink
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   templateUrl: './cadastro-inicial.html',
   styleUrls: ['./cadastro-inicial.css']
 })
 export class CadastroInicialComponent {
+  cadastroForm: FormGroup;
 
-  nome: string = '';
-  email: string = '';
-  cpf: string = '';
-  dtnsc: string = '';
-  genero: string = '';
-  senha: string = '';
-  confSenha: string = '';
-  telefone: string = '';
-  conheceu: string = 'Rede Sociais';
-  usuario: any = undefined;
-  private readonly userService = inject(Cadastro);
-  
-  constructor(
-    private router: Router
-  ) { }
-  
-  async cadastrar() {
-  const dadosForm: Partial<Usuario> = {
-    email: this.email,
-    nome: this.nome,
-    cpf: this.cpf,
-    dtnsc: this.dtnsc,
-    genero: this.genero,
-    senha: bcrypt.hashSync(this.senha, 10),
-    telefone: this.telefone,
-    conheceu: this.conheceu
+  constructor(private fb: FormBuilder, private router: Router) {
+    this.cadastroForm = this.fb.group({
+      nome: ['', [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.pattern(/^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/) // apenas letras e espaços
+      ]],
+      cpf: ['', [
+        Validators.required,
+        Validators.pattern(/^\d{11}$/) // 11 números
+      ]],
+      nascimento: ['', Validators.required],
+      telefone: ['', [
+        Validators.required,
+        Validators.pattern(/^\d{10,11}$/) // 10 ou 11 números
+      ]],
+      genero: ['', Validators.required],
+      email: ['', [
+        Validators.required,
+        Validators.email
+      ]],
+      senha: ['', [
+        Validators.required,
+        Validators.minLength(6)
+      ]],
+      confirmacaoSenha: ['', Validators.required],
+      comoConheceu: ['', Validators.required]
+    }, { validators: this.confirmarSenhas });
+  }
+
+  confirmarSenhas = (group: FormGroup) => {
+    const senha = group.get('senha')?.value;
+    const confirm = group.get('confirmacaoSenha')?.value;
+    return senha === confirm ? null : { senhasNaoConferem: true };
   };
 
-  try {
-    const resp = await this.userService.inserir(dadosForm);
-    console.log({resp});
-    console.log(`Campos iniciais de ${this.nome} foram cadastrados com sucesso`);
-    this.router.navigate(['/cadastro-complementar'])
-  } catch (erro) {
-    console.error('Erro ao cadastrar usuário:', erro);
+  onSubmit() {
+    if (this.cadastroForm.valid) {
+      // aqui você faz o que precisar com os dados e navega
+      this.router.navigate(['/cadastro-complementar']);
+    } else {
+      // força exibição dos erros só após tentar submeter
+      this.cadastroForm.markAllAsTouched();
+    }
   }
-}
-
-
-  // nenhuma lógica de formulário ainda feita
 }
