@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PaginaOfertas } from './pagina-ofertas';
+import { PaginaOfertasComponent } from './pagina-ofertas';
 
 describe('PaginaOfertas', () => {
-  let component: PaginaOfertas;
-  let fixture: ComponentFixture<PaginaOfertas>;
+  let component: PaginaOfertasComponent;
+  let fixture: ComponentFixture<PaginaOfertasComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginaOfertas]
+      imports: [PaginaOfertasComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PaginaOfertas);
+    fixture = TestBed.createComponent(PaginaOfertasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
