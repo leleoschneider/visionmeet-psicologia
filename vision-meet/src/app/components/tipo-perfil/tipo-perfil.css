@@ -63,6 +63,7 @@ h1 {
   cursor: pointer;
   border: 2px solid transparent;
   transition: all 0.3s ease-in-out;
+  background-color: #FFF8F0;
 }
 
 .profile-card img {

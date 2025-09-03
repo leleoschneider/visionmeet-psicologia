@@ -46,6 +46,7 @@
 .login-card {
   width: 100%;
   padding: 20px; 
+  background-color: #FFF8F0;
 }
 
 .mat-card-header {
