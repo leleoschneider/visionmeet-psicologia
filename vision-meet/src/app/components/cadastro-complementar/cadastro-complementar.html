@@ -12,7 +12,7 @@
             </div>
 
             <form class="formulario-cadastro">
-                <!-- Linha Teórica -->
+                
                  <div class="form-row">
                 <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Abordagem Teórica Principal</mat-label>
@@ -26,7 +26,7 @@
                     </mat-select>
                 </mat-form-field>
 
-                <!-- Outras Abordagens Teóricas -->
+               
                 <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Outras Abordagens Teóricas (se aplicável)</mat-label>
                     <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="lnTeoricaOpcional">
@@ -39,7 +39,7 @@
                     </mat-select>
                 </mat-form-field>
 
-                <!-- Linha com CRP e CNPJ -->
+                
                 
                     <mat-form-field appearance="outline">
                         <mat-label>CRP</mat-label>
@@ -51,7 +51,6 @@
                     </mat-form-field>
                 
 
-                <!-- Linha com Tempo de Experiência e Ano de Formação -->
                 
                     <mat-form-field appearance="outline">
                         <mat-label>Tempo de Experiência</mat-label>
@@ -76,21 +75,18 @@
 
                 </div>
 
-                <!-- Botões de Ação -->
+            
                 <div class="botoes-acao">
                     
-                        <button mat-flat-button class="botao-anterior">
-                            <a class="link" routerLink="/cadastro-inicial" >
-                            Anterior
-                        </a>
-                        
+                        <button routerLink="/cadastro-inicial" mat-flat-button class="botao-anterior">
+                            Anterior                        
                         </button>
                          
                     
-                    <button mat-flat-button (click)="concluirCadastro()" class="botao-finalizar" >
-                      <a class="link" routerLink="/#" >  
+                    <button routerLink="/pagina-ofertas" mat-flat-button (click)="concluirCadastro()" class="botao-finalizar" >
+                    
                         Finalizar
-                    </a>
+                    
                     </button>
                 
                 </div>
