@@ -17,7 +17,7 @@ import { Usuario } from '../cadastro/cadastro';
 export class Autenticacao {
   private readonly _APP = inject(Firebase);
   private readonly _DB = getFirestore(this._APP.getConection());
-  private readonly _COLLECTION = collection(this._DB, 'usuários');
+  private readonly _COLLECTION = collection(this._DB, 'usuarios');
 
   constructor() {}
 

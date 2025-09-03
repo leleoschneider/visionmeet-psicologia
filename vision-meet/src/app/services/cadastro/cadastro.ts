@@ -42,8 +42,8 @@ export interface Oferta {
 export class Cadastro {
   private readonly _APP = inject(Firebase);
   private readonly _DB = getFirestore(this._APP.getConection());
-  private readonly _USUARIOS = collection(this._DB, 'usuários');
-  private readonly _COLLECTION = collection(this._DB, 'usuários');
+  private readonly _USUARIOS = collection(this._DB, 'usuarios');
+  private readonly _COLLECTION = collection(this._DB, 'usuarios');
   private readonly _OFERTAS = collection(this._DB, 'ofertas');
   private _userTEMP: Usuario | undefined;
   private _usuarioLogado: Usuario | undefined;
@@ -79,7 +79,7 @@ export class Cadastro {
 async atualizar(id: string, dados: Partial<Usuario>) {
     try {
       
-      const referenciaDoc = doc(this._DB, 'usuários', id);
+      const referenciaDoc = doc(this._DB, 'usuarios', id);
 
       const dadosFiltrados = Object.fromEntries(
         Object.entries(dados).filter(([_, v]) => v !== undefined)
