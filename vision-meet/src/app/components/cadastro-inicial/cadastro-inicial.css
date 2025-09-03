@@ -5,7 +5,6 @@
   background-color: #F0F2F5;
   align-items: center;
   justify-content: center;
-  
 }
 
 .image-panel {
@@ -31,13 +30,13 @@
   border-radius: 16px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   width: 100%;
-  max-width: 420px; 
+  max-width: 420px;
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 .form-header {
   text-align: center;
-  margin-bottom: 20px; 
+  margin-bottom: 20px;
 }
 
 .form-header h2 {
@@ -54,8 +53,7 @@
 
 .form-row {
   display: flex;
-  gap: 12px; 
- 
+  gap: 12px;
 }
 
 mat-form-field {
@@ -69,14 +67,28 @@ mat-label {
   margin-bottom: 8px;
 }
 
+/* Botão Próximo */
 .botao-proximo {
   width: 100%;
-  height: 44px; 
+  height: 44px;
   background-color: #1a2a55 !important;
-  color: white;
-  font-size: 15px; 
-  border-radius: 4px;
-  margin-top: 12px;
+  color: white !important;
+  font-size: 15px;
+  border-radius: 6px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* Estado desabilitado – mantém texto visível */
+.botao-proximo:disabled {
+  background-color: #1a2a55 !important;
+  color: white !important;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .login-link {
@@ -97,9 +109,8 @@ mat-label {
 
 :host ::ng-deep .mat-mdc-text-field-wrapper {
   height: 44px;
-  width: 100% ;
+  width: 100%;
 }
-
 
 :host ::ng-deep .mat-mdc-input-element {
   font-size: 14px !important;
