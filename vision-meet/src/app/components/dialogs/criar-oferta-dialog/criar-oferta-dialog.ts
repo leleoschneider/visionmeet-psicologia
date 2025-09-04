@@ -111,10 +111,10 @@ export class CriarOfertaDialogComponent {
   }
 
   // habilitar e desabilitar campos com base em seleções
-    private setupConditionalLogic(): void {
+  private setupConditionalLogic(): void {
     const formatoSupervisao = this.ofertaForm.get('formatoSupervisao');
     const participantes = this.ofertaForm.get('participantes');
-    
+
     // habilita ou desabilita o slider de participantes
     formatoSupervisao?.valueChanges.subscribe(value => {
       value === 'grupo' ? participantes?.enable() : participantes?.disable();
@@ -136,7 +136,7 @@ export class CriarOfertaDialogComponent {
         cidadeEstado?.setValidators(Validators.required);
         cep?.setValidators(Validators.required);
         pontoReferencia?.setValidators(Validators.required);
-        
+
       } else {
         localizacao?.disable();
         endereco?.clearValidators();
@@ -147,7 +147,7 @@ export class CriarOfertaDialogComponent {
       endereco?.updateValueAndValidity();
       cidadeEstado?.updateValueAndValidity();
     });
-    localizacao?.disable(); 
+    localizacao?.disable();
 
   }
 

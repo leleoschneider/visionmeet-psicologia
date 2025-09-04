@@ -45,7 +45,7 @@
 
 .login-card {
   width: 100%;
-  padding: 20px; 
+  padding: 20px;
   background-color: #FFF8F0;
 }
 
@@ -56,7 +56,7 @@
 .mat-card-title {
   font-size: 28px !important;
   color: #0b204c;
-  font-weight: 700 !important; 
+  font-weight: 700 !important;
   letter-spacing: 1px;
   margin-bottom: 20px;
 }
@@ -72,7 +72,7 @@ mat-form-field {
 }
 
 mat-form-field .mat-label {
-  font-weight: 500; 
+  font-weight: 500;
 }
 
 .btn-login {
@@ -99,13 +99,15 @@ mat-form-field .mat-label {
   text-align: center;
 }
 
-.forgot-link a, .signup-link a {
+.forgot-link a,
+.signup-link a {
   color: #4a5a9c;
   text-decoration: none;
-  font-weight: 500; 
+  font-weight: 500;
 }
 
-.forgot-link a:hover, .signup-link a:hover {
+.forgot-link a:hover,
+.signup-link a:hover {
   text-decoration: underline;
 }
 
@@ -119,7 +121,7 @@ hr {
 .textlogin {
   font-size: 24px;
   font-weight: 500;
-  color: #0b204c ;
+  color: #0b204c;
   text-align: center;
   justify-content: center;
   display: flex;

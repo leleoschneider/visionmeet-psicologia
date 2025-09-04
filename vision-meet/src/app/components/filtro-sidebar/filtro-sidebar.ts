@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
@@ -15,7 +15,7 @@ import { MatButtonModule } from '@angular/material/button';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule, 
+    FormsModule,
     MatCardModule,
     MatFormFieldModule,
     MatSelectModule,
@@ -26,7 +26,7 @@ import { MatButtonModule } from '@angular/material/button';
     MatButtonModule,
   ],
   templateUrl: './filtro-sidebar.html',
-  styleUrls: ['./filtro-sidebar.css'] 
+  styleUrls: ['./filtro-sidebar.css']
 })
 export class FiltroSidebarComponent {
 
@@ -43,13 +43,13 @@ export class FiltroSidebarComponent {
     { nome: 'Outros', selecionado: false },
   ];
 
-  modalidade: string = '';  
-  
+  modalidade: string = '';
+
   especialidades = ['TCC', 'Psicanálise', 'Gestalt', 'Humanista', 'Social', 'Behaviorismo'];
 
   constructor() { }
 
-  
+
   setAvaliacao(novaAvaliacao: number): void {
     if (this.avaliacao === novaAvaliacao) {
       this.avaliacao = 0;

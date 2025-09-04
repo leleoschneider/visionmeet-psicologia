@@ -23,8 +23,7 @@ export class TipoPerfilComponent {
   constructor() { }
 
   /**
-
-   @param profile
+   * @param profile
    */
   selectProfile(profile: string) {
     this.selectedProfile = profile;

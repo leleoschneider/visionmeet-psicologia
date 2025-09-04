@@ -1,7 +1,7 @@
 import { Autenticacao } from './../../services/autenticacao/autenticacao';
 import { Cadastro, Usuario } from '../../services/cadastro/cadastro';
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router'; 
+import { Router, RouterLink } from '@angular/router';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,7 +21,7 @@ import { FormsModule } from '@angular/forms';
     MatIconModule,
     RouterLink,
     FormsModule
-],
+  ],
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
@@ -47,7 +47,7 @@ export class LoginComponent {
         throw new Error("Falha ao autenticar usuário.");
       }
 
-      // 🔥 salva usuário logado no CadastroService
+      // salva usuário logado no CadastroService
       this.CadastroService.salvarUsuarioLogado(usuario);
 
       console.log("Usuário logado:", usuario);

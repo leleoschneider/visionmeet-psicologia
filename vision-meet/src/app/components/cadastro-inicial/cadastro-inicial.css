@@ -100,7 +100,6 @@ mat-label {
   width: 100% ;
 }
 
-
 :host ::ng-deep .mat-mdc-input-element {
   font-size: 14px !important;
 }
