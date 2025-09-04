@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-suporte',
+  selector: 'suporte',
   imports: [],
   templateUrl: './suporte.html',
   styleUrl: './suporte.css'
 })
-export class Suporte {
+export class SuporteComponent {
 
 }

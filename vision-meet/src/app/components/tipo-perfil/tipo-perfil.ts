@@ -5,7 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  selector: 'app-tipo-perfil',
+  selector: 'tipo-perfil',
   standalone: true,
   imports: [
     CommonModule,

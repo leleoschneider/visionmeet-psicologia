@@ -15,7 +15,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { Cadastro, Usuario, Oferta } from '../../../services/cadastro/cadastro';
 
 @Component({
-  selector: 'app-criar-oferta-dialog',
+  selector: 'criar-oferta-dialog',
   standalone: true,
   providers: [provideNativeDateAdapter()],
   imports: [

@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-sobre-nos',
+  selector: 'sobre-nos',
   imports: [],
   templateUrl: './sobre-nos.html',
   styleUrl: './sobre-nos.css'
 })
-export class SobreNos {
+export class SobreNosComponent {
 
 }
