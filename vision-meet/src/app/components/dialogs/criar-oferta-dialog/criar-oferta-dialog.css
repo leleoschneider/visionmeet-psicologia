@@ -28,6 +28,10 @@
   margin-top: 8px;
 }
 
+.form-container > mat-form-field {
+  width: 100%;
+}
+
 .local-container {
   display: flex;
   flex-direction: column;
