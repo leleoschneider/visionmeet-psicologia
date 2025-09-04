@@ -106,6 +106,51 @@ export class CriarOfertaDialogComponent {
     });
   }
 
+  ngOnInit(): void {
+    this.setupConditionalLogic();
+  }
+
+  // habilitar e desabilitar campos com base em seleções
+    private setupConditionalLogic(): void {
+    const formatoSupervisao = this.ofertaForm.get('formatoSupervisao');
+    const participantes = this.ofertaForm.get('participantes');
+    
+    // habilita ou desabilita o slider de participantes
+    formatoSupervisao?.valueChanges.subscribe(value => {
+      value === 'grupo' ? participantes?.enable() : participantes?.disable();
+    });
+    participantes?.disable(); // começa desabilitado
+
+    // aqui é a parte onde podemos fazer a requisição para uma API que traga os dados de localização - BUSCACEP
+    const modalidade = this.ofertaForm.get('modalidade');
+    const localizacao = this.ofertaForm.get('localizacao');
+    const endereco = localizacao?.get('endereco');
+    const cidadeEstado = localizacao?.get('cidadeEstado');
+    const cep = localizacao?.get('cep');
+    const pontoReferencia = localizacao?.get('pontoReferencia');
+
+    modalidade?.valueChanges.subscribe(values => {
+      if (values.presencial || values.hibrido) {
+        localizacao?.enable();
+        endereco?.setValidators(Validators.required);
+        cidadeEstado?.setValidators(Validators.required);
+        cep?.setValidators(Validators.required);
+        pontoReferencia?.setValidators(Validators.required);
+        
+      } else {
+        localizacao?.disable();
+        endereco?.clearValidators();
+        cidadeEstado?.clearValidators();
+        pontoReferencia
+        cep?.clearValidators();
+      }
+      endereco?.updateValueAndValidity();
+      cidadeEstado?.updateValueAndValidity();
+    });
+    localizacao?.disable(); 
+
+  }
+
   async onSalvar() {
     if (this.ofertaForm.invalid) return;
 

@@ -1,9 +1,11 @@
-<h2 class="label" mat-dialog-title>COMPLETE O FORMULÁRIO:</h2>
+<div class="label-container">
+  <img class="form-logo" [src]="'./assets/images/logovisionmeet.png'" alt="Descrição da imagem">
+  <h2 class="label "mat-dialog-title>COMPLETE O FORMULÁRIO:</h2>
+</div>
 
 <mat-dialog-content>
   <form [formGroup]="ofertaForm" class="form-container">
 
-    <!-- Título -->
     <mat-form-field appearance="outline">
       <mat-label>Título da Oferta</mat-label>
       <input matInput formControlName="titulo" placeholder="Ex: Supervisão em TCC" />
@@ -12,7 +14,6 @@
       </mat-error>
     </mat-form-field>
 
-    <!-- Descrição -->
     <mat-form-field appearance="outline">
       <mat-label>Descrição</mat-label>
       <textarea matInput formControlName="descricao" rows="4"
@@ -22,7 +23,7 @@
       </mat-error>
     </mat-form-field>
 
-    <!-- Linha Teórica -->
+    <div class="form-grid">
     <mat-form-field appearance="outline">
       <mat-label>Linha Teórica Principal</mat-label>
       <mat-select formControlName="lnTeoricaPrincipal">
@@ -30,28 +31,37 @@
       </mat-select>
     </mat-form-field>
 
-    <!-- Público Alvo -->
-    <div formGroupName="publicoAlvo" class="checkbox-group">
+    <mat-form-field appearance="outline">
+      <mat-label>Outras Abordagens (opcional)</mat-label>
+      <mat-select formControlName="outrasAbordagens" multiple>
+        <mat-option *ngFor="let abordagem of abordagensTeoricas" [value]="abordagem">{{ abordagem }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    </div>
+
+
+   
+    <section formGroupName="publicoAlvo">
       <label class="label">Público Alvo</label>
+      <div class="options-container">
       <mat-checkbox formControlName="recemFormados">Recém-formados</mat-checkbox>
       <mat-checkbox formControlName="comExperiencia">Com experiência</mat-checkbox>
       <mat-checkbox formControlName="mudancaDeArea">Mudança de área</mat-checkbox>
       <mat-checkbox formControlName="especialistas">Especialistas</mat-checkbox>
       <mat-checkbox formControlName="outros">Outros</mat-checkbox>
     </div>
+  </section>
 
-    <!-- Formato de Supervisão -->
-    <div>
+    <section>
       <label class="label">Formato da Supervisão</label>
-      <mat-radio-group formControlName="formatoSupervisao">
+      <mat-radio-group formControlName="formatoSupervisao" class="options-container">
         <mat-radio-button value="individual">Individual</mat-radio-button>
         <mat-radio-button value="grupo">Grupo</mat-radio-button>
       </mat-radio-group>
-    </div>
+    </section>
 
-    <!-- Participantes -->
     <div formGroupName="participantes">
-      <label class="label">Participantes (se grupo)</label>
+      <label class="section-label">Participantes (se grupo)</label>
       <mat-form-field>
         <mat-label>Mínimo</mat-label>
         <input matInput type="number" formControlName="min" />
@@ -62,16 +72,32 @@
       </mat-form-field>
     </div>
 
-    <!-- Modalidade -->
-    <div formGroupName="modalidade" class="checkbox-group">
-      <label class="label">Modalidade</label>
+    <div class="form-grid">
+      <section formGroupName="modalidade">
+      <label class="section-label">Modalidade</label>
+      <div class="options-container vertical">
       <mat-checkbox formControlName="online">Online</mat-checkbox>
       <mat-checkbox formControlName="presencial">Presencial</mat-checkbox>
       <mat-checkbox formControlName="hibrido">Híbrido</mat-checkbox>
     </div>
+    </section>
 
-    <!-- Localização -->
-    <div formGroupName="localizacao" class="location-group">
+
+    <section formGroupName="frequencia">
+    <label class="section-label">Frequência das Sessões</label>
+            <div class="options-container vertical">
+                <mat-checkbox formControlName="semanal">Semanal</mat-checkbox>
+                <mat-checkbox formControlName="quinzenal">Quinzenal</mat-checkbox>
+                <mat-checkbox formControlName="mensal">Mensal</mat-checkbox>
+                <mat-checkbox formControlName="flexivel">Flexível</mat-checkbox>
+            </div>
+        </section>
+    </div>
+
+
+
+  
+    <div formGroupName="localizacao" class="form-grid">
       <mat-form-field appearance="outline">
         <mat-label>Endereço</mat-label>
         <input matInput formControlName="endereco" />
@@ -90,44 +116,47 @@
       </mat-form-field>
     </div>
 
-    <!-- Frequência -->
-    <div formGroupName="frequencia" class="checkbox-group">
-      <label class="label">Frequência</label>
-      <mat-checkbox formControlName="semanal">Semanal</mat-checkbox>
-      <mat-checkbox formControlName="quinzenal">Quinzenal</mat-checkbox>
-      <mat-checkbox formControlName="mensal">Mensal</mat-checkbox>
-      <mat-checkbox formControlName="flexivel">Flexível</mat-checkbox>
-    </div>
-
-    <!-- Disponibilidade -->
+   
+    <div class="horario-container">
     <mat-form-field appearance="outline">
-      <mat-label>Disponibilidade (data/hora)</mat-label>
+      <mat-label>Disponibilidade (data)</mat-label>
       <input matInput formControlName="disponibilidade" [matDatepicker]="picker" />
       <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
     </mat-form-field>
+  </div>
 
-    <!-- Plataformas -->
-    <div formGroupName="plataformas" class="checkbox-group">
+
+    
+    <div formGroupName="plataformas" class="form-grid">
+      <section>
       <label class="label">Plataformas</label>
+      <div class="options-container">
       <mat-checkbox formControlName="teams">Teams</mat-checkbox>
       <mat-checkbox formControlName="googleMeet">Google Meet</mat-checkbox>
       <mat-checkbox formControlName="zoom">Zoom</mat-checkbox>
-    </div>
+      </div>
+      </section>
 
-    <!-- Pagamento -->
-    <div formGroupName="formasPagamento" class="checkbox-group">
+      <section>
       <label class="label">Formas de Pagamento</label>
+      <div class="options-container">
       <mat-checkbox formControlName="pix">Pix</mat-checkbox>
       <mat-checkbox formControlName="cartaoCredito">Cartão de Crédito</mat-checkbox>
       <mat-checkbox formControlName="mercadoPago">Mercado Pago</mat-checkbox>
+
+      </div>
+    </section>
+
+
     </div>
   </form>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-flat-button color="primary" (click)="onSalvar()" [disabled]="ofertaForm.invalid">
+  <button class="button-cancelar" mat-button (click)="onCancelar()">Cancelar</button>
+  <button class="button-salvar" mat-flat-button color="primary" (click)="onSalvar()" [disabled]="ofertaForm.invalid">
     Criar Oferta
   </button>
-  <button mat-button (click)="onCancelar()">Cancelar</button>
+  
 </mat-dialog-actions>
