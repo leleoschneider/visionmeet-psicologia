@@ -6,6 +6,12 @@ import { CadastroComplementarComponent } from './components/cadastro-complementa
 import { HeaderComponent } from './components/header/header';
 import { PaginaOfertasComponent } from './components/pagina-ofertas/pagina-ofertas';
 import { PerfilUsuarioComponent } from './components/perfil-usuario/perfil-usuario';
+import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-oferta';
+import { MinhasSupervisoesComponent } from './components/minhas-supervisoes/minhas-supervisoes';
+import { FiltroSidebarComponent } from './components/filtro-sidebar/filtro-sidebar';
+import { LandingPageComponent } from './components/landing-page/landing-page';
+import { SobreNosComponent } from './components/sobre-nos/sobre-nos';
+import { SuporteComponent } from './components/suporte/suporte';
 
 export const routes: Routes = [
   {
@@ -38,9 +44,39 @@ export const routes: Routes = [
     title: 'Feed de Ofertas'
   },
 
-    {
+  {
     path: 'perfil-usuario',
     component: PerfilUsuarioComponent,
+    title: 'Perfil do usuário'
+  },
+
+    {
+    path: 'detalhe-oferta',
+    component: DetalheOfertaComponent,
+    title: 'Detalhes'
+  },
+
+  {
+    path: 'minhas-supervisoes',
+    component: MinhasSupervisoesComponent,
+    title: 'Minhas Supervisões'
+  },
+
+  {
+    path: 'landing-page',
+    component: LandingPageComponent,
+    title: 'Home'
+  },
+
+  {
+    path: 'sobre-nos',
+    component: SobreNosComponent,
+    title: 'Sobre Nós'
+  },
+
+  {
+    path: 'suporte',
+    component: SuporteComponent,
     title: 'Perfil do usuário'
   },
 

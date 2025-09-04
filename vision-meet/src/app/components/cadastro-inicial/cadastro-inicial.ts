@@ -10,6 +10,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Cadastro, Usuario } from '../../services/cadastro/cadastro';
+import { inject } from '@angular/core';
 import bcrypt from 'bcryptjs';
 
 @Component({
@@ -30,7 +31,7 @@ import bcrypt from 'bcryptjs';
     styleUrls: ['./cadastro-inicial.css']
 })
 export class CadastroInicialComponent {
-  cadastroForm: FormGroup;
+  cadastroForm!: FormGroup;
 
     nome: string = '';
     email: string = '';

@@ -11,7 +11,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  selector: 'app-filtro-sidebar',
+  selector: 'filtro-sidebar',
   standalone: true,
   imports: [
     CommonModule,
