@@ -44,7 +44,7 @@ export class PaginaOfertasComponent {
       autorAvaliacao: 5
     },
     {
-      id: 2,
+      id: 3,
       titulo: 'Terapia Individual',
       tipo: 'Presencial',
       crp: 'CRP 111.11111.11',
@@ -53,7 +53,32 @@ export class PaginaOfertasComponent {
       tags: ['TCC', 'Individual'],
       autorNome: 'Carlos Pereira',
       autorAvaliacao: 4
+    },
+    {
+      id: 4,
+      titulo: 'Terapia Individual',
+      tipo: 'Presencial',
+      crp: 'CRP 111.11111.11',
+      dataPublicacao: 'Publicado em junho, 2025',
+      descricao: 'Descrição da terapia individual. Foco em abordagens cognitivo-comportamentais para o tratamento de ansiedade e depressão, com um plano de tratamento personalizado.',
+      tags: ['TCC', 'Individual'],
+      autorNome: 'Carlos Pereira',
+      autorAvaliacao: 1
+    },
+
+    {
+      id: 5,
+      titulo: 'Terapia Individual',
+      tipo: 'Presencial',
+      crp: 'CRP 111.11111.11',
+      dataPublicacao: 'Publicado em junho, 2025',
+      descricao: 'Descrição da terapia individual. Foco em abordagens cognitivo-comportamentais para o tratamento de ansiedade e depressão, com um plano de tratamento personalizado.',
+      tags: ['TCC', 'Individual'],
+      autorNome: 'Carlos Pereira',
+      autorAvaliacao: 2
     }
+
+    
   ];
 
   abrirModalCriarOferta(): void {
