@@ -1,8 +1,29 @@
-<div class="search-page-container">
+<!-- REMOVA o <app-header> daqui de cima -->
+
+<div class="page-container">
+
   <aside class="sidebar">
-    <div class="sidebar-button">
-        <button class="button-modal" mat-raised-button color="primary" (click)="abrirModalCriarOferta()">
-      CRIAR OFERTA
+    <filtro-sidebar></filtro-sidebar>
+    <button class="button-criar-oferta" mat-raised-button color="primary" (click)="abrirModalCriarOferta()">
+      CRIAR UMA OFERTA
     </button>
-    </div>
   </aside>
+
+  <!-- Coluna da Direita: Busca e Lista de Ofertas -->
+  <main class="main-content">
+    <div class="search-bar-container">
+       <mat-form-field appearance="outline" class="search-input">
+        <input matInput placeholder="Buscar Psicólogo...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="ofertas-list">
+      @for (oferta of listaDeOfertas; track oferta.id) {
+        <app-card-oferta [oferta]="oferta"></app-card-oferta>
+      }
+    </div>
+  </main>
+</div>
+
+<!-- REMOVA o <app-footer> daqui de baixo -->
