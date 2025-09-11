@@ -1,0 +1,147 @@
+.page-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 32px auto; 
+  padding: 0 16px; 
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.main-content {
+  display: flex;
+  flex-direction: column;
+}
+.title {
+    font-size: 50px ;
+    color:#0b204c ;
+}
+.todos-cards {
+    display: flex;
+    padding: 10px;
+    width: 100%;
+}
+.card {
+    background-color: #ffff ;
+    width: 850px;
+    height: 300px;
+    border-radius: 22px;
+    display: flex;
+}
+.left {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.foto-supervisor {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin-top: 20px;
+}
+.text-left{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+.nome-supervisor{
+    color: #0b204c;
+    font-size: 22px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.supervisor{
+    font-size: 18px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.crp  {
+    font-size: 12px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 10px;
+}
+.right {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+}
+.top {
+    display: flex;
+    flex-direction: row;
+    height: 100px;
+}
+.top-title{
+    font-size: 28px;
+    color: #0b204c;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.top-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+}
+.situacao {
+    padding: 20px;
+    justify-content: end;
+    align-items: start;
+    display: flex;
+    width: 30%;
+}
+.situacao-text {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+}
+.top-right {
+    width: 400px;
+    padding: 20px;
+}
+.middle {
+    display: flex;
+    height: 50%;
+    align-items: center;
+    justify-content: space-around;
+}
+.foto-avatar{
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+}
+.avatar{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.sub-avatar {
+    font-size: 18px;
+}
+.bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+.visualizar {
+    background-color: #0b204c;
+    color: white;
+    font-weight: 600;
+    height: 30px;
+    width: 170px;
+    border-radius: 6px;
+}
+.descricao {
+    font-size: 18px;
+    font-weight: 300;
+}
