@@ -77,7 +77,7 @@ export const routes: Routes = [
   {
     path: 'suporte',
     component: SuporteComponent,
-    title: 'Perfil do usuário'
+    title: 'Suporte ao cliente'
   },
 
 ];
