@@ -49,6 +49,25 @@ export class MinhasSupervisoesComponent {
       frequencia: 'Mensal',
       data: '10/01/2026',
       horario: '14:00h'
+    },
+    {
+      foto: '/assets/images/mulher-sorrindo.png',
+      estrelas: '⭐ ⭐ ⭐ ⭐',
+      nome: 'Maria Souza',
+      cargo: 'Supervisora',
+      crp: '88/8888',
+      titulo: 'Supervisão Individual',
+      subtitulo: 'Presencial',
+      situacao: 'Disponível',
+      participantes: [
+        { foto: '/assets/images/psicologo.png', nome: 'Você' },
+        { foto: '/assets/images/sofa-vazio.png', nome: 'Vazio' },
+        { foto: '/assets/images/sofa-vazio.png', nome: 'Vazio' },
+        { foto: '/assets/images/sofa-vazio.png', nome: 'Vazio' }
+      ],
+      frequencia: 'Mensal',
+      data: '10/01/2026',
+      horario: '14:00h'
     }
   ];
 
