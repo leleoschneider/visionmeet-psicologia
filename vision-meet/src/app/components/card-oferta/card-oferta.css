@@ -1,0 +1,106 @@
+:host {
+  --primary-color: #2c3e50; 
+  --secondary-text-color: #7f8c8d; 
+  --border-color: #ecf0f1;
+  --tag-bg-color: #e0e0e0;
+  --star-filled-color: #f1c40f;
+}
+
+.oferta-card {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+  background-color: #FFF8F0;
+}
+
+.oferta-card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-header, .card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card-header h2 {
+  font-size: 1.5rem; 
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0 0 4px 0;
+}
+
+.tipo, .crp {
+  font-size: 0.9rem;
+  color: var(--secondary-text-color);
+  margin: 0;
+}
+
+.header-data {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem; 
+  color: var(--secondary-text-color);
+  white-space: nowrap; 
+}
+
+.descricao {
+  margin: 16px 0;
+  line-height: 1.6;
+  color: #34495e;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tag {
+  background-color: var(--tag-bg-color);
+  color: var(--secondary-text-color);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 16px 0;
+}
+
+.card-footer {
+  align-items: center;
+}
+
+.autor-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.autor-nome {
+  font-weight: 500;
+}
+
+.estrelas mat-icon {
+  color: #ccc; 
+  font-size: 20px;
+}
+
+.estrelas mat-icon.filled {
+  color: var(--star-filled-color);
+}
+
+.card-footer button {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: bold;
+}

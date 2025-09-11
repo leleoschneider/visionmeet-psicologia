@@ -1,11 +1,11 @@
 <mat-sidenav-container class="layout-container">
   <mat-sidenav #sidenav mode="over" [(opened)]="menuAberto" position="end">
       <div class="sidenav-links">
-          <a routerLink="/" (click)="fecharMenu()"><span>LOGIN</span></a>
+          <a routerLink="/login" (click)="fecharMenu()"><span>LOGIN</span></a>
           <a routerLink="/tipo-perfil" (click)="fecharMenu()"><span>CADASTRO</span></a>
           <a routerLink="/" (click)="fecharMenu()"><span>SUPERVISÃO</span></a>
-          <a routerLink="/" (click)="fecharMenu()"><span>SOBRE NÓS</span></a>
-          <a routerLink="/" (click)="fecharMenu()"><span>SUPORTE</span></a>
+          <a routerLink="/sobre-nos" (click)="fecharMenu()"><span>SOBRE NÓS</span></a>
+          <a routerLink="/suporte" (click)="fecharMenu()"><span>SUPORTE</span></a>
       </div>
   </mat-sidenav>
   <mat-sidenav-content>
@@ -16,11 +16,11 @@
             </a>
         </div>
         <div class="header-links desktop-links">
-            <a routerLink="/"><span>LOGIN</span></a>
+            <a routerLink="/login"><span>LOGIN</span></a>
             <a routerLink="/tipo-perfil"><span>CADASTRO</span></a>
             <a routerLink="/"><span>SUPERVISÃO</span></a>
-            <a routerLink="/"><span>SOBRE NÓS</span></a>
-            <a routerLink="/"><span>SUPORTE</span></a>
+            <a routerLink="/sobre-nos"><span>SOBRE NÓS</span></a>
+            <a routerLink="/suporte"><span>SUPORTE</span></a>
         </div>
         <button mat-icon-button (click)="toggleMenu()" class="menu-button">
             <mat-icon>menu</mat-icon>
