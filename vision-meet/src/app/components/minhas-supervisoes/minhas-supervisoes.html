@@ -1,61 +1,48 @@
- <div class="page-container">
-     <aside class="sidebar">
-        <filtro-sidebar></filtro-sidebar>
-        </aside>
-          <main class="main-content">
-            <p class="title">Minhas supervisões</p>
-            <div class="todos-cards">
-                <div class="card">
-                    <aside class="left">
-                            <img class="foto-supervisor" src="/assets/images/homem-sorrindo.png" alt="">
-                        <div class="estrelas">⭐ ⭐ ⭐ ⭐ ⭐</div>
-                        <div class="text-left">
-                            <p class="nome-supervisor">Renato Presoto</p>
-                            <p class="supervisor">Supervisor</p>
-                            <p class="crp">CRP: 99/9999</p>
-                        </div>
-                    </aside>
-                    <div class="right">
-                        <div class="top">
-                            <div class="top-right">
-                                <p class="top-title">Supervisão em Grupo</p>
-                                <p class="top-subtitle">Online e Hibrido</p>
-                            </div>
-                            <div class="situacao">
-                                <p class="situacao-text">Situação: Inscrito</p>
-                            </div>
-                        </div>
-                        <div class="middle">
-                            <div class="avatar">
-                                <img src="/assets/images/psicologo.png" alt="" class="foto-avatar">
-                                <p class="sub-avatar">Você</p>
-                            </div>
-                            <div class="avatar">
-                                <img src="/assets/images/mulher-sorrindo.png" alt="" class="foto-avatar">
-                                <p class="sub-avatar">Ana</p>
-                            </div>
-                            <div class="avatar">
-                                <img src="/assets/images/sofa-vazio.png" alt="" class="foto-avatar">
-                                <p class="sub-avatar">Vazio</p>
-                            </div>
-                            <div class="avatar">
-                                <img src="/assets/images/sofa-vazio.png" alt="" class="foto-avatar">
-                                <p class="sub-avatar">Vazio</p>
-                            </div>
-                            <div class="avatar">
-                                <img src="/assets/images/sofa-vazio.png" alt="" class="foto-avatar">
-                                <p class="sub-avatar">Vazio</p>
-                            </div>
-                        </div>
-                        <div class="bottom">
-                            <p class="descricao">Semanal</p>
-                            <p class="descricao">25/12/2025</p>
-                            <p class="descricao">Entre às 9:00h e 17:00h</p>
-                            <button class="visualizar">VISUALIZAR</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-          </main>
- </div>
+<div class="page-container">
+  <aside class="sidebar">
+    <filtro-sidebar></filtro-sidebar>
+  </aside>
 
+  <main class="main-content">
+    <p class="title">Minhas supervisões</p>
+    <div class="todos-cards">
+      <div class="card" *ngFor="let supervisao of supervisoes">
+        <aside class="left">
+          <img class="foto-supervisor" [src]="supervisao.foto" alt="">
+          <div class="estrelas">{{ supervisao.estrelas }}</div>
+          <div class="text-left">
+            <p class="nome-supervisor">{{ supervisao.nome }}</p>
+            <p class="supervisor">{{ supervisao.cargo }}</p>
+            <p class="crp">CRP: {{ supervisao.crp }}</p>
+          </div>
+        </aside>
+
+        <div class="right">
+          <div class="top">
+            <div class="top-right">
+              <p class="top-title">{{ supervisao.titulo }}</p>
+              <p class="top-subtitle">{{ supervisao.subtitulo }}</p>
+            </div>
+            <div class="situacao">
+              <p class="situacao-text">Situação: {{ supervisao.situacao }}</p>
+            </div>
+          </div>
+
+          <div class="middle">
+            <div class="avatar" *ngFor="let participante of supervisao.participantes">
+              <img [src]="participante.foto" alt="" class="foto-avatar">
+              <p class="sub-avatar">{{ participante.nome }}</p>
+            </div>
+          </div>
+
+          <div class="bottom">
+            <p class="descricao">{{ supervisao.frequencia }}</p>
+            <p class="descricao">{{ supervisao.data }}</p>
+            <p class="descricao">{{ supervisao.horario }}</p>
+            <button class="visualizar">VISUALIZAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
