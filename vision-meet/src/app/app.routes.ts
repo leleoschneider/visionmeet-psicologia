@@ -63,41 +63,4 @@ export const routes: Routes = [
       { path: '', redirectTo: 'home', pathMatch: 'full' }
     ]
   },
-
-  {
-    path: 'perfil-usuario',
-    component: PerfilUsuarioComponent,
-    title: 'Perfil do usuário'
-  },
-
-    {
-    path: 'detalhe-oferta',
-    component: DetalheOfertaComponent,
-    title: 'Detalhes'
-  },
-
-  {
-    path: 'minhas-supervisoes',
-    component: MinhasSupervisoesComponent,
-    title: 'Minhas Supervisões'
-  },
-
-  {
-    path: 'landing-page',
-    component: LandingPageComponent,
-    title: 'Home'
-  },
-
-  {
-    path: 'sobre-nos',
-    component: SobreNosComponent,
-    title: 'Sobre Nós'
-  },
-
-  {
-    path: 'suporte',
-    component: SuporteComponent,
-    title: 'Suporte ao cliente'
-  },
-
 ];
