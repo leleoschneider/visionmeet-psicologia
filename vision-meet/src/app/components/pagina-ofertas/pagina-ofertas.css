@@ -1,0 +1,66 @@
+:host {
+  background-color: #F0F2F5;
+  display: block;
+}
+
+:host ::ng-deep .search-input .mat-mdc-text-field-wrapper {
+  background-color: #FFF8F0;
+}
+
+.page-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 32px auto; 
+  padding: 0 16px; 
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.button-criar-oferta {
+  margin: 16px 16px;
+  padding: 8px;
+  border-radius: 4px;
+  background-color: #0b204c !important;
+  color: #FFF !important;
+  width: 270px;
+
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-input {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.search-input .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.ofertas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; 
+}
+
+.mat-mdc-form-field-flex {
+
+  background-color: white;
+}
+
+.search-input .mdc-text-field--outlined {
+  border-radius: 8px; 
+}

@@ -1,0 +1,141 @@
+.cadastro-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  background-color: #F0F2F5;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-panel {
+  display: none;
+  background-size: cover;
+  background-position: center;
+  width: 25%;
+  height: 100%;
+  background-image: url('/assets/images/mulher-sorrindo.png');
+}
+
+.coluna-formulario {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.form-card {
+  background-color: #FFF8F0;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+}
+
+.formulario-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  margin-bottom: 8px;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-header h2 {
+  font-size: 24px;
+  color: #1a2a55;
+  margin: 0;
+}
+
+.form-header p {
+  font-size: 14px;
+  color: #6a7187;
+  margin-top: 6px;
+}
+
+hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #e0e0e0;
+  margin-bottom: 10px;
+}
+
+.botoes-acao {
+  display: flex;
+  gap: 12px;
+}
+
+.botao-finalizar {
+  width: 50% !important;
+  height: 44px;
+  background-color: #1a2a55 !important;
+  color: white;
+  font-size: 15px;
+  border-radius: 4px;
+}
+
+.botao-anterior {
+  width: 50% !important;
+  height: 44px;
+  font-size: 15px;
+  border-radius: 4px;
+  background-color: #1a2a55 !important;
+}
+
+.link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.login-link a {
+  color: #0062E6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+:host ::ng-deep .mat-mdc-text-field-wrapper {
+  height: 44px;
+  width: 100%;
+}
+
+:host ::ng-deep .mat-mdc-form-field-infix {
+  display: flex;
+  align-items: center;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+:host ::ng-deep .mat-mdc-input-element {
+  font-size: 14px !important;
+}
+
+@media (min-width: 900px) {
+  .image-panel {
+    display: block;
+  }
+}
