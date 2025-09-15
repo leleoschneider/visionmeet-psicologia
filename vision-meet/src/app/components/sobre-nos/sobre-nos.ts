@@ -17,7 +17,7 @@ export class SobreNosComponent {
       atribuicao: 'Desenvolvedor Back-end',
       imagem: '/assets/images/renato-presoto.png',
       linkedin: 'https://linkedin.com/in/renato-presoto',
-      email: 'renato@email.com',
+      email: 'renatopresoto1@gmail.com',
       sobre: 'loremx1'
     },
     {

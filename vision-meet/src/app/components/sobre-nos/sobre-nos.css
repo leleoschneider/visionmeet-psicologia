@@ -43,6 +43,7 @@
 }
 .profile-pic{
     width: 350px;
+    height: auto;
     background-color: #a4c0fb;
     border-radius: 20px 20px 0 0;
 }
