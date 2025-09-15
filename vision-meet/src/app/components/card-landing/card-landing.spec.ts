@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LandingPageComponent } from './landing-page';
+import { CardLandingComponent } from './card-landing';
 
-describe('LandingPage', () => {
-  let component: LandingPageComponent;
-  let fixture: ComponentFixture<LandingPageComponent>;
+describe('CardLanding', () => {
+  let component: CardLandingComponent;
+  let fixture: ComponentFixture<CardLandingComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LandingPageComponent]
+      imports: [CardLandingComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(LandingPageComponent);
+    fixture = TestBed.createComponent(CardLandingComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

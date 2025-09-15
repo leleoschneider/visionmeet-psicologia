@@ -1,0 +1,25 @@
+<mat-card class="profissional-card">
+  <mat-card-content>
+    <div class="card-header">
+      <img [src]="oferta.autorImagemUrl" [alt]="'Foto de ' + oferta.autorNome">
+      <div class="header-texto">
+        <h3>{{ oferta.autorNome }}</h3>
+        <p class="titulo">{{ oferta.autorTitulo }}</p>
+        <p class="crp">{{ oferta.crp }}</p>
+      </div>
+    </div>
+    <p class="descricao">{{ oferta.descricao }}</p>
+    <div class="tags-container">
+      @for(tag of oferta.tags; track tag) {
+        <span class="tag">{{ tag }}</span>
+      }
+    </div>
+    <div class="card-footer">
+      <div class="data-publicacao">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ oferta.dataPublicacao }}</span>
+      </div>
+      <button mat-flat-button color="primary" routerLink="/detalhe-oferta">Visualizar</button>
+    </div>
+  </mat-card-content>
+</mat-card>
