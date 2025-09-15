@@ -3,29 +3,24 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink } from '@angular/router';
-import { MatSidenavModule } from '@angular/material/sidenav';
 
 @Component({
   selector: 'app-header',
+  standalone: true,
   imports: [
     MatToolbarModule,
     MatButtonModule,
     MatIconModule,
     RouterLink,
-    MatSidenavModule,
   ],
-  templateUrl: './header.html',
+  templateUrl: './header.html', 
   styleUrl: './header.css'
 })
 export class HeaderComponent {
 
-  menuAberto = false;
+  isMenuOpen = false;
 
   toggleMenu() {
-    this.menuAberto = !this.menuAberto;
-  }
-
-  fecharMenu() {
-    this.menuAberto = false;
+    this.isMenuOpen = !this.isMenuOpen;
   }
 }
