@@ -32,11 +32,15 @@
   width: 100%;
   max-width: 420px;
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .form-header {
   text-align: center;
   margin-bottom: 20px;
+  width: 100%;
 }
 
 .form-header h2 {
@@ -51,13 +55,31 @@
   margin-top: 6px;
 }
 
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* === NOVA REGRA === */
+/* Adicionando espaçamento vertical entre as linhas de campos */
 .form-row {
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 20px;
+}
+/* ================== */
+
+/* Regra geral para todos os campos que não estão em uma linha (row) */
+.form-card > form > mat-form-field {
+  width: 100%;
 }
 
-mat-form-field {
-  width: 100%;
+/* Seletor específico para campos em uma linha (com a classe 'form-row') */
+.form-row mat-form-field {
+  flex: 1 1 calc(50% - 6px);
 }
 
 mat-label {
@@ -65,6 +87,11 @@ mat-label {
   align-items: center;
   font-size: 14px;
   margin-bottom: 8px;
+}
+
+/* Corrigindo a sobreposição das mensagens de erro */
+mat-error {
+  display: block;
 }
 
 /* Botão Próximo */
@@ -104,12 +131,14 @@ mat-label {
 }
 
 :host ::ng-deep .mat-mdc-form-field {
-  margin-bottom: 8px;
+  margin-bottom: 0px;
 }
 
 :host ::ng-deep .mat-mdc-text-field-wrapper {
-  height: 44px;
+  height: 44px !important;
   width: 100%;
+  display: flex;
+  align-items: center;
 }
 
 :host ::ng-deep .mat-mdc-input-element {
@@ -125,6 +154,28 @@ mat-label {
   align-items: center;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
+}
+
+/* ===================== */
+/* AJUSTE PARA O SELECT  */
+/* ===================== */
+:host ::ng-deep .mat-mdc-select {
+  height: 44px !important; /* mesma altura dos inputs */
+  display: flex;
+  align-items: center;
+}
+
+:host ::ng-deep .mat-mdc-select-trigger {
+  height: 100% !important;
+  display: flex;
+  align-items: center;
+}
+
+:host ::ng-deep .mat-mdc-select-value {
+  font-size: 14px !important;
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
 }
 
 hr {
