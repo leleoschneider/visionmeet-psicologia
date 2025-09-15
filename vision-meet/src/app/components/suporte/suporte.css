@@ -1,0 +1,239 @@
+:host {
+  display: block;
+  background-color: #F0F2F5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.support-container {
+  max-width: 980px;
+  margin: 30px auto 50px auto;
+  padding: 60px 70px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+  font-family: 'Roboto', sans-serif;
+}
+
+.title-section {
+  text-align: center;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 24px;
+}
+
+.title-section h1 {
+  font-size: 2.7rem;
+  font-weight: 500;
+  color: #3f51b5;
+  margin: 0;
+}
+
+.title-section .subtitle {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  text-align: justify;
+  color: #555;
+  line-height: 1.7;
+  margin: 30px 0 40px 0;
+}
+
+.mat-expansion-panel {
+  box-shadow: none !important;
+  border-bottom: 1px solid #e7e7e7;
+  border-radius: 0 !important;
+}
+
+.mat-expansion-panel-header {
+  padding: 24px 12px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.panel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  margin-right: 24px;
+  background-color: #e8eaf6;
+  border-radius: 50%;
+  color: #3f51b5;
+}
+
+.panel-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-text .title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.panel-text .description {
+  font-size: 0.95rem;
+  color: #7f8c8d;
+}
+
+.mat-accordion > .mat-expansion-panel:last-of-type {
+  border-bottom: none;
+}
+
+::ng-deep .mat-expansion-panel-body {
+  padding: 0 0 32px 96px;
+}
+
+.faq-content {
+  padding-left: 96px;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-field-full-width {
+  width: 100%;
+}
+
+.info-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  margin: 24px 0;
+}
+
+.button-group {
+  display: flex;
+  margin-top: 24px;
+  gap: 16px;
+}
+
+.button-group.space-between {
+  justify-content: space-between;
+}
+
+.button-group.end {
+  justify-content: end;
+}
+
+.button-group button {
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #3f51b5;
+}
+
+.nested-accordion {
+  margin-top: 24px;
+}
+
+.nested-panel {
+  box-shadow: none !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 4px !important;
+  margin-bottom: 12px;
+}
+
+.nested-panel .mat-expansion-panel-header {
+  padding: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.faq-answer {
+  padding: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.feedback-section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.feedback-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.still-need-help {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.still-need-help span {
+  font-weight: 500;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+
+  .support-container {
+    padding: 30px 20px;
+    margin: 20px 10px;
+  }
+
+  .title-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .panel-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .panel-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    margin-right: 0;
+  }
+
+  .panel-icon mat-icon {
+    font-size: 20px;
+  }
+
+  .panel-text .title {
+    font-size: 1.1rem;
+  }
+
+  .panel-text .description {
+    font-size: 0.85rem;
+  }
+
+  ::ng-deep .mat-expansion-panel-body,
+  .faq-content {
+    padding: 0 16px 24px 16px;
+  }
+}
