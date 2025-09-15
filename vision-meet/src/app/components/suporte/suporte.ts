@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HeaderComponent } from '../header/header';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,7 +11,6 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'suporte',
   imports: [
     CommonModule,
-    HeaderComponent,
     MatExpansionModule,
     MatIconModule,
     MatFormFieldModule,
