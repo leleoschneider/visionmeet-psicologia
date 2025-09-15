@@ -1,1 +1,210 @@
-<p>suporte works!</p>
+  <div class="support-container">
+
+    <div class="title-section">
+      <h1>Suporte</h1>
+      <p class="subtitle">Como podemos te ajudar?</p>
+    </div>
+
+    <p class="intro-text">
+      Bem-vindo(a) à nossa área de suporte. Sabemos que buscar ajuda nem sempre é simples, mas você não precisa enfrentar seus desafios sozinho(a). Este espaço foi criado para oferecer acolhimento e orientação, além de esclarecer todas as dúvidas sobre nossos serviços, processos de atendimento e formas de cuidado. Nossa equipe está preparada para ouvir com empatia e responder com responsabilidade, garantindo que você se sinta amparado(a) em cada etapa. Cuidar da sua saúde mental é um ato de coragem, e você pode contar conosco para caminhar junto nessa jornada. Se precisar, entre em contato pelos canais disponíveis e fale com a gente a qualquer momento.
+    </p>
+
+    <mat-accordion>
+
+      <!-- Painel 1: Atendimento -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <div class="panel-header">
+            <div class="panel-icon">
+              <mat-icon>headset_mic</mat-icon>
+            </div>
+            <div class="panel-text">
+              <span class="title">Atendimento</span>
+              <span class="description">Entre em contato com um de nossos atendentes em tempo real.</span>
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+
+        <div class="panel-content">
+          <p class="form-label">Selecione a opção que melhor se encaixa no seu problema.</p>
+          <mat-form-field appearance="outline" class="form-field-full-width">
+            <mat-label>Motivo para contato...</mat-label>
+            <mat-select>
+              <mat-option *ngFor="let motivo of motivosContato" [value]="motivo.value">
+                {{motivo.viewValue}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <p class="form-label">Faça uma breve descrição sobre o motivo de contato.</p>
+          <mat-form-field appearance="outline" class="form-field-full-width">
+            <mat-label>Descrição...</mat-label>
+            <textarea matInput rows="4"></textarea>
+          </mat-form-field>
+
+          <p class="info-text">Aguarde alguns minutos enquanto realizamos a análise do seu pedido.</p>
+          <div class="button-group space-between">
+            <button mat-raised-button>Cancelar Pedido</button>
+            <button mat-raised-button color="primary">Acionar Atendimento</button>
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Painel 2: Central de Ajuda -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <div class="panel-header">
+            <div class="panel-icon">
+              <mat-icon>help_outline</mat-icon>
+            </div>
+            <div class="panel-text">
+              <span class="title">Central de Ajuda</span>
+              <span class="description">Dúvidas sobre o nosso site? Consulte aqui.</span>
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+
+        <div class="panel-content">
+          <p class="form-label">Aplique um filtro com a palavra-chave.</p>
+          <mat-form-field appearance="outline" class="form-field-full-width">
+            <mat-label>Descreva...</mat-label>
+            <input matInput>
+          </mat-form-field>
+
+          <mat-accordion class="nested-accordion">
+            <mat-expansion-panel class="nested-panel">
+              <mat-expansion-panel-header>Dúvidas sobre o pagamento</mat-expansion-panel-header>
+              <p>Informações sobre pagamentos vão aqui...</p>
+            </mat-expansion-panel>
+            <mat-expansion-panel class="nested-panel">
+              <mat-expansion-panel-header>Como registrar um cartão?</mat-expansion-panel-header>
+              <p>Passo a passo para registrar um cartão vai aqui...</p>
+            </mat-expansion-panel>
+            <mat-expansion-panel class="nested-panel">
+              <mat-expansion-panel-header>Procedimentos de uma reunião</mat-expansion-panel-header>
+              <p>Informações sobre reuniões vão aqui...</p>
+            </mat-expansion-panel>
+            <mat-expansion-panel class="nested-panel">
+              <mat-expansion-panel-header>Reembolso de pagamento</mat-expansion-panel-header>
+              <p>Política e procedimento de reembolso vão aqui...</p>
+            </mat-expansion-panel>
+          </mat-accordion>
+          <p class="info-text">...</p>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Painel 3: Chamado -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <div class="panel-header">
+            <div class="panel-icon">
+              <mat-icon>sms</mat-icon>
+            </div>
+            <div class="panel-text">
+              <span class="title">Chamado</span>
+              <span class="description">Registre um problema sobre o site ou faça uma solicitação personalizada.</span>
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+
+        <div class="panel-content">
+          <p class="form-label">Descrição detalhada sobre o problema encontrado:</p>
+          <mat-form-field appearance="outline" class="form-field-full-width">
+            <mat-label>Informe aqui o erro ou dificuldade que você está enfrentando...</mat-label>
+            <textarea matInput rows="6"></textarea>
+          </mat-form-field>
+
+          <p class="form-label">Anexo de uma imagem/vídeo sobre o problema relatado (opcional).</p>
+          <mat-form-field appearance="outline" class="form-field-full-width">
+            <mat-label>Anexo.</mat-label>
+            <input matInput>
+            <mat-icon matSuffix>attachment</mat-icon>
+          </mat-form-field>
+
+          <div class="button-group end">
+            <button mat-raised-button color="primary">Concluir</button>
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <!-- Painel 4: FAQ -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <div class="panel-header">
+            <div class="panel-icon">
+              <mat-icon>question_answer</mat-icon>
+            </div>
+            <div class="panel-text">
+              <span class="title">FAQ</span>
+              <span class="description">Aqui estão as perguntas mais frequentes de nossos usuários.</span>
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+
+        <!-- Acordeão aninhado para as perguntas e respostas -->
+        <div class="panel-content">
+          <mat-accordion class="nested-accordion">
+
+            <!-- Pergunta 1 -->
+            <mat-expansion-panel class="nested-panel">
+              <mat-expansion-panel-header>Como funciona o processo de Supervisão?</mat-expansion-panel-header>
+              <div class="faq-answer">
+                <p>O nosso processo de Supervisão foi desenhado para profissionais que buscam aprimorar suas práticas. Um supervisor experiente pode entrar em uma sessão em tempo real como ouvinte, fornecer feedback pós-sessão ou analisar gravações de forma segura e confidencial, tudo dentro da plataforma.</p>
+              </div>
+              <div class="feedback-section">
+                <span>Esta resposta foi útil?</span>
+                <div class="feedback-buttons">
+                  <button mat-icon-button aria-label="Sim, foi útil">
+                    <mat-icon>thumb_up_off_alt</mat-icon>
+                  </button>
+                  <button mat-icon-button aria-label="Não, não foi útil">
+                    <mat-icon>thumb_down_off_alt</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </mat-expansion-panel>
+
+            <!-- Pergunta 2 -->
+            <mat-expansion-panel class="nested-panel">
+              <mat-expansion-panel-header>Meus dados e os das minhas sessões estão seguros?</mat-expansion-panel-header>
+              <div class="faq-answer">
+                <p>Absolutamente. A segurança é nossa maior prioridade. Todas as comunicações são criptografadas de ponta a ponta. Seguimos as melhores práticas de segurança de dados para garantir a confidencialidade e a integridade de todas as informações trocadas na plataforma.</p>
+              </div>
+              <div class="feedback-section">
+                <span>Esta resposta foi útil?</span>
+                <div class="feedback-buttons">
+                  <button mat-icon-button aria-label="Sim, foi útil">
+                    <mat-icon>thumb_up_off_alt</mat-icon>
+                  </button>
+                  <button mat-icon-button aria-label="Não, não foi útil">
+                    <mat-icon>thumb_down_off_alt</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </mat-expansion-panel>
+
+            <!-- Pergunta 3 -->
+            <mat-expansion-panel class="nested-panel">
+              <mat-expansion-panel-header>Como faço para alterar ou cancelar meu plano?</mat-expansion-panel-header>
+              <div class="faq-answer">
+                <p>Você pode gerenciar seu plano a qualquer momento. Basta acessar a seção "Meu Perfil", clicar em "Assinatura" e seguir as instruções para upgrade, downgrade ou cancelamento. As alterações entram em vigor no próximo ciclo de faturamento.</p>
+              </div>
+              <div class="feedback-section">
+                <span>Esta resposta foi útil?</span>
+                <div class="feedback-buttons">
+                  <button mat-icon-button aria-label="Sim, foi útil">
+                    <mat-icon>thumb_up_off_alt</mat-icon>
+                  </button>
+                  <button mat-icon-button aria-label="Não, não foi útil">
+                    <mat-icon>thumb_down_off_alt</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </mat-expansion-panel>
+
+          </mat-accordion>
+        </div>
+      </mat-expansion-panel>
+
+    </mat-accordion>
+  </div>
