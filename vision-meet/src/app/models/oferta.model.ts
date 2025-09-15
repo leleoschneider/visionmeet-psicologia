@@ -9,3 +9,17 @@ export interface Oferta {
   autorNome: string;
   autorAvaliacao: number; 
 }
+
+export interface OfertaComAutor {
+  id: number;
+  autorNome: string;
+  autorTitulo: string;
+  autorImagemUrl: string;
+  crp: string;
+  descricao: string;
+  tags: string[];
+  dataPublicacao: string;
+  titulo: string;
+  tipo: string;
+  autorAvaliacao: number;
+}

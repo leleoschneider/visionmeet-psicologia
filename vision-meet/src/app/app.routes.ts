@@ -5,7 +5,7 @@ import { TipoPerfilComponent } from './components/tipo-perfil/tipo-perfil';
 import { CadastroInicialComponent } from './components/cadastro-inicial/cadastro-inicial';
 import { CadastroComplementarComponent } from './components/cadastro-complementar/cadastro-complementar';
 import { PaginaOfertasComponent } from './components/pagina-ofertas/pagina-ofertas';
-import { LandingPageComponent } from './components/landing-page/landing-page';
+import { LandingComponent } from './components/landing/landing';
 import { SobreNosComponent } from './components/sobre-nos/sobre-nos';
 import { SuporteComponent } from './components/suporte/suporte';
 import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-oferta';
@@ -33,6 +33,12 @@ export const routes: Routes = [
     path: 'cadastro-complementar',
     component: CadastroComplementarComponent,
     title: 'Cadastro'
+  },
+
+  {
+    path: 'detalhe-oferta',
+    component: DetalheOfertaComponent,
+    title: 'Detallhes'
   },
 
   {
@@ -66,12 +72,12 @@ export const routes: Routes = [
         title: 'Minhas Supervisões'
       },
       {
-        path: 'home', 
-        component: LandingPageComponent,
+        path: 'landing', 
+        component: LandingComponent,
         title: 'Home'
       },
       // redireciona a rota raiz para uma página padrão com layout
-      { path: '', redirectTo: 'home', pathMatch: 'full' }
+      { path: '', redirectTo: 'landing', pathMatch: 'full' }
     ]
   },
 ];
