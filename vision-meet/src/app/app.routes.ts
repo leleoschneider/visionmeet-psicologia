@@ -9,6 +9,7 @@ import { LandingComponent } from './components/landing/landing';
 import { SobreNosComponent } from './components/sobre-nos/sobre-nos';
 import { SuporteComponent } from './components/suporte/suporte';
 import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-oferta';
+import { MinhasSupervisoesComponent } from './components/minhas-supervisoes/minhas-supervisoes';
 
 
 export const routes: Routes = [
@@ -60,7 +61,16 @@ export const routes: Routes = [
         component: SuporteComponent,
         title: 'Suporte'
       },
-      
+      {
+        path: 'detalhe-oferta', 
+        component: DetalheOfertaComponent,
+        title: 'Detalhes da Supervisão'
+      },
+      {
+        path: 'minhas-supervisoes', 
+        component: MinhasSupervisoesComponent,
+        title: 'Minhas Supervisões'
+      },
       {
         path: 'landing', 
         component: LandingComponent,
