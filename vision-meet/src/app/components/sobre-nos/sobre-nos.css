@@ -1,0 +1,76 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    align-items: center;
+    gap: 40px;
+}
+.card {
+    background-color: #ffff;
+    width: 80%;
+    height: auto;
+    display: flex;
+    border-radius: 20px;
+    padding: 60px;
+}
+.left{
+    display: flex;
+    flex-direction: column;
+}
+.up {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #0b204c;
+    border-radius: 20px 20px 0 0;
+}
+.down{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    background-color: #0b204c;
+    gap: 30px;
+    border-radius: 0 0 20px 20px ;
+}
+.right {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    padding-left: 30px;
+}
+.profile-pic{
+    width: 350px;
+    background-color: #a4c0fb;
+    border-radius: 20px 20px 0 0;
+}
+.nome{
+    font-size: 40px;
+    color:white;
+    padding: 0;
+    margin: 20px;
+}
+.atribuicao{
+    padding: 0;
+    margin: 10px;
+    font-size: 30px;
+    color: white;
+}
+.titulo{
+    font-size: 60px;
+    color: #0b204c;
+    margin: 0px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+.sobre {
+    font-size: 22px;
+    text-align: justify;
+    line-height: 1.2;
+}
+.bi{
+    color: white;
+    height: 50px;
+}
