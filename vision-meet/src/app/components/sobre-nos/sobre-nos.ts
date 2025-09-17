@@ -1,32 +1,58 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { AnimateOnScrollDirective } from '../../directives/animate-on-scroll';
 
 @Component({
-  selector: 'sobre-nos',
+  selector: 'app-about-us',
+  standalone: true,
   imports: [
-    CommonModule
+    CommonModule,
+    MatCardModule,
+    MatButtonModule,
+    AnimateOnScrollDirective 
   ],
   templateUrl: './sobre-nos.html',
-  styleUrl: './sobre-nos.css'
+  styleUrls: ['./sobre-nos.css']
 })
 export class SobreNosComponent {
-
-  pessoas = [
+  
+  teamMembers = [
     {
-      nome: 'Renato Presoto',
-      atribuicao: 'Desenvolvedor Back-end',
-      imagem: '/assets/images/renato-presoto.png',
-      linkedin: 'https://linkedin.com/in/renato-presoto',
-      email: 'renato@email.com',
-      sobre: 'loremx1'
+      name: 'Renato Presoto',
+      role: 'Desenvolvedor Backend',
+      imageUrl: '/assets/images/renato-presoto.png',
+      linkedin: 'https://linkedin.com/in/',
+      gitlab: 'https://gitlab.com/',
+      email: 'mailto:ana.silva@visionmeet.com'
     },
     {
-      nome: 'Maria Silva',
-      atribuicao: 'UX Designer',
-      imagem: '/assets/images/mulher-sorrindo.png',
-      linkedin: 'https://linkedin.com/in/maria',
-      email: 'maria@email.com',
-      sobre: 'Profissional com experiência em design de interfaces e usabilidade...'
-    }
+      name: 'Renato Presoto',
+      role: 'Desenvolvedor Backend',
+      imageUrl: '/assets/images/renato-presoto.png',
+      linkedin: 'https://linkedin.com/in/',
+      gitlab: 'https://gitlab.com/',
+      email: 'mailto:ana.silva@visionmeet.com'
+    },
+    {
+      name: 'Renato Presoto',
+      role: 'Desenvolvedor Backend',
+      imageUrl: '/assets/images/renato-presoto.png',
+      linkedin: 'https://linkedin.com/in/',
+      gitlab: 'https://gitlab.com/',
+      email: 'mailto:ana.silva@visionmeet.com'
+    },
+    {
+      name: 'Renato Presoto',
+      role: 'Desenvolvedor Backend',
+      imageUrl: '/assets/images/renato-presoto.png',
+      linkedin: 'https://linkedin.com/in/',
+      gitlab: 'https://gitlab.com/',
+      email: 'mailto:ana.silva@visionmeet.com'
+    },
+ 
   ];
+
+  constructor() { }
 }
