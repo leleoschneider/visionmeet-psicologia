@@ -1,59 +1,53 @@
-<div class="container">
-  <div class="card" *ngFor="let pessoa of pessoas">
-    <aside class="left">
-      <div class="up">
-        <img class="profile-pic" [src]="pessoa.imagem" alt="">
-        <p class="nome">{{ pessoa.nome }}</p>
-        <p class="atribuicao">{{ pessoa.atribuicao }}</p>
-      </div>
-      <div class="down">
-        <a *ngIf="pessoa.linkedin" [href]="pessoa.linkedin" target="_blank">
-          <img class="bi" src="/assets/icons/linkedin.png" alt="">
-        </a>
-        <a *ngIf="pessoa.email" [href]="'mailto:' + pessoa.email">
-          <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor"
-            class="bi bi-envelope-at" viewBox="0 0 16 16">
-            <path
-              d="M2 2a2 2 0 0 0-2 2v8.01A2 2 0 0 0 2 14h5.5a.5.5 0 0 0 0-1H2a1 
-              1 0 0 1-.966-.741l5.64-3.471L8 
-              9.583l7-4.2V8.5a.5.5 0 0 0 1 
-              0V4a2 2 0 0 0-2-2zm3.708 
-              6.208L1 11.105V5.383zM1 
-              4.217V4a1 1 0 0 1 1-1h12a1 1 0 
-              0 1 1 1v.217l-7 4.2z" />
-            <path
-              d="M14.247 14.269c1.01 0 
-              1.587-.857 
-              1.587-2.025v-.21C15.834 
-              10.43 14.64 9 12.52 9h-.035C10.42 
-              9 9 10.36 9 
-              12.432v.214C9 14.82 10.438 16 
-              12.358 16h.044c.594 0 
-              1.018-.074 
-              1.237-.175v-.73c-.245.11-.673.18-1.18.18h-.044c-1.334 
-              0-2.571-.788-2.571-2.655v-.157c0-1.657 
-              1.058-2.724 
-              2.64-2.724h.04c1.535 0 
-              2.484 1.05 2.484 
-              2.326v.118c0 
-              .975-.324 1.39-.639 
-              1.39-.232 0-.41-.148-.41-.42v-2.19h-.906v.569h-.03c-.084-.298-.368-.63-.954-.63-.778 
-              0-1.259.555-1.259 
-              1.4v.528c0 .892.49 
-              1.434 1.26 
-              1.434.471 0 .896-.227 
-              1.014-.643h.043c.118.42.617.648 
-              1.12.648m-2.453-1.588v-.227c0-.546.227-.791.573-.791.297 
-              0 .572.192.572.708v.367c0 
-              .573-.253.744-.564.744-.354 
-              0-.581-.215-.581-.8Z" />
-          </svg>
-        </a>
-      </div>
-    </aside>
-    <div class="right">
-      <p class="titulo">Sobre {{ pessoa.nome }}</p>
-      <p class="sobre">{{ pessoa.sobre }}</p>
+<main class="about-us-container">
+  <section class="hero-section" appAnimateOnScroll>
+    <div class="hero-content">
+      <p class="kicker">SOBRE NÓS</p>
+      <h1 class="headline">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos dolorum nulla officia quia sed minus voluptatum labor <span class="highlight">s dolorum</span> onsectetur.
+      </h1>
+      <p class="sub-headline">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid molestias, dicta soluta ad, repudiandae sit quisquam distinctio deserunt tempore itaque quas voluptates laboriosam veniam velit nihil facilis, modi optio ullam! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Beatae quae mollitia debitis ipsam laborum natus, molestias rerum recusandae atque adipisci minus laudantium, at, modi a provident labore quod vitae fuga.
+      </p>
     </div>
-  </div>
-</div>
+    <div class="hero-image-wrapper">
+      <div class="background-shape"></div>
+      <div class="dots-pattern"></div>
+      <img src="assets/images/logovisionmeetbranco.png" 
+           alt="Pessoa trabalhando em um escritório moderno">
+    </div>
+  </section>
+
+  <section class="team-section" appAnimateOnScroll>
+    <h2 class="section-title">Nossa Equipe</h2>
+    <p class="section-subtitle">As pessoas por trás da nossa missão.</p>
+    <div class="team-grid">
+      <mat-card class="team-member-card" *ngFor="let member of teamMembers">
+        <img mat-card-image [src]="member.imageUrl" [alt]="'Foto de ' + member.name">
+        <mat-card-header>
+          <mat-card-title>{{ member.name }}</mat-card-title>
+          <mat-card-subtitle>{{ member.role }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-actions class="member-actions">
+          <a [href]="member.linkedin" target="_blank" *ngIf="member.linkedin" class="icon-link" aria-label="LinkedIn profile">
+            <img src="assets/icons/linkedin.svg" alt="LinkedIn Icon" class="social-icon">
+          </a>
+          <a [href]="member.gitlab" target="_blank" *ngIf="member.gitlab" class="icon-link" aria-label="GitLab profile">
+            <img src="assets/icons/gitlab.svg" alt="GitLab Icon" class="social-icon">
+          </a>
+          <a [href]="member.email" *ngIf="member.email" class="icon-link" aria-label="Send email">
+            <img src="assets/icons/mail.svg" alt="Email Icon" class="social-icon">
+          </a>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </section>
+
+ 
+  <section class="story-section" appAnimateOnScroll>
+    <h2 class="section-title">A História do Vision Meet</h2>
+    <div class="story-content">
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam aut voluptatum veritatis totam! Repellat laudantium enim eveniet delectus ab, doloremque, ut perspiciatis doloribus architecto necessitatibus corporis vero corrupti odio vel. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magni, provident cupiditate deleniti veniam aperiam harum nisi, quibusdam vitae, porro natus eligendi. Et incidunt quod repellendus officiis? Ipsa exercitationem quisquam facere. Lorem ipsum dolor sit amet consectetur adipisicing elit. Id, alias quae possimus ullam aliquam, minus laboriosam repudiandae modi ex, fugit harum distinctio culpa velit soluta obcaecati consequuntur incidunt nostrum non. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia asperiores laudantium magni est omnis quasi possimus et, deserunt quas officia officiis, vero nisi debitis labore voluptatum quisquam voluptatibus cumque a. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quae a illo, dignissimos iure aut quod, nemo quam reiciendis, nisi fuga doloribus accusamus eius voluptate veniam architecto. Rem mollitia repellat ipsa?</p>
+   
+    </div>
+  </section>
+</main>
