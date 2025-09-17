@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink } from '@angular/router';
+import { Logout } from '../logout/logout';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-header',
@@ -12,15 +14,25 @@ import { RouterLink } from '@angular/router';
     MatButtonModule,
     MatIconModule,
     RouterLink,
+    MatDialogModule,
   ],
-  templateUrl: './header.html', 
+  templateUrl: './header.html',
   styleUrl: './header.css'
 })
 export class HeaderComponent {
+  private dialog = inject(MatDialog);
 
   isMenuOpen = false;
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  OpenModalLogout(): void {
+    this.dialog.open(Logout, {
+      width: '1200px',
+      maxWidth: '95vw',
+      autoFocus: 'first-tabbable'
+    });
   }
 }
