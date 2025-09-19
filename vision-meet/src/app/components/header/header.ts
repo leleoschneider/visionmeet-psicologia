@@ -5,6 +5,8 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink } from '@angular/router';
 import { Logout } from '../logout/logout';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { Cadastro } from '../../services/cadastro/cadastro';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
@@ -15,12 +17,14 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
     MatIconModule,
     RouterLink,
     MatDialogModule,
+    CommonModule
   ],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
 export class HeaderComponent {
   private dialog = inject(MatDialog);
+  private cadastroService = inject(Cadastro);
 
   isMenuOpen = false;
 
@@ -35,4 +39,8 @@ export class HeaderComponent {
       autoFocus: 'first-tabbable'
     });
   }
+  get usuarioLogado() {
+    return this.cadastroService.getUsuarioLogado();
+  }
+
 }

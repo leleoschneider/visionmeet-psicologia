@@ -110,13 +110,27 @@ salvarUsuarioTemporario(usuario:Usuario){
   return this._userTEMP;
 
     };
-
   salvarUsuarioLogado(usuario: Usuario) {
     this._usuarioLogado = usuario;
+    localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
   }
 
   getUsuarioLogado(): Usuario | undefined {
+    if (!this._usuarioLogado) {
+      const data = localStorage.getItem('usuarioLogado');
+      if (data) {
+        this._usuarioLogado = JSON.parse(data);
+      }
+    }
     return this._usuarioLogado;
+  }
+
+  logout() {
+    this._usuarioLogado = undefined;
+    localStorage.removeItem('usuarioLogado'); // remove só o usuário
+    // se quiser garantir limpeza total da sessão:
+    localStorage.clear();
+    console.log(this._usuarioLogado);
   }
 
   async cadastrarOferta(usuario: Usuario, oferta: Oferta) {
