@@ -9,7 +9,6 @@ import { AnimateOnScrollDirective } from '../../directives/animate-on-scroll';
   standalone: true,
   imports: [
     CommonModule,
-    MatCardModule,
     MatButtonModule,
     AnimateOnScrollDirective 
   ],
@@ -21,35 +20,35 @@ export class SobreNosComponent {
   teamMembers = [
     {
       name: 'Renato Presoto',
-      role: 'Desenvolvedor Backend',
-      imageUrl: '/assets/images/renato-presoto.png',
-      linkedin: 'https://linkedin.com/in/',
-      gitlab: 'https://gitlab.com/',
-      email: 'mailto:ana.silva@visionmeet.com'
+      role: 'Desenvolvedor Fullstack',
+      imageUrl: '/assets/images/renato.jpeg',
+      linkedin: 'https://www.linkedin.com/in/renato-presoto/',
+      gitlab: 'https://gitlab.com/renatopresoto1',
+      email: 'renatopresoto1@gmail.com'
     },
     {
-      name: 'Renato Presoto',
-      role: 'Desenvolvedor Backend',
-      imageUrl: '/assets/images/renato-presoto.png',
-      linkedin: 'https://linkedin.com/in/',
+      name: 'Leonardo Schneider',
+      role: 'Desenvolvedor Frontend',
+      imageUrl: '/assets/images/leonardo.jpeg',
+      linkedin: 'https://www.linkedin.com/in/leonardoschneiderr/',
       gitlab: 'https://gitlab.com/',
-      email: 'mailto:ana.silva@visionmeet.com'
+      email: 'mailto:schneiderrdev@gmail.com'
     },
     {
-      name: 'Renato Presoto',
-      role: 'Desenvolvedor Backend',
-      imageUrl: '/assets/images/renato-presoto.png',
-      linkedin: 'https://linkedin.com/in/',
-      gitlab: 'https://gitlab.com/',
-      email: 'mailto:ana.silva@visionmeet.com'
+      name: 'Thiago Brancalhão',
+      role: 'Desenvolvedor Frontend',
+      imageUrl: '/assets/images/thiagob.jpeg',
+      linkedin: 'https://www.linkedin.com/in/thiago-brancalhao-5492431a2/',
+      gitlab: 'https://gitlab.com/thiago.brancalhao',
+      email: 'mailto:thiagohenbrancalhao@gmail.com'
     },
     {
-      name: 'Renato Presoto',
-      role: 'Desenvolvedor Backend',
-      imageUrl: '/assets/images/renato-presoto.png',
-      linkedin: 'https://linkedin.com/in/',
+      name: 'Thiago Castilho',
+      role: 'BDA',
+      imageUrl: '/assets/images/thiagoc.jpeg',
+      linkedin: 'https://www.linkedin.com/in/thiago-castilho-a85b64320/',
       gitlab: 'https://gitlab.com/',
-      email: 'mailto:ana.silva@visionmeet.com'
+      email: 'mailto:thi.456castilho@gmail.com '
     },
  
   ];

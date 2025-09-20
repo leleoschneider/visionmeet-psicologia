@@ -1,78 +1,90 @@
 .container {
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    align-items: center;
-    gap: 40px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  align-items: center;
+  gap: 40px;
 }
+
 .card {
-    background-color: #ffff;
-    width: 80%;
-    height: auto;
-    display: flex;
-    border-radius: 20px;
-    padding: 60px;
+  background-color: #ffff;
+  width: 80%;
+  height: auto;
+  display: flex;
+  border-radius: 20px;
+  padding: 60px;
 }
-.left{
-    display: flex;
-    flex-direction: column;
+
+.left {
+  display: flex;
+  flex-direction: column;
 }
+
 .up {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: #0b204c;
-    border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #0b204c;
+  border-radius: 20px 20px 0 0;
 }
-.down{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    height: 100px;
-    background-color: #0b204c;
-    gap: 30px;
-    border-radius: 0 0 20px 20px ;
+
+.down {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 100px;
+  background-color: #0b204c;
+  gap: 30px;
+  border-radius: 0 0 20px 20px ;
 }
-.right {
-    display: flex;
-    flex-direction: column;
-    width: 80%;
-    padding-left: 30px;
+
+.right{
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  padding-left: 30px;
 }
+
 .profile-pic{
-    width: 350px;
-    background-color: #a4c0fb;
-    border-radius: 20px 20px 0 0;
+  width: 350px;
+  background-color: #a4c0fb;
+  border-radius: 20px 20px 0 0;
 }
+
 .nome{
-    font-size: 40px;
-    color:white;
-    padding: 0;
-    margin: 20px;
+  font-size: 40px;
+  color:white;
+  padding: 0;
+  margin: 20px;
 }
+
 .atribuicao{
-    padding: 0;
-    margin: 10px;
-    font-size: 30px;
-    color: white;
+  padding: 0;
+  margin: 10px;
+  font-size: 30px;
+  color: white;
 }
+
 .titulo{
-    font-size: 60px;
-    color: #0b204c;
-    margin: 0px;
-    margin-bottom: 20px;
-    margin-top: 20px;
+  font-size: 60px;
+  color: #0b204c;
+  margin: 0px;
+  margin-bottom: 20px;
+  margin-top: 20px;
 }
+
 .sobre {
-    font-size: 22px;
-    text-align: justify;
-    line-height: 1.2;
+  font-size: 22px;
+  text-align: justify;
+  line-height: 1.2;
 }
-.bi{
-    color: white;
-    height: 50px;
+
+.bi {
+  color: white;
+  height: 50px;
+
 }:host {
   display: block;
   background-color: #fdfdff;
@@ -136,7 +148,7 @@
   right: -5px;
   height: 15px;
   z-index: -1;
-  background-color: #0b204c ;
+  background-color: rgba(11, 32, 76, 0.5);
   transform: skew(-20deg);
   opacity: 0.7;
 }
@@ -187,6 +199,14 @@
 
 .team-section {
   text-align: center;
+  margin-bottom: 100px;
+  padding: 4px;
+  
+}
+
+.container-title {
+  padding: 0;
+  margin-bottom: 120px;
 }
 
 .section-title {
@@ -204,34 +224,53 @@
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+  gap: 3rem 2rem;
 }
 
-.team-member-card {
-  text-align: left;
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
-  transition: all 0.3s ease-in-out;
-  border-radius: 12px !important;
-  overflow: hidden;
-}
-
-.team-member-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
-  border-color: #6a45e4;
-}
-
-.member-actions {
-  padding: 0 16px 8px 16px !important;
+.team-profile {
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.profile-image {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover; 
+  margin-bottom: 1.5rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid #fff;
+}
+
+.profile-info {
+  margin-bottom: 1rem;
+}
+
+.profile-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2a2f4c;
+  margin: 0;
+}
+
+.profile-role {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 0.25rem 0 0 0;
+}
+
+.profile-socials {
+  display: flex;
+  gap: 1.25rem;
 }
 
 .social-icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   transition: opacity 0.2s ease-in-out;
 }
 
@@ -241,10 +280,10 @@
 
 .story-section {
   text-align: center;
-  margin-top: 6rem;
+  margin-top: 4rem;
   padding: 4rem 2rem;
   background-color: #f8f9fa;
-  border-radius: 12px;
+  border-radius: 120px;
 }
 
 .story-content {
