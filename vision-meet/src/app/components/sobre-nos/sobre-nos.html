@@ -1,1 +1,53 @@
-<p>sobre-nos works!</p>
+<main class="about-us-container">
+  <section class="hero-section" appAnimateOnScroll>
+    <div class="hero-content">
+      <p class="kicker">SOBRE NÓS</p>
+      <h1 class="headline">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos dolorum nulla officia quia sed minus voluptatum labor <span class="highlight">s dolorum</span> onsectetur.
+      </h1>
+      <p class="sub-headline">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid molestias, dicta soluta ad, repudiandae sit quisquam distinctio deserunt tempore itaque quas voluptates laboriosam veniam velit nihil facilis, modi optio ullam! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Beatae quae mollitia debitis ipsam laborum natus, molestias rerum recusandae atque adipisci minus laudantium, at, modi a provident labore quod vitae fuga.
+      </p>
+    </div>
+    <div class="hero-image-wrapper">
+      <div class="background-shape"></div>
+      <div class="dots-pattern"></div>
+      <img src="assets/images/logovisionmeetbranco.png" 
+           alt="Pessoa trabalhando em um escritório moderno">
+    </div>
+  </section>
+
+  <section class="team-section" appAnimateOnScroll>
+    <h2 class="section-title">Nossa Equipe</h2>
+    <p class="section-subtitle">As pessoas por trás da nossa missão.</p>
+    <div class="team-grid">
+      <mat-card class="team-member-card" *ngFor="let member of teamMembers">
+        <img mat-card-image [src]="member.imageUrl" [alt]="'Foto de ' + member.name">
+        <mat-card-header>
+          <mat-card-title>{{ member.name }}</mat-card-title>
+          <mat-card-subtitle>{{ member.role }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-actions class="member-actions">
+          <a [href]="member.linkedin" target="_blank" *ngIf="member.linkedin" class="icon-link" aria-label="LinkedIn profile">
+            <img src="assets/icons/linkedin.svg" alt="LinkedIn Icon" class="social-icon">
+          </a>
+          <a [href]="member.gitlab" target="_blank" *ngIf="member.gitlab" class="icon-link" aria-label="GitLab profile">
+            <img src="assets/icons/gitlab.svg" alt="GitLab Icon" class="social-icon">
+          </a>
+          <a [href]="member.email" *ngIf="member.email" class="icon-link" aria-label="Send email">
+            <img src="assets/icons/mail.svg" alt="Email Icon" class="social-icon">
+          </a>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </section>
+
+ 
+  <section class="story-section" appAnimateOnScroll>
+    <h2 class="section-title">A História do Vision Meet</h2>
+    <div class="story-content">
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam aut voluptatum veritatis totam! Repellat laudantium enim eveniet delectus ab, doloremque, ut perspiciatis doloribus architecto necessitatibus corporis vero corrupti odio vel. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magni, provident cupiditate deleniti veniam aperiam harum nisi, quibusdam vitae, porro natus eligendi. Et incidunt quod repellendus officiis? Ipsa exercitationem quisquam facere. Lorem ipsum dolor sit amet consectetur adipisicing elit. Id, alias quae possimus ullam aliquam, minus laboriosam repudiandae modi ex, fugit harum distinctio culpa velit soluta obcaecati consequuntur incidunt nostrum non. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia asperiores laudantium magni est omnis quasi possimus et, deserunt quas officia officiis, vero nisi debitis labore voluptatum quisquam voluptatibus cumque a. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quae a illo, dignissimos iure aut quod, nemo quam reiciendis, nisi fuga doloribus accusamus eius voluptate veniam architecto. Rem mollitia repellat ipsa?</p>
+   
+    </div>
+  </section>
+</main>
