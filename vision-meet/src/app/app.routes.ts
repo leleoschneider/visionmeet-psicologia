@@ -63,7 +63,7 @@ export const routes: Routes = [
         title: 'Suporte'
       },
       {
-        path: 'detalhe-oferta', 
+        path: 'detalhe-oferta/:id', 
         component: DetalheOfertaComponent,
         title: 'Detalhes da Supervisão'
       },
