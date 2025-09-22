@@ -5,14 +5,16 @@
         <img class="imagem-logo" src="./assets/images/logovisionmeetbranco.png" alt="Vision Meet Logo">
       </a>
     </div>
-    <div class="header-links desktop-links">
-      <a routerLink="/login"><span>LOGIN</span></a>
-      <a routerLink="/tipo-perfil"><span>CADASTRO</span></a>
-      <a routerLink="/minhas-supervisoes"><span>SUPERVISÃO</span></a>
-      <a routerLink="/sobre-nos"><span>SOBRE NÓS</span></a>
-      <a routerLink="/suporte"><span>SUPORTE</span></a>
-      <a *ngIf="usuarioLogado" (click)="OpenModalLogout()"><span>SAIR</span></a>
-    </div>
+    
+    <nav class="header-links desktop-links">
+      <a routerLink="/login" routerLinkActive="active-link">Login</a>
+      <a routerLink="/tipo-perfil" routerLinkActive="active-link">Cadastro</a>
+      <a routerLink="/minhas-supervisoes" routerLinkActive="active-link">Supervisão</a>
+      <a routerLink="/sobre-nos" routerLinkActive="active-link">Sobre Nós</a>
+      <a routerLink="/suporte" routerLinkActive="active-link">Suporte</a>
+      <a class="logout-button" *ngIf="usuarioLogado" (click)="OpenModalLogout()">Sair</a>
+    </nav>
+
     <button mat-icon-button (click)="toggleMenu()" class="menu-button">
       <mat-icon>menu</mat-icon>
     </button>
@@ -20,11 +22,11 @@
 
   @if (isMenuOpen) {
     <div class="mobile-menu">
-      <a routerLink="/login" (click)="toggleMenu()"><span>LOGIN</span></a>
-      <a routerLink="/tipo-perfil" (click)="toggleMenu()"><span>CADASTRO</span></a>
-      <a routerLink="/minhas-supervisoes" (click)="toggleMenu()"><span>SUPERVISÃO</span></a>
-      <a routerLink="/sobre-nos" (click)="toggleMenu()"><span>SOBRE NÓS</span></a>
-      <a routerLink="/suporte" (click)="toggleMenu()"><span>SUPORTE</span></a>
+      <a routerLink="/login" routerLinkActive="active-link" (click)="toggleMenu()">LOGIN</a>
+      <a routerLink="/tipo-perfil" routerLinkActive="active-link" (click)="toggleMenu()">CADASTRO</a>
+      <a routerLink="/minhas-supervisoes" routerLinkActive="active-link" (click)="toggleMenu()">SUPERVISÃO</a>
+      <a routerLink="/sobre-nos" routerLinkActive="active-link" (click)="toggleMenu()">SOBRE NÓS</a>
+      <a routerLink="/suporte" routerLinkActive="active-link" (click)="toggleMenu()">SUPORTE</a>
     </div>
   }
 </div>
