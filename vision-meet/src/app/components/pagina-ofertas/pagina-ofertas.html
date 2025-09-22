@@ -17,7 +17,7 @@
     </div>
 
     <div class="ofertas-list">
-      @for (oferta of listaDeOfertas; track oferta.id) {
+      @for (oferta of ofertas; track [oferta.id]) {
         <app-card-oferta [oferta]="oferta"></app-card-oferta>
       }
     </div>

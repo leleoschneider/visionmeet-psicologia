@@ -1,0 +1,57 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    height: 400px;
+}
+.text{
+    display: flex;
+    flex-direction: column;
+    height: 80%;
+    align-items: center;
+    justify-content: center;
+}
+.buttons{
+    display: flex;
+    gap: 40px;
+    justify-content: end;
+    align-items: center;
+    margin: 20px;
+}
+.title{
+    font-size: 40px;
+    text-wrap: wrap;
+    line-height: 50px;
+    text-align: center;
+}
+.sub{
+    text-align: center;
+    font-size: 20px;
+    line-height: 50px;
+}
+.vision{
+    color: #19274E ;
+}
+.cancelar{
+    border-radius: 10px;
+    width: 200px;
+    height: 80px;
+    background-color: #ffff;
+    font-size: 20px;
+}
+.sair{
+    font-size: 25px;
+    width: 200px;
+    height: 80px;
+    border-radius: 15px;
+    background-color: rgb(254, 79, 79);
+}
