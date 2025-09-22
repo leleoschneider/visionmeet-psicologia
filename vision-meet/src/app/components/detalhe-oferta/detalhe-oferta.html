@@ -1,83 +1,86 @@
-<div id="container" *ngIf="supervisao">
-
-  <!-- Card Superior -->
-  <mat-card class="card-header" appearance="outlined">
-    <mat-card-header class="card-header-inside">
-      <div class="left">
-        <div mat-card-avatar class="header-image">
-          <img class="foto-supervisor" [src]="supervisao.supervisor.foto" [alt]="supervisao.supervisor.nome">
+@if(supervisao){
+  <div id="container">
+  
+    <!-- Card Superior -->
+    <mat-card class="card-header" appearance="outlined">
+      <mat-card-header class="card-header-inside">
+        <div class="left">
+          <div mat-card-avatar class="header-image">
+            <img class="foto-supervisor" [src]="supervisao.supervisor.foto" [alt]="supervisao.supervisor.nome">
+          </div>
+          <div class="estrelas">{{ '⭐'.repeat(supervisao.supervisor.estrelas) }}</div>
         </div>
-        <div class="estrelas">{{ '⭐'.repeat(supervisao.supervisor.estrelas) }}</div>
+        <div class="right">
+          <div class="titles">
+            <mat-card-title class="title">{{ supervisao.supervisor.nome }}</mat-card-title>
+            <mat-card-subtitle class="subtitle">{{ supervisao.supervisor.cargo }}</mat-card-subtitle>
+            <mat-card-subtitle class="crp">CRP: {{ supervisao.supervisor.crp }}</mat-card-subtitle>
+          </div>
+          <div class="subtitles">
+            <mat-card-content>
+              <p class="lnTeorica">Linha teórica: {{ supervisao.supervisor.linhaTeorica }}</p>
+            </mat-card-content>
+          </div>
+        </div>
+      </mat-card-header>
+    </mat-card>
+  
+    <!-- Título e data -->
+    <div class="middle">
+      <h1 class="titulo-supervisao">{{ supervisao.titulo }}</h1>
+      <h4 class="data-criacao">
+        <mat-icon fontIcon="history"></mat-icon> Publicado em {{ supervisao.dataCriacao | date:'MMMM, yyyy' }}
+      </h4>
+    </div>
+  
+    <!-- Descrição -->
+    <mat-card class="descricao" appearance="outlined">
+      <h1 class="content-title">Sobre a supervisão</h1>
+      <div class="sobre-visor">
+        <p>{{ supervisao.sobreSupervisao }}</p>
       </div>
-      <div class="right">
-        <div class="titles">
-          <mat-card-title class="title">{{ supervisao.supervisor.nome }}</mat-card-title>
-          <mat-card-subtitle class="subtitle">{{ supervisao.supervisor.cargo }}</mat-card-subtitle>
-          <mat-card-subtitle class="crp">CRP: {{ supervisao.supervisor.crp }}</mat-card-subtitle>
-        </div>
-        <div class="subtitles">
-          <mat-card-content>
-            <p class="lnTeorica">Linha teórica: {{ supervisao.supervisor.linhaTeorica }}</p>
-          </mat-card-content>
-        </div>
+    </mat-card>
+  
+    <!-- Sala de espera -->
+    <div><h2>VAGAS DISPONÍVEIS: {{ supervisao.vagasOcupadas }}/{{ supervisao.vagasTotais }}</h2></div>
+    <div class="sala-espera">
+      <img *ngFor="let vaga of supervisao.vagasArray" class="img-sala" [src]="vaga.img" [alt]="vaga.alt">
+    </div>
+  
+    <!-- Inscrições -->
+    <div class="inscricoes">
+      <h3 class="data-criacao">
+        Inscrições abertas até:
+        <mat-icon fontIcon="history_toggle_off"></mat-icon>
+        {{ supervisao.dataInscricaoFim | date:'HH:mm de dd/MM/yyyy' }}
+      </h3>
+    </div>
+  
+    <!-- Detalhes -->
+    <div class="detalhes">
+      <div class="data">
+        <h1 class="det-title"><mat-icon fontIcon="calendar_month"></mat-icon> DATA:</h1>
+        <h5 class="det-desc">{{ supervisao.data | date:'dd/MM/yyyy' }}</h5>
       </div>
-    </mat-card-header>
-  </mat-card>
-
-  <!-- Título e data -->
-  <div class="middle">
-    <h1 class="titulo-supervisao">{{ supervisao.titulo }}</h1>
-    <h4 class="data-criacao">
-      <mat-icon fontIcon="history"></mat-icon> Publicado em {{ supervisao.dataCriacao | date:'MMMM, yyyy' }}
-    </h4>
-  </div>
-
-  <!-- Descrição -->
-  <mat-card class="descricao" appearance="outlined">
-    <h1 class="content-title">Sobre a supervisão</h1>
-    <div class="sobre-visor">
-      <p>{{ supervisao.sobreSupervisao }}</p>
+      <div class="data">
+        <h1 class="det-title"><mat-icon fontIcon="history"></mat-icon> HORA:</h1>
+        <h5 class="det-desc">{{ supervisao.horario }}</h5>
+      </div>
+      <div class="data">
+        <h1 class="det-title"><mat-icon fontIcon="location_on"></mat-icon> ENDEREÇO:</h1>
+        <h5 class="det-desc">{{ supervisao.endereco }}</h5>
+      </div>
+      <div class="data">
+        <h1 class="det-title"><mat-icon fontIcon="timer"></mat-icon> FREQUENCIA:</h1>
+        <h5 class="det-desc">{{ supervisao.frequencia }}</h5>
+      </div>
     </div>
-  </mat-card>
-
-  <!-- Sala de espera -->
-  <div><h2>VAGAS DISPONÍVEIS: {{ supervisao.vagasOcupadas }}/{{ supervisao.vagasTotais }}</h2></div>
-  <div class="sala-espera">
-    <img *ngFor="let vaga of supervisao.vagasArray" class="img-sala" [src]="vaga.img" [alt]="vaga.alt">
-  </div>
-
-  <!-- Inscrições -->
-  <div class="inscricoes">
-    <h3 class="data-criacao">
-      Inscrições abertas até:
-      <mat-icon fontIcon="history_toggle_off"></mat-icon>
-      {{ supervisao.dataInscricaoFim | date:'HH:mm de dd/MM/yyyy' }}
-    </h3>
-  </div>
-
-  <!-- Detalhes -->
-  <div class="detalhes">
-    <div class="data">
-      <h1 class="det-title"><mat-icon fontIcon="calendar_month"></mat-icon> DATA:</h1>
-      <h5 class="det-desc">{{ supervisao.data | date:'dd/MM/yyyy' }}</h5>
+  
+    <!-- Botão de inscrição -->
+    <div class="insc">
+      <button class="inscrever">INSCREVA-SE</button>
     </div>
-    <div class="data">
-      <h1 class="det-title"><mat-icon fontIcon="history"></mat-icon> HORA:</h1>
-      <h5 class="det-desc">{{ supervisao.horario }}</h5>
-    </div>
-    <div class="data">
-      <h1 class="det-title"><mat-icon fontIcon="location_on"></mat-icon> ENDEREÇO:</h1>
-      <h5 class="det-desc">{{ supervisao.endereco }}</h5>
-    </div>
-    <div class="data">
-      <h1 class="det-title"><mat-icon fontIcon="timer"></mat-icon> FREQUENCIA:</h1>
-      <h5 class="det-desc">{{ supervisao.frequencia }}</h5>
-    </div>
+  
   </div>
+}
 
-  <!-- Botão de inscrição -->
-  <div class="insc">
-    <button class="inscrever">INSCREVA-SE</button>
-  </div>
-
-</div>

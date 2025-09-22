@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Firebase } from '../../services/firebase/firebase';
 import { getFirestore, doc, getDoc, Timestamp } from 'firebase/firestore';
@@ -19,6 +19,8 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class DetalheOfertaComponent implements OnInit {
 
+  private CDR = inject(ChangeDetectorRef);
+
   supervisao: any;
   ofertaId: string = '';
   private db: any;
@@ -33,10 +35,12 @@ export class DetalheOfertaComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    
     this.ofertaId = this.route.snapshot.paramMap.get('id') || '';
     if (this.ofertaId) {
       this.carregarOferta(this.ofertaId);
     }
+
   }
 
   async carregarOferta(id: string) {
@@ -102,7 +106,7 @@ export class DetalheOfertaComponent implements OnInit {
         plataformas: mapBooleanFields(data['plataformas']),
         publicoAlvo: mapBooleanFields(data['publicoAlvo'])
       };
-
+      this.CDR.detectChanges();
       console.log('Objeto supervisao final:', this.supervisao);
 
     } catch (error) {
