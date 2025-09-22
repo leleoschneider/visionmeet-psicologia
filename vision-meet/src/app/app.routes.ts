@@ -10,6 +10,7 @@ import { SobreNosComponent } from './components/sobre-nos/sobre-nos';
 import { SuporteComponent } from './components/suporte/suporte';
 import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-oferta';
 import { MinhasSupervisoesComponent } from './components/minhas-supervisoes/minhas-supervisoes';
+import { NotFound } from './components/not-found/not-found';
 
 
 export const routes: Routes = [
@@ -62,7 +63,7 @@ export const routes: Routes = [
         title: 'Suporte'
       },
       {
-        path: 'detalhe-oferta', 
+        path: 'detalhe-oferta/:id', 
         component: DetalheOfertaComponent,
         title: 'Detalhes da Supervisão'
       },
@@ -77,7 +78,8 @@ export const routes: Routes = [
         title: 'Home'
       },
       // redireciona a rota raiz para uma página padrão com layout
-      { path: '', redirectTo: 'landing', pathMatch: 'full' }
+      { path: '', redirectTo: 'landing', pathMatch: 'full' },
+      { path: '**', component: NotFound}
     ]
   },
 ];

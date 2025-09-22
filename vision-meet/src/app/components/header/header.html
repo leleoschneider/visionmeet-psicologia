@@ -8,9 +8,10 @@
     <div class="header-links desktop-links">
       <a routerLink="/login"><span>LOGIN</span></a>
       <a routerLink="/tipo-perfil"><span>CADASTRO</span></a>
-      <a routerLink="/"><span>SUPERVISÃO</span></a>
-      <a routerLink="/"><span>SOBRE NÓS</span></a>
+      <a routerLink="/minhas-supervisoes"><span>SUPERVISÃO</span></a>
+      <a routerLink="/sobre-nos"><span>SOBRE NÓS</span></a>
       <a routerLink="/suporte"><span>SUPORTE</span></a>
+      <a *ngIf="usuarioLogado" (click)="OpenModalLogout()"><span>SAIR</span></a>
     </div>
     <button mat-icon-button (click)="toggleMenu()" class="menu-button">
       <mat-icon>menu</mat-icon>
@@ -21,8 +22,8 @@
     <div class="mobile-menu">
       <a routerLink="/login" (click)="toggleMenu()"><span>LOGIN</span></a>
       <a routerLink="/tipo-perfil" (click)="toggleMenu()"><span>CADASTRO</span></a>
-      <a routerLink="/" (click)="toggleMenu()"><span>SUPERVISÃO</span></a>
-      <a routerLink="/" (click)="toggleMenu()"><span>SOBRE NÓS</span></a>
+      <a routerLink="/minhas-supervisoes" (click)="toggleMenu()"><span>SUPERVISÃO</span></a>
+      <a routerLink="/sobre-nos" (click)="toggleMenu()"><span>SOBRE NÓS</span></a>
       <a routerLink="/suporte" (click)="toggleMenu()"><span>SUPORTE</span></a>
     </div>
   }

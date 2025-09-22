@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { CriarOfertaDialogComponent } from '../dialogs/criar-oferta-dialog/criar-oferta-dialog';
@@ -11,6 +11,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { Firebase } from '../../services/firebase/firebase';
+import { collection, getDocs, getFirestore, Timestamp } from 'firebase/firestore';
 
 
 @Component({
@@ -30,56 +32,47 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class PaginaOfertasComponent {
   private dialog = inject(MatDialog);
+  private Cdr = inject(ChangeDetectorRef);
 
-  listaDeOfertas: Oferta[] = [
-    {
-      id: 1,
-      titulo: 'Supervisão em Grupo',
-      tipo: 'Online',
-      crp: 'CRP 000.00000.00',
-      dataPublicacao: 'Publicado em maio, 2025',
-      descricao: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type',
-      tags: ['Psicanálise', 'Grupos', 'Individual'],
-      autorNome: 'Juliana Almeida',
-      autorAvaliacao: 5
-    },
-    {
-      id: 3,
-      titulo: 'Terapia Individual',
-      tipo: 'Presencial',
-      crp: 'CRP 111.11111.11',
-      dataPublicacao: 'Publicado em junho, 2025',
-      descricao: 'Descrição da terapia individual. Foco em abordagens cognitivo-comportamentais para o tratamento de ansiedade e depressão, com um plano de tratamento personalizado.',
-      tags: ['TCC', 'Individual'],
-      autorNome: 'Carlos Pereira',
-      autorAvaliacao: 4
-    },
-    {
-      id: 4,
-      titulo: 'Terapia Individual',
-      tipo: 'Presencial',
-      crp: 'CRP 111.11111.11',
-      dataPublicacao: 'Publicado em junho, 2025',
-      descricao: 'Descrição da terapia individual. Foco em abordagens cognitivo-comportamentais para o tratamento de ansiedade e depressão, com um plano de tratamento personalizado.',
-      tags: ['TCC', 'Individual'],
-      autorNome: 'Carlos Pereira',
-      autorAvaliacao: 1
-    },
+  ofertas: any[] = [];
+  private db: any;
 
-    {
-      id: 5,
-      titulo: 'Terapia Individual',
-      tipo: 'Presencial',
-      crp: 'CRP 111.11111.11',
-      dataPublicacao: 'Publicado em junho, 2025',
-      descricao: 'Descrição da terapia individual. Foco em abordagens cognitivo-comportamentais para o tratamento de ansiedade e depressão, com um plano de tratamento personalizado.',
-      tags: ['TCC', 'Individual'],
-      autorNome: 'Carlos Pereira',
-      autorAvaliacao: 2
-    }
+  constructor(private firebaseService: Firebase) {
+    const app = this.firebaseService.getConection();
+    this.db = getFirestore(app);
 
-    
-  ];
+  }
+  
+  async ngOnInit() {
+    this.buscarDadosOfertas();
+
+  }
+
+  async buscarDadosOfertas(){
+    try {
+      const querySnapshot = await getDocs(collection(this.db, 'ofertas'));
+this.ofertas = querySnapshot.docs.map
+      (doc => {
+        const data = doc.data();
+        return{
+          id: doc.id,
+          titulo: data['titulo'] || 'Sem título',
+          tipo: data['formatoSupervisao'] || 'Não informado',
+          crp: data['supervisor']?.[0]?.crp || 'CRP não informado',
+          dataPublicacao: (data['criadaEm'] as Timestamp)?.toDate(),
+          descricao: data['descricao'] || '',
+          tags: Object.keys(data['publicoAlvo'] || {}).filter(k => data['publicoAlvo'][k]),
+          autorNome: data['supervisor']?.[0]?.nome || 'Supervisor desconhecido',
+          autorAvaliacao: data['supervisor']?.[0]?.estrelas || 0
+        };
+      })
+      this.Cdr.detectChanges();
+      console.log('Ofertas carregadas:', this.ofertas);
+
+  } catch (error) {
+    console.error('Erro ao carregar feed de ofertas:', error);
+  }
+  }
 
   abrirModalCriarOferta(): void {
        const dialogRef = this.dialog.open(CriarOfertaDialogComponent, {
