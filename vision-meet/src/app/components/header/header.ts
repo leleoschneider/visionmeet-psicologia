@@ -34,9 +34,10 @@ export class HeaderComponent {
 
   OpenModalLogout(): void {
     this.dialog.open(Logout, {
-      width: '1200px',
-      maxWidth: '95vw',
-      autoFocus: 'first-tabbable'
+    width: '320px',
+    maxWidth: '90vw',
+    autoFocus: 'dialog',
+    panelClass: 'minimal-dialog-container'
     });
   }
   get usuarioLogado() {
