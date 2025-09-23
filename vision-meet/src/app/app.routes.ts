@@ -78,6 +78,11 @@ export const routes: Routes = [
         component: DetalheOfertaComponent,
         title: 'Detallhes'
       },
+      {
+        path: 'perfil-usuario',
+        component: PerfilUsuarioComponent,
+        title: 'Perfil'
+      },
       // redireciona a rota raiz para uma página padrão com layout
       { path: '', redirectTo: 'landing', pathMatch: 'full' },
       { path: '**', component: NotFound }

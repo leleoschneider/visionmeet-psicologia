@@ -7,6 +7,7 @@ import { Logout } from '../logout/logout';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Cadastro } from '../../services/cadastro/cadastro';
 import { CommonModule } from '@angular/common';
+import { RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -17,8 +18,9 @@ import { CommonModule } from '@angular/common';
     MatIconModule,
     RouterLink,
     MatDialogModule,
-    CommonModule
-  ],
+    CommonModule,
+    RouterLinkActive
+],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
