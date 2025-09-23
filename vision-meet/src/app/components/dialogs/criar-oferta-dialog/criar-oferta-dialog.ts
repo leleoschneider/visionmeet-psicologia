@@ -13,6 +13,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { Cadastro, Usuario, Oferta } from '../../../services/cadastro/cadastro';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'criar-oferta-dialog',
@@ -31,7 +32,8 @@ import { Cadastro, Usuario, Oferta } from '../../../services/cadastro/cadastro';
     MatSliderModule,
     MatDatepickerModule,
     MatIconModule,
-  ],
+    RouterLink
+],
   templateUrl: './criar-oferta-dialog.html',
   styleUrls: ['./criar-oferta-dialog.css'],
 })
