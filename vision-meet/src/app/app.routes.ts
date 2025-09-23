@@ -11,6 +11,7 @@ import { SuporteComponent } from './components/suporte/suporte';
 import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-oferta';
 import { MinhasSupervisoesComponent } from './components/minhas-supervisoes/minhas-supervisoes';
 import { NotFound } from './components/not-found/not-found';
+import { PaginaPagamentoComponent } from './components/pagina-pagamento/pagina-pagamento';
 
 export const routes: Routes = [
   {
@@ -66,6 +67,11 @@ export const routes: Routes = [
         path: 'cadastro-complementar',
         component: CadastroComplementarComponent,
         title: 'Cadastro'
+      },
+      {
+        path: 'pagina-pagamento',
+        component: PaginaPagamentoComponent,
+        title: 'Pagamento'
       },
       {
         path: 'detalhe-oferta',
