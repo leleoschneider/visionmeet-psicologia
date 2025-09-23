@@ -1,3 +1,4 @@
+  <div class="main-container">
   <div class="support-container">
 
     <div class="title-section">
@@ -11,7 +12,6 @@
 
     <mat-accordion>
 
-      <!-- Painel 1: Atendimento -->
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <div class="panel-header">
@@ -42,15 +42,13 @@
             <textarea matInput rows="4"></textarea>
           </mat-form-field>
 
-          <p class="info-text">Aguarde alguns minutos enquanto realizamos a análise do seu pedido.</p>
           <div class="button-group space-between">
-            <button mat-raised-button>Cancelar Pedido</button>
-            <button mat-raised-button color="primary">Acionar Atendimento</button>
+            <button class="button-cancelar" mat-raised-button>Cancelar</button>
+            <button class="button-acionar" mat-raised-button color="primary">Acionar Atendimento</button>
           </div>
         </div>
       </mat-expansion-panel>
 
-      <!-- Painel 2: Central de Ajuda -->
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <div class="panel-header">
@@ -93,7 +91,6 @@
         </div>
       </mat-expansion-panel>
 
-      <!-- Painel 3: Chamado -->
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <div class="panel-header">
@@ -122,12 +119,11 @@
           </mat-form-field>
 
           <div class="button-group end">
-            <button mat-raised-button color="primary">Concluir</button>
+            <button class="button-concluir" mat-raised-button color="primary">Concluir</button>
           </div>
         </div>
       </mat-expansion-panel>
 
-      <!-- Painel 4: FAQ -->
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <div class="panel-header">
@@ -141,11 +137,9 @@
           </div>
         </mat-expansion-panel-header>
 
-        <!-- Acordeão aninhado para as perguntas e respostas -->
         <div class="panel-content">
           <mat-accordion class="nested-accordion">
 
-            <!-- Pergunta 1 -->
             <mat-expansion-panel class="nested-panel">
               <mat-expansion-panel-header>Como funciona o processo de Supervisão?</mat-expansion-panel-header>
               <div class="faq-answer">
@@ -164,7 +158,6 @@
               </div>
             </mat-expansion-panel>
 
-            <!-- Pergunta 2 -->
             <mat-expansion-panel class="nested-panel">
               <mat-expansion-panel-header>Meus dados e os das minhas sessões estão seguros?</mat-expansion-panel-header>
               <div class="faq-answer">
@@ -183,7 +176,6 @@
               </div>
             </mat-expansion-panel>
 
-            <!-- Pergunta 3 -->
             <mat-expansion-panel class="nested-panel">
               <mat-expansion-panel-header>Como faço para alterar ou cancelar meu plano?</mat-expansion-panel-header>
               <div class="faq-answer">
@@ -207,4 +199,5 @@
       </mat-expansion-panel>
 
     </mat-accordion>
+  </div>
   </div>

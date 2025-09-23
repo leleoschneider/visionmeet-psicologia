@@ -5,6 +5,10 @@
   box-sizing: border-box;
 }
 
+.main-container {
+  padding: 20px;
+}
+
 .support-container {
   max-width: 980px;
   margin: 30px auto 50px auto;
@@ -116,6 +120,30 @@
   font-size: 0.85rem;
   color: #888;
   margin: 24px 0;
+}
+
+.button-acionar {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  background-color: #0b204c !important;
+  color: #fff !important;
+  border-radius: 4px;
+}
+
+.button-cancelar {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  background-color: #0b204c !important;
+  color: #fff !important;
+  border-radius: 4px;
+}
+
+.button-concluir {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  background-color: #0b204c !important;
+  color: #fff !important;
+  border-radius: 4px;
 }
 
 .button-group {
