@@ -1,0 +1,108 @@
+<div class="payment-container">
+  <main class="payment-main">
+    <h1 class="page-title">Finalizar Pagamento</h1>
+
+    <mat-tab-group animationDuration="0ms" mat-stretch-tabs="false" mat-align-tabs="start">
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>qr_code_2</mat-icon>
+          PIX
+        </ng-template>
+        <div class="tab-content pix-content">
+          <h3>Pague com PIX</h3>
+          <p>Abra o app do seu banco e escaneie o código QR abaixo:</p>
+          <img class="pix-qrcode" src="assets/images/qrcode-pix.png" alt="QR Code PIX">
+          <p class="or-divider">ou</p>
+          <p>Copie o código e cole no seu app:</p>
+          <div class="pix-code-box">
+            <span>{{ pixCode }}</span>
+          </div>
+          <button mat-stroked-button color="primary" (click)="copiarCodigoPix()" [class.copied-success]="isCopiado">
+            <mat-icon>content_copy</mat-icon>
+            {{ copyButtonText }}
+          </button>
+          
+          <div class="next-step-info">
+            <mat-icon>check_circle_outline</mat-icon>
+            <span>Após o pagamento, a confirmação é <strong>imediata</strong>.</span>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>credit_card</mat-icon>
+          Mercado Pago
+        </ng-template>
+        <div class="tab-content external-payment-content">
+          <img class="payment-logo" src="assets/images/mercado-pago-logo.png" alt="Mercado Pago Logo">
+          <p>Você será redirecionado para o ambiente seguro do Mercado Pago para concluir sua compra com cartão de crédito ou saldo.</p>
+
+          <button mat-flat-button color="primary" (click)="simularAcaoDePagamento()" [disabled]="isLoading">
+            <mat-spinner *ngIf="isLoading" diameter="24"></mat-spinner>
+            <span *ngIf="!isLoading">Pagar com Mercado Pago</span>
+          </button>
+
+          <div class="next-step-info">
+            <mat-icon>check_circle_outline</mat-icon>
+            <span>A confirmação geralmente é <strong>imediata</strong>.</span>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon>receipt_long</mat-icon>
+          Boleto Bancário
+        </ng-template>
+        <div class="tab-content external-payment-content">
+          <mat-icon class="payment-icon">receipt_long</mat-icon>
+          <h3>Pagamento com Boleto</h3>
+          <p>O boleto será gerado e poderá ser pago em qualquer banco ou casa lotérica. A confirmação pode levar até 3 dias úteis.</p>
+          <button mat-flat-button color="primary" (click)="simularAcaoDePagamento()" [disabled]="isLoading">
+            <mat-spinner *ngIf="isLoading" diameter="24"></mat-spinner>
+            <span *ngIf="!isLoading">Gerar Boleto</span>
+          </button>
+
+          <div class="next-step-info">
+            <mat-icon>schedule</mat-icon>
+            <span>A confirmação pode levar até <strong>3 dias úteis</strong>.</span>
+          </div>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </main>
+
+  <aside class="payment-summary">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Resumo do Pedido</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="summary-item">
+          <span>{{ pedido.item }}</span>
+          <span>{{ pedido.preco | currency:'BRL' }}</span>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="summary-total">
+          <strong>Total</strong>
+          <strong>{{ pedido.preco | currency:'BRL' }}</strong>
+        </div>
+      </mat-card-content>
+      
+      <mat-card-footer class="summary-footer">
+        <mat-icon>lock</mat-icon>
+        <span>Ambiente 100% seguro. Seus dados estão protegidos.</span>
+      </mat-card-footer>
+
+      <div class="summary-help-link">
+        <a routerLink="/suporte">
+          <mat-icon>help_outline</mat-icon>
+          <span>Precisa de ajuda?</span>
+        </a>
+      </div>
+    </mat-card>
+  </aside>
+</div>
