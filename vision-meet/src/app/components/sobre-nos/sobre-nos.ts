@@ -24,7 +24,7 @@ export class SobreNosComponent {
       imageUrl: '/assets/images/renato.jpeg',
       linkedin: 'https://www.linkedin.com/in/renato-presoto/',
       gitlab: 'https://gitlab.com/renatopresoto1',
-      email: 'renatopresoto1@gmail.com'
+      email: 'mailto:renatopresoto1@gmail.com'
     },
     {
       name: 'Leonardo Schneider',

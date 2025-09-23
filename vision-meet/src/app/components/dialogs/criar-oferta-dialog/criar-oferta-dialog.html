@@ -129,7 +129,7 @@
 
 <mat-dialog-actions class="modal-actions">
   <button class="button-cancelar" mat-stroked-button (click)="onCancelar()">Cancelar</button>
-  <button class="button-criar" mat-flat-button color="primary" (click)="onSalvar()" [disabled]="ofertaForm.invalid">
-    Criar Oferta
+  <button class="button-criar" routerLink="pagina-pagamento" mat-flat-button color="primary" (click)="onSalvar()" [disabled]="ofertaForm.invalid">
+    Pagamento
   </button>
 </mat-dialog-actions>
