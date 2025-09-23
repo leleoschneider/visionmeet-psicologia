@@ -3,8 +3,9 @@
   grid-template-columns: 300px 1fr;
   gap: 32px;
   max-width: 1200px;
-  margin: 32px auto; 
-  padding: 0 16px; 
+  margin: auto;
+  padding: 24px;
+ 
 }
 .sidebar {
   display: flex;

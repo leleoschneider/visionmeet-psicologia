@@ -1,12 +1,9 @@
-import { ChangeDetectorRef, Component, inject, NgZone } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { CriarOfertaDialogComponent } from '../dialogs/criar-oferta-dialog/criar-oferta-dialog';
-import { Oferta } from '../../models/oferta.model'; 
-
 import { FiltroSidebarComponent } from '../filtro-sidebar/filtro-sidebar';
 import { CardOfertaComponent } from '../../components/card-oferta/card-oferta';
-
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -21,7 +18,7 @@ import { collection, getDocs, getFirestore, Timestamp } from 'firebase/firestore
   imports: [
     CommonModule,
     FiltroSidebarComponent,
-    CardOfertaComponent, // <-- Nosso novo componente!
+    CardOfertaComponent,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -40,21 +37,18 @@ export class PaginaOfertasComponent {
   constructor(private firebaseService: Firebase) {
     const app = this.firebaseService.getConection();
     this.db = getFirestore(app);
-
   }
   
   async ngOnInit() {
     this.buscarDadosOfertas();
-
   }
 
   async buscarDadosOfertas(){
     try {
       const querySnapshot = await getDocs(collection(this.db, 'ofertas'));
-this.ofertas = querySnapshot.docs.map
-      (doc => {
+      this.ofertas = querySnapshot.docs.map(doc => {
         const data = doc.data();
-        return{
+        return {
           id: doc.id,
           titulo: data['titulo'] || 'Sem título',
           tipo: data['formatoSupervisao'] || 'Não informado',
@@ -65,27 +59,28 @@ this.ofertas = querySnapshot.docs.map
           autorNome: data['supervisor']?.[0]?.nome || 'Supervisor desconhecido',
           autorAvaliacao: data['supervisor']?.[0]?.estrelas || 0
         };
-      })
+      });
       this.Cdr.detectChanges();
       console.log('Ofertas carregadas:', this.ofertas);
-
-  } catch (error) {
-    console.error('Erro ao carregar feed de ofertas:', error);
-  }
+    } catch (error) {
+      console.error('Erro ao carregar feed de ofertas:', error);
+    }
   }
 
   abrirModalCriarOferta(): void {
-       const dialogRef = this.dialog.open(CriarOfertaDialogComponent, {
-      width: '800px',       
-      maxWidth: '95vw',     
-      autoFocus: 'first-tabbable', // foca no primeiro campo do formulário =  começa nele
+    const dialogRef = this.dialog.open(CriarOfertaDialogComponent, { 
+      
+      width: 'clamp(500px, 80vw, 850px)',      
+      maxWidth: '95vw',
+      autoFocus: 'dialog',
+      disableClose: true,
+      panelClass: 'form-dialog-container'
     });
 
     dialogRef.afterClosed().subscribe(resultado => {
       if (resultado) {
-        console.log('Dados da nova oferta a serem salvos:', resultado);
-        // AQUI você chamaria o seu serviço para enviar os dados para a API
-        // ex: this.ofertaService.criar(resultado).subscribe(...);
+        console.log('O modal foi fechado com sucesso! Recarregando ofertas...');
+        this.buscarDadosOfertas(); 
       } else {
         console.log('Criação de oferta foi cancelada.');
       }

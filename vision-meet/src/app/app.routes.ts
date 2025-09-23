@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { MainLayoutComponent } from './layouts/main-layout/main-layout'; 
+import { MainLayoutComponent } from './layouts/main-layout/main-layout';
 import { LoginComponent } from './components/login/login';
 import { TipoPerfilComponent } from './components/tipo-perfil/tipo-perfil';
 import { CadastroInicialComponent } from './components/cadastro-inicial/cadastro-inicial';
@@ -12,46 +12,16 @@ import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-ofer
 import { MinhasSupervisoesComponent } from './components/minhas-supervisoes/minhas-supervisoes';
 import { NotFound } from './components/not-found/not-found';
 
-
 export const routes: Routes = [
-  
-  {
-    path: 'login', 
-    component: LoginComponent,
-    title: 'Vision Meet - Login'
-  },
-  {
-    path: 'tipo-perfil',
-    component: TipoPerfilComponent,
-    title: 'Cadastro'
-  },
-  {
-    path: 'cadastro-inicial',
-    component: CadastroInicialComponent,
-    title: 'Cadastro'
-  },
-  {
-    path: 'cadastro-complementar',
-    component: CadastroComplementarComponent,
-    title: 'Cadastro'
-  },
-
-  {
-    path: 'detalhe-oferta',
-    component: DetalheOfertaComponent,
-    title: 'Detallhes'
-  },
-
   {
     path: '',
-    component: MainLayoutComponent, 
-    children: [ 
+    component: MainLayoutComponent,
+    children: [
       {
-        path: 'pagina-ofertas', 
+        path: 'pagina-ofertas',
         component: PaginaOfertasComponent,
         title: 'Feed de Ofertas'
       },
-    
       {
         path: 'sobre-nos',
         component: SobreNosComponent,
@@ -63,23 +33,48 @@ export const routes: Routes = [
         title: 'Suporte'
       },
       {
-        path: 'detalhe-oferta/:id', 
+        path: 'detalhe-oferta/:id',
         component: DetalheOfertaComponent,
         title: 'Detalhes da Supervisão'
       },
       {
-        path: 'minhas-supervisoes', 
+        path: 'minhas-supervisoes',
         component: MinhasSupervisoesComponent,
         title: 'Minhas Supervisões'
       },
       {
-        path: 'landing', 
+        path: 'landing',
         component: LandingComponent,
         title: 'Home'
       },
+      {
+        path: 'login',
+        component: LoginComponent,
+        title: 'Vision Meet - Login'
+      },
+      {
+        path: 'tipo-perfil',
+        component: TipoPerfilComponent,
+        title: 'Cadastro'
+      },
+      {
+        path: 'cadastro-inicial',
+        component: CadastroInicialComponent,
+        title: 'Cadastro'
+      },
+      {
+        path: 'cadastro-complementar',
+        component: CadastroComplementarComponent,
+        title: 'Cadastro'
+      },
+      {
+        path: 'detalhe-oferta',
+        component: DetalheOfertaComponent,
+        title: 'Detallhes'
+      },
       // redireciona a rota raiz para uma página padrão com layout
       { path: '', redirectTo: 'landing', pathMatch: 'full' },
-      { path: '**', component: NotFound}
+      { path: '**', component: NotFound }
     ]
-  },
+  }
 ];

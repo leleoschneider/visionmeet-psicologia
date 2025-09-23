@@ -1,57 +1,74 @@
-.container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #f0f0f0;
+:host {
+  display: block;
+  --primary-color: #3f51b5; 
 }
-.card{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    height: 400px;
+
+.confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 24px 16px 24px; 
 }
-.text{
-    display: flex;
-    flex-direction: column;
-    height: 80%;
-    align-items: center;
-    justify-content: center;
+
+.icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #f0f4ff; 
+  margin-bottom: 16px;
 }
-.buttons{
-    display: flex;
-    gap: 40px;
-    justify-content: end;
-    align-items: center;
-    margin: 20px;
+.icon-container mat-icon {
+  font-size: 36px;
+  height: 36px;
+  width: 36px;
+  color: var(--primary-color);
 }
-.title{
-    font-size: 40px;
-    text-wrap: wrap;
-    line-height: 50px;
-    text-align: center;
+
+h2[mat-dialog-title] {
+  margin: 0 0 8px 0;
+  font-weight: 500;
+  color: #202124;
 }
-.sub{
-    text-align: center;
-    font-size: 20px;
-    line-height: 50px;
+div[mat-dialog-content] p {
+  margin: 0;
+  color: #5f6368;
+  line-height: 1.5;
 }
-.vision{
-    color: #19274E ;
+
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 0 !important; 
 }
-.cancelar{
-    border-radius: 10px;
-    width: 200px;
-    height: 80px;
-    background-color: #ffff;
-    font-size: 20px;
+
+.dialog-actions {
+  flex-grow: 1;
+  padding: 8px 0;
+  font-weight: 500;
 }
-.sair{
-    font-size: 25px;
-    width: 200px;
-    height: 80px;
-    border-radius: 15px;
-    background-color: rgb(254, 79, 79);
+
+.button-sair {
+  flex: 1; 
+  padding: 18px 0;
+  font-size: 16px ;
+  font-weight: 500 ;
+  background-color: #FF2C2C;
+  color: #fff !;
+  border-radius: 4px;
+}
+
+.button-cancelar {
+  flex: 1; 
+  padding: 18px 0 ;
+  font-size: 16px ;
+  font-weight: 500 ;
+  color: #3c4043 ;
+  border-radius: 4px;
 }
