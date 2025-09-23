@@ -45,6 +45,7 @@
     height: 200px;
     border-radius: 50%;
     margin-top: 20px;
+    object-fit: cover;
 }
 .text-left{
     display: flex;
@@ -122,6 +123,7 @@
     width: 110px;
     height: 110px;
     border-radius: 50%;
+    object-fit: cover;
 }
 .avatar{
     display: flex;

@@ -11,6 +11,7 @@ import { SuporteComponent } from './components/suporte/suporte';
 import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-oferta';
 import { MinhasSupervisoesComponent } from './components/minhas-supervisoes/minhas-supervisoes';
 import { NotFound } from './components/not-found/not-found';
+import { PerfilUsuarioComponent } from './components/perfil-usuario/perfil-usuario';
 
 export const routes: Routes = [
   {
@@ -71,6 +72,11 @@ export const routes: Routes = [
         path: 'detalhe-oferta',
         component: DetalheOfertaComponent,
         title: 'Detallhes'
+      },
+      {
+        path: 'perfil-usuario',
+        component: PerfilUsuarioComponent,
+        title: 'Perfil'
       },
       // redireciona a rota raiz para uma página padrão com layout
       { path: '', redirectTo: 'landing', pathMatch: 'full' },
