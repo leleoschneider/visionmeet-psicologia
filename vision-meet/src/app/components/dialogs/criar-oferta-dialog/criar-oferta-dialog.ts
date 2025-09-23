@@ -55,7 +55,6 @@ export class CriarOfertaDialogComponent {
       titulo: ['', [Validators.required, Validators.minLength(5)]],
       descricao: ['', [Validators.required, Validators.minLength(20)]],
       lnTeoricaPrincipal: ['', Validators.required],
-
       publicoAlvo: this.fb.group({
         recemFormados: [false],
         comExperiencia: [false],
@@ -63,41 +62,34 @@ export class CriarOfertaDialogComponent {
         especialistas: [false],
         outros: [false],
       }),
-
       formatoSupervisao: ['individual', Validators.required],
       participantes: this.fb.group({
         min: [1],
         max: [5],
       }),
-
       modalidade: this.fb.group({
         online: [false],
         presencial: [false],
         hibrido: [false],
       }),
-
       localizacao: this.fb.group({
         endereco: [''],
         cidadeEstado: [''],
         cep: [''],
         pontoReferencia: [''],
       }),
-
       frequencia: this.fb.group({
         semanal: [false],
         quinzenal: [false],
         mensal: [false],
         flexivel: [false],
       }),
-
       disponibilidade: [null],
-
       plataformas: this.fb.group({
         teams: [false],
         googleMeet: [false],
         zoom: [false],
       }),
-
       formasPagamento: this.fb.group({
         pix: [false],
         cartaoCredito: [false],
@@ -110,25 +102,19 @@ export class CriarOfertaDialogComponent {
     this.setupConditionalLogic();
   }
 
-  // habilitar e desabilitar campos com base em seleções
   private setupConditionalLogic(): void {
     const formatoSupervisao = this.ofertaForm.get('formatoSupervisao');
     const participantes = this.ofertaForm.get('participantes');
-
-    // habilita ou desabilita o slider de participantes
     formatoSupervisao?.valueChanges.subscribe(value => {
       value === 'grupo' ? participantes?.enable() : participantes?.disable();
     });
-    participantes?.disable(); // começa desabilitado
-
-    // aqui é a parte onde podemos fazer a requisição para uma API que traga os dados de localização - BUSCACEP
+    participantes?.disable();
     const modalidade = this.ofertaForm.get('modalidade');
     const localizacao = this.ofertaForm.get('localizacao');
     const endereco = localizacao?.get('endereco');
     const cidadeEstado = localizacao?.get('cidadeEstado');
     const cep = localizacao?.get('cep');
     const pontoReferencia = localizacao?.get('pontoReferencia');
-
     modalidade?.valueChanges.subscribe(values => {
       if (values.presencial || values.hibrido) {
         localizacao?.enable();
@@ -136,7 +122,6 @@ export class CriarOfertaDialogComponent {
         cidadeEstado?.setValidators(Validators.required);
         cep?.setValidators(Validators.required);
         pontoReferencia?.setValidators(Validators.required);
-
       } else {
         localizacao?.disable();
         endereco?.clearValidators();
@@ -148,30 +133,26 @@ export class CriarOfertaDialogComponent {
       cidadeEstado?.updateValueAndValidity();
     });
     localizacao?.disable();
-
   }
 
   async onSalvar() {
     if (this.ofertaForm.invalid) return;
-
     const usuario = this.CadastroService.getUsuarioLogado();
     if (!usuario || !usuario.id) {
       console.error('Usuário não encontrado para vincular oferta.');
       return;
     }
-
     const dadosForm: Oferta = this.ofertaForm.value;
-
     try {
       const resp = await this.CadastroService.cadastrarOferta(usuario, dadosForm);
       console.log({ resp });
-      this.dialogRef.close(true); // fecha o modal e retorna sucesso
+      this.dialogRef.close(true);
     } catch (erro) {
       console.error('Erro ao criar oferta:', erro);
     }
   }
 
   onCancelar() {
-    this.dialogRef.close(false); // fecha sem salvar
+    this.dialogRef.close(false);
   }
 }

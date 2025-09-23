@@ -5,7 +5,7 @@
   --text-color: #333;
   --text-light-color: #7f8c8d;
   --white-color: #ffffff;
-  --border-color: #e0e0e0;
+  --border-color: #3b5998;
 }
 
 h1, h2, h3 {
@@ -197,11 +197,7 @@ p {
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.step-card:hover {
-  transform: translateY(-5px);
+  background-color: #FFF8F0;
   box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 

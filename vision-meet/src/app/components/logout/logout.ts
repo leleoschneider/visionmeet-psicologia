@@ -3,11 +3,17 @@ import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { Cadastro } from '../../services/cadastro/cadastro';
+import { MatIcon } from '@angular/material/icon';
+
 
 @Component({
   selector: 'app-logout',
   standalone: true,
-  imports: [MatDialogModule, MatButtonModule],
+  imports: [
+    MatDialogModule,
+    MatButtonModule,
+    MatIcon,
+  ],
   templateUrl: './logout.html',
   styleUrl: './logout.css'
 })
