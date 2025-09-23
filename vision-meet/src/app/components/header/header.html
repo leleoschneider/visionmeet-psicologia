@@ -7,12 +7,19 @@
     </div>
     
     <nav class="header-links desktop-links">
-      <a routerLink="/login" routerLinkActive="active-link">Login</a>
-      <a routerLink="/tipo-perfil" routerLinkActive="active-link">Cadastro</a>
-      <a routerLink="/minhas-supervisoes" routerLinkActive="active-link">Supervisão</a>
-      <a routerLink="/sobre-nos" routerLinkActive="active-link">Sobre Nós</a>
-      <a routerLink="/suporte" routerLinkActive="active-link">Suporte</a>
-      <a class="logout-button" *ngIf="usuarioLogado" (click)="OpenModalLogout()">Sair</a>
+      @if (usuarioLogado){
+        <a routerLink="/perfil-usuario">Perfil</a>
+        <a routerLink="/minhas-supervisoes" routerLinkActive="active-link">Supervisão</a>
+        <a routerLink="/sobre-nos" routerLinkActive="active-link">Sobre Nós</a>
+        <a routerLink="/suporte" routerLinkActive="active-link">Suporte</a>
+        <a class="logout-button" *ngIf="usuarioLogado" (click)="OpenModalLogout()">Sair</a>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active-link">Login</a>
+        <a routerLink="/tipo-perfil" routerLinkActive="active-link">Cadastro</a>
+        <a routerLink="/sobre-nos" routerLinkActive="active-link">Sobre Nós</a>
+        <a routerLink="/suporte" routerLinkActive="active-link">Suporte</a>
+
+      }
     </nav>
 
     <button mat-icon-button (click)="toggleMenu()" class="menu-button">
