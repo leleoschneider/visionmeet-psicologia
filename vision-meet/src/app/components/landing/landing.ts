@@ -8,6 +8,7 @@ import { CardLandingComponent } from '../card-landing/card-landing';
 import { OFERTAS_DESTAQUE_MOCK } from '../../models/oferta.mock';
 import { OfertaComAutor } from '../../models/oferta.model';
 import { RouterLink } from '@angular/router';
+import { PlanosAssinaturaComponent } from '../planos-assinatura/planos-assinatura';
 
 @Component({
   selector: 'landing',
@@ -19,7 +20,8 @@ import { RouterLink } from '@angular/router';
     MatFormFieldModule,
     MatInputModule,
     CardLandingComponent,
-    RouterLink
+    RouterLink,
+    PlanosAssinaturaComponent 
 ],
   templateUrl: './landing.html',
   styleUrl: './landing.css'
@@ -27,9 +29,7 @@ import { RouterLink } from '@angular/router';
 export class LandingComponent implements OnInit {
 
   allOfertas: OfertaComAutor[] = OFERTAS_DESTAQUE_MOCK;
-  
   paginatedOfertas: OfertaComAutor[] = [];
-
   currentPage = 1;
   itemsPerPage = 3; 
   totalPages = 1;
@@ -41,7 +41,6 @@ export class LandingComponent implements OnInit {
 
   setupPagination(): void {
     this.totalPages = Math.ceil(this.allOfertas.length / this.itemsPerPage);
-    // cria um array com os números das páginas para o template (ex: [1, 2, 3, 4, 5, 6])
     this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1).slice(0, 6); 
     this.updatePageData();
   }
