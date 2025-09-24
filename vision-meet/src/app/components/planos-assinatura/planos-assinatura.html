@@ -1,0 +1,43 @@
+
+<div class="planos-container">
+  
+  <mat-card *ngFor="let plano of planos" 
+            class="plan-card" 
+            [ngClass]="{'popular-plan': plano.isPopular}">
+
+    <div *ngIf="plano.isPopular" class="popular-badge">
+      <mat-icon>star</mat-icon>
+      <span>Popular</span>
+    </div>
+
+    <div class="plan-header">
+
+      <div class="plan-title">
+        <span>Plano</span>
+        <h2>{{ plano.nome }}</h2>
+      </div>
+    </div>
+
+    <p class="plan-description">{{ plano.descricao }}</p>
+
+    <div class="plan-price">
+      <span class="currency">R$</span>
+      <span class="value">{{ plano.preco }}</span>
+      <span class="period">/mês</span>
+    </div>
+
+    <div class="features-section">
+      <h3 class="features-title">O que está incluso?</h3>
+      <ul class="features-list">
+        <li *ngFor="let feature of plano.features">
+          <mat-icon class="check-icon">check_circle</mat-icon>
+          <span>{{ feature }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <button mat-flat-button class="plan-button">Assine agora</button>
+
+  </mat-card>
+
+</div>

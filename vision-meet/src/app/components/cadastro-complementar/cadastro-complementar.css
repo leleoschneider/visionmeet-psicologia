@@ -31,6 +31,7 @@
   width: 100%;
   max-width: 420px;
   background-color: #FFF8F0;
+  gap: 12px;
 }
 
 .formulario-cadastro {
@@ -40,7 +41,7 @@
 }
 
 .form-row {
-  margin-bottom: 8px;
+  gap: 12px;
 }
 
 .form-header {
@@ -81,12 +82,19 @@ hr {
   border-radius: 4px;
 }
 
+.botao-finalizar:disabled {
+  background-color: #cccccc !important; 
+  color: #666666 !important;       
+  cursor: not-allowed;             
+}
+
 .botao-anterior {
   width: 50% !important;
   height: 44px;
   font-size: 15px;
   border-radius: 4px;
   background-color: #1a2a55 !important;
+  color: white !important;
 }
 
 .link {
@@ -97,6 +105,7 @@ hr {
 
 mat-form-field {
   width: 100%;
+  gap: 12px;
 }
 
 mat-label {
@@ -116,6 +125,13 @@ mat-label {
   color: #0062E6;
   text-decoration: none;
   font-weight: 500;
+}
+
+.termos-container {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 14px;
 }
 
 :host ::ng-deep .mat-mdc-text-field-wrapper {
