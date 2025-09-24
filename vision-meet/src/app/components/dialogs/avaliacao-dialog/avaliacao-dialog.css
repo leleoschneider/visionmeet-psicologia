@@ -25,13 +25,11 @@
 }
 .titulo{
     color: #0b204c;
-
     font-size: 28px;
 }
 .modal-body{
     display: flex;
     flex-direction: column;
-    width: 100%;
     justify-content: center;
     align-items: center;
 }
@@ -46,6 +44,24 @@
 .qual{
     font-size: 22px;
     text-align: start;
+}
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+.left{
+    max-width: 150px;
+    max-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+.avatar{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
 }
 .dados{
     display: flex;

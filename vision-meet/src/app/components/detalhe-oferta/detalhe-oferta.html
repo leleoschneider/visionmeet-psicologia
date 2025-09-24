@@ -79,14 +79,14 @@
     <!-- Botão de inscrição -->
     <div class="insc">
       <button class="inscrever">INSCREVA-SE</button>
-      <button class="finalizar">FINALIZAR SUPERVISÂO</button>
+      <button class="finalizar" (click)="openAvaliacao()" >FINALIZAR SUPERVISÂO</button>
     </div>
 
     <div class="report">
       <p class="text-report">
         Problemas com a supervisão? faça sua avaliação ou
       </p>
-      <button class="reportar" (click)="openAvaliacao()">
+      <button class="reportar" (click)="openDenuncia()">
       reporte o supervisor
       </button>
     </div>

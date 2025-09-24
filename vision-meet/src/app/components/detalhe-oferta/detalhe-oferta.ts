@@ -7,6 +7,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule, MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { DenunciaDialog } from '../dialogs/denuncia-dialog/denuncia-dialog';
+import { AvaliacaoDialog } from '../dialogs/avaliacao-dialog/avaliacao-dialog';
 
 
 @Component({
@@ -118,12 +119,20 @@ export class DetalheOfertaComponent implements OnInit {
       console.error('Erro ao carregar oferta:', error);
     }
   }
-  openAvaliacao(): void {
+  openDenuncia(): void {
       this.dialog.open(DenunciaDialog, {
       width: '620px',
       autoFocus: 'dialog',
       panelClass: 'minimal-dialog-container'
       });
     }
+  
+  openAvaliacao(): void {
+    this.dialog.open(AvaliacaoDialog, {
+      width: '620px',
+      autoFocus: 'dialog',
+      panelClass: 'minimal-dialog-container'
+      });
+  }
 
 }
