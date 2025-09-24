@@ -12,6 +12,7 @@ import { DetalheOfertaComponent } from './components/detalhe-oferta/detalhe-ofer
 import { MinhasSupervisoesComponent } from './components/minhas-supervisoes/minhas-supervisoes';
 import { NotFound } from './components/not-found/not-found';
 import { PaginaPagamentoComponent } from './components/pagina-pagamento/pagina-pagamento';
+import { PerfilUsuarioComponent } from './components/perfil-usuario/perfil-usuario';
 
 export const routes: Routes = [
   {
