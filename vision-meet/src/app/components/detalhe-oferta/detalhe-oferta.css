@@ -151,11 +151,42 @@
 .data {
     margin: 22px;
 }
+.insc{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
 .inscrever{
-    width: 460px;
+    width: 330px;
     height: 44px;
     background-color: #19274E;
     color: #F0f0f0;
     border-radius: 2px;
     font-weight: 600;
+}
+.finalizar {
+    width: 230px;
+    height: 44px;
+    background-color: #19274ea1;
+    color: #F0f0f0;
+    border-radius: 2px;
+    font-weight: 600;
+}
+.report{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.text-report{
+    text-decoration: #19274E;
+    color: #19274E;
+    font-size: 20px;
+}
+.reportar{
+    font-size: 20px;
+    border: none;
+    color: #19274E;
+    text-decoration: underline;
 }
