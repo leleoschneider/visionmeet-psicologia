@@ -8,6 +8,7 @@ export interface Oferta {
   tags: string[]; 
   autorNome: string;
   autorAvaliacao: number; 
+  situacao: string;
 
 }
 

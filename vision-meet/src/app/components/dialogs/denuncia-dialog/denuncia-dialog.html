@@ -1,0 +1,43 @@
+<div class="modal-overlay">
+  <div class="modal">
+    <header class="modal-header">
+        <div class="titulo">
+            <h2>Reportar Supervisor</h2>
+        </div>
+        <div>
+            <button class="x" (click)="fecharModal()">X</button>
+        </div>
+    </header>
+
+    <section class="modal-body">
+        <div class="dados">
+            <p class="qual">Qual profissional deseja reportar?</p>
+            <textarea class="input-text" rows="2" placeholder="Digite o nome do profissional..."></textarea>
+            <textarea class="input-text" rows="1" placeholder="CRP do profissional denunciado"></textarea>
+        </div>
+        <div class="motivo">
+            <p class="desc">Selecione o motivo pelo qual o supervisor precisa ser re-avaliado pela plataforma</p>
+        </div>
+        <mat-form-field class="select">
+            <mat-label>Motivo da denúncia</mat-label>
+            <mat-select>
+              <mat-option *ngFor="let motivo of motivosReport" [value]="motivo.value">
+                {{motivo.viewValue}}
+              </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div class="motivo">
+            <p class="desc">Escreva mais detalhes sobre a denuncia para que nossos moderadores possam entender melhor a situação</p>
+        </div>
+
+        <div class="text-input">
+            <textarea class="input-text" rows="4" placeholder="Digite sua avaliação..."></textarea>
+        </div>
+    </section>
+
+    <footer class="modal-footer">
+      <button class="cancelar" (click)="fecharModal()">Cancelar</button>
+      <button class="confirm" (click)="enviarDenuncia()" >Denunciar</button>
+    </footer>
+  </div>
+</div>
