@@ -1,11 +1,15 @@
 import { Component } from '@angular/core';
 import { FiltroSidebarComponent } from '../filtro-sidebar/filtro-sidebar';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+
 @Component({
   selector: 'minhas-supervisoes',
+  standalone: true, 
   imports: [
     FiltroSidebarComponent,
-    CommonModule
+    CommonModule,
+    MatIconModule 
   ],
   templateUrl: './minhas-supervisoes.html',
   styleUrl: './minhas-supervisoes.css'
@@ -14,7 +18,7 @@ export class MinhasSupervisoesComponent {
   supervisoes = [
     {
       foto: '/assets/images/homem-sorrindo.png',
-      estrelas: '⭐ ⭐ ⭐ ⭐ ⭐',
+      estrelas: 5,
       nome: 'Renato Presoto',
       cargo: 'Supervisor',
       crp: '99/9999',
@@ -34,7 +38,7 @@ export class MinhasSupervisoesComponent {
     },
     {
       foto: '/assets/images/mulher-sorrindo.png',
-      estrelas: '⭐ ⭐ ⭐ ⭐',
+      estrelas: 4, 
       nome: 'Maria Souza',
       cargo: 'Supervisora',
       crp: '88/8888',
@@ -52,7 +56,7 @@ export class MinhasSupervisoesComponent {
     },
     {
       foto: '/assets/images/mulher-sorrindo.png',
-      estrelas: '⭐ ⭐ ⭐ ⭐',
+      estrelas: 4,
       nome: 'Maria Souza',
       cargo: 'Supervisora',
       crp: '88/8888',
@@ -71,4 +75,7 @@ export class MinhasSupervisoesComponent {
     }
   ];
 
+  counter(i: number) {
+    return new Array(i);
+  }
 }
