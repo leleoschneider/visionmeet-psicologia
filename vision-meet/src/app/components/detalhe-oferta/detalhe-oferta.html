@@ -76,7 +76,18 @@
       </div>
     </div>
     <div class="cta-section">
-      <button mat-flat-button class="inscrever-button">INSCREVA-SE</button>
+     <button *ngIf="inscritoIndex === null" class="inscrever-button" (click)="inscrever()">INSCREVA-SE</button>
+ <button *ngIf="inscritoIndex !== null" class="sair" (click)="sairDaSala()">SAIR DA SALA</button>
+    </div>
+
+    <div class="report">
+      <p class="text-report">
+        Problemas com a supervisão? faça sua
+      </p>
+      <button class="reportar" (click)="openAvaliacao()">avaliação</button>
+      <p class="text-report">ou</p>
+      <button class="reportar" (click)="openDenuncia()">reporte</button>
+      <p class="text-report">um supervisor</p>
     </div>
 
   </main>
