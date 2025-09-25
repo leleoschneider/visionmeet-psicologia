@@ -1,0 +1,31 @@
+<div class="modal-overlay">
+  <div class="modal">
+    <header class="modal-header">
+        <div class="titulo">
+            <h2>Avaliar Supervisor</h2>
+        </div>
+        <div>
+            <button class="x" (click)="fecharModal()">X</button>
+        </div>
+    </header>
+
+    <section class="modal-body">
+      <div class="left">
+        <img src="/assets/images/homem-sorrindo.png" alt="" class="avatar">
+      </div>
+      <p class="section-title">Avaliação</p>
+    <div class="rating-stars">
+      <button mat-icon-button *ngFor="let star of [1, 2, 3, 4, 5]" (click)="setAvaliacao(star)"
+        [class.rated]="avaliacao >= star">
+        <mat-icon>{{ avaliacao >= star ? 'star' : 'star_border' }}</mat-icon>
+      </button>
+    </div>
+   
+
+    <footer class="modal-footer">
+      <button class="cancelar" (click)="fecharModal()">Cancelar</button>
+      <button class="confirm" (click)="enviarAvaliacao()" >Enviar</button>
+    </footer>
+    </section> 
+    </div>
+    </div>

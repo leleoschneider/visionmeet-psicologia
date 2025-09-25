@@ -5,6 +5,10 @@ import { getFirestore, doc, getDoc, Timestamp } from 'firebase/firestore';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialogModule, MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { DenunciaDialog } from '../dialogs/denuncia-dialog/denuncia-dialog';
+import { AvaliacaoDialog } from '../dialogs/avaliacao-dialog/avaliacao-dialog';
+
 
 @Component({
   selector: 'app-detalhe-oferta',
@@ -14,11 +18,13 @@ import { MatIconModule } from '@angular/material/icon';
   imports: [
     CommonModule,
     MatCardModule,
-    MatIconModule
+    MatIconModule,
+    MatDialogModule,
   ]
 })
 export class DetalheOfertaComponent implements OnInit {
 
+  private dialog = inject(MatDialog);
   private CDR = inject(ChangeDetectorRef);
 
   supervisao: any;
@@ -112,6 +118,21 @@ export class DetalheOfertaComponent implements OnInit {
     } catch (error) {
       console.error('Erro ao carregar oferta:', error);
     }
+  }
+  openDenuncia(): void {
+      this.dialog.open(DenunciaDialog, {
+      width: '620px',
+      autoFocus: 'dialog',
+      panelClass: 'minimal-dialog-container'
+      });
+    }
+  
+  openAvaliacao(): void {
+    this.dialog.open(AvaliacaoDialog, {
+      width: '620px',
+      autoFocus: 'dialog',
+      panelClass: 'minimal-dialog-container'
+      });
   }
 
 }
