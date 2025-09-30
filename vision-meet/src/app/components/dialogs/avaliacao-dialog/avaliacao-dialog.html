@@ -13,22 +13,14 @@
       <div class="left">
         <img src="/assets/images/homem-sorrindo.png" alt="" class="avatar">
       </div>
-      <p class="section-title">Renato Presoto</p>
-
-      <div class="rating-stars">
-        <button mat-icon-button *ngFor="let star of [1, 2, 3, 4, 5]" (click)="setAvaliacao(star)"
+      <p class="section-title">Avaliação</p>
+    <div class="rating-stars">
+      <button mat-icon-button *ngFor="let star of [1, 2, 3, 4, 5]" (click)="setAvaliacao(star)"
         [class.rated]="avaliacao >= star">
         <mat-icon>{{ avaliacao >= star ? 'star' : 'star_border' }}</mat-icon>
       </button>
     </div>
-    <form class="coment">
-      <p class="comentario">Deixe um comentário para que possamos entender melhor sua avaliação</p>
-      <mat-form-field appearance="outline" class="full-width">
-                    <mat-label>Avaliação:</mat-label>
-                    <input matInput type="text" name="Avalição"
-                        pattern="^[A-Za-zÀ-ÿ\s]+$" title="Somente letras e espaços são permitidos" class="avaliacao" rows="6" wrap="soft" cdkFocusInitial>
-                </mat-form-field>
-    </form>
+   
 
     <footer class="modal-footer">
       <button class="cancelar" (click)="fecharModal()">Cancelar</button>
