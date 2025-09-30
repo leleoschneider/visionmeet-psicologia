@@ -31,7 +31,7 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Data de Nascimento:</mat-label>
                         <input matInput [matDatepicker]="picker" [(ngModel)]="dtnsc"
-                            [ngModelOptions]="{standalone: true}" name="dtnsc" required>
+                            [ngModelOptions]="{standalone: true}" name="dtnsc">
                         <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                         <mat-datepicker #picker></mat-datepicker>
                     </mat-form-field>
@@ -67,11 +67,11 @@
                     <mat-form-field appearance="outline">
                         <mat-label>Senha:</mat-label>
                         <input matInput type="password" [(ngModel)]="senha" [ngModelOptions]="{standalone: true}"
-                            required minlength="6" name="senha" title="A senha deve ter no minimo 6 caracteres">
+                         minlength="6" name="senha" title="A senha deve ter no minimo 6 caracteres">
                     </mat-form-field>
                     <mat-form-field appearance="outline">
                         <mat-label>Confirmação da Senha:</mat-label>
-                        <input matInput type="password" required minlength="6" name="confirmarSenha"
+                        <input matInput type="password" minlength="6" name="confirmarSenha"
                             title="Repita a senha corretamente">
                     </mat-form-field>
                 </div>

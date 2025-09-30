@@ -250,30 +250,7 @@ p, span {
   color: #fff !important;
   border-radius: 4px;
 }
-.sair{
-  width: 100%;
-  padding: 18px 0 !important;
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  margin-top: 20px;
-  background-color: #212837 !important;
-  color: #fff !important;
-  border-radius: 4px;
-}
-.report{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
-.text-report{
-    font-size: 18px;
-}
-.reportar{
-    border: none;
-    color: #0b204c;
-    font-size: 18px;
-}
+
 .inscrever-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(45, 55, 72, 0.3);
