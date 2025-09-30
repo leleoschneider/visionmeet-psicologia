@@ -30,6 +30,9 @@ export class DetalheOfertaComponent implements OnInit {
   supervisao: any;
   ofertaId: string = '';
   private db: any;
+  vagasArray: { img: string; alt: string }[] = [];
+  inscritoIndex: number | null = null;
+
 
   constructor(
     private route: ActivatedRoute,
@@ -75,10 +78,11 @@ export class DetalheOfertaComponent implements OnInit {
       const participantes = Array.isArray(data['participantes']) ? data['participantes'] : [];
       const vagasOcupadas = participantes.length;
       const vagasTotais = data['vagasTotais'] || Math.max(vagasOcupadas, 5);
-      const vagasArray = Array.from({ length: vagasTotais }, (_, i) => ({
+        this.vagasArray = Array.from({ length: vagasTotais }, (_, i) => ({
         img: i < vagasOcupadas ? '/assets/images/sofa-ocupado.png' : '/assets/images/sofa-vazio.png',
         alt: `vaga ${i + 1}`
       }));
+
 
       // Função auxiliar para objetos booleanos
       const mapBooleanFields = (obj: Record<string, boolean> | undefined) =>
@@ -100,7 +104,7 @@ export class DetalheOfertaComponent implements OnInit {
         sobreSupervisao: data['descricao'] || '',
         vagasTotais,
         vagasOcupadas,
-        vagasArray,
+        vagasArray: this.vagasArray,
         dataInscricaoFim: disponibilidadeDate,
         data: disponibilidadeDate,
         horario: data['horario'] || 'Definir horário',
@@ -133,6 +137,22 @@ export class DetalheOfertaComponent implements OnInit {
       autoFocus: 'dialog',
       panelClass: 'minimal-dialog-container'
       });
+  }
+     inscrever() {
+ const vagaIndex = this.vagasArray.findIndex(v => v.img.includes('sofa-vazio'));
+ if (vagaIndex !== -1) {
+   this.vagasArray[vagaIndex].img = '/assets/images/renato.jpeg';
+   this.inscritoIndex = vagaIndex;
+ }
+ alert("Você se inscreveu nesta sala de supervisão");
+  }
+
+   sairDaSala() {
+    if (this.inscritoIndex !== null) {
+      this.vagasArray[this.inscritoIndex].img = '/assets/images/sofa-vazio.png';
+      this.inscritoIndex = null;
+    }
+  alert("Você cancelou sua inscrição");
   }
 
 }
