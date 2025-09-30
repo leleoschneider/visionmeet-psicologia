@@ -22,10 +22,10 @@ export class PlanosAssinaturaComponent {
     {
       nome: 'Iniciante',
       descricao: 'Perfeito para supervisores que estão começando a construir sua base de clientes.',
-      preco: '19,90', 
+      preco: '79,90', 
       features: [
         'Até 5 supervisões simultâneas',
-        '10% de taxa por supervisão',
+        '5% de taxa por supervisão',
         'Perfil visível na plataforma',
         'Suporte padrão via e-mail'
       ],
@@ -34,10 +34,10 @@ export class PlanosAssinaturaComponent {
     {
       nome: 'Profissional',
       descricao: 'O plano ideal para expandir seu alcance e otimizar suas taxas de serviço.',
-      preco: '29,90', 
+      preco: '99,90', 
       features: [
         'Até 10 supervisões simultâneas',
-        '8% de taxa por supervisão',
+        '3% de taxa por supervisão',
         'Perfil com destaque nas buscas',
         'Suporte prioritário'
       ],
@@ -46,10 +46,10 @@ export class PlanosAssinaturaComponent {
     {
       nome: 'Premium',
       descricao: 'Para supervisores estabelecidos que buscam máxima visibilidade e as menores taxas.',
-      preco: '39,90', 
+      preco: '119,90', 
       features: [
         'Até 15 supervisões simultâneas',
-        '5% de taxa por supervisão',
+        '0% de taxa por supervisão',
         'Perfil Premium no topo das buscas',
         'Relatórios de desempenho'
       ],
