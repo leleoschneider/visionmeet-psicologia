@@ -25,7 +25,7 @@ export class PlanosAssinaturaComponent {
       preco: '79,90', 
       features: [
         'Até 5 supervisões simultâneas',
-        '5% de taxa por supervisão',
+        '10% de taxa por supervisão',
         'Perfil visível na plataforma',
         'Suporte padrão via e-mail'
       ],
@@ -37,7 +37,7 @@ export class PlanosAssinaturaComponent {
       preco: '99,90', 
       features: [
         'Até 10 supervisões simultâneas',
-        '3% de taxa por supervisão',
+        '7% de taxa por supervisão',
         'Perfil com destaque nas buscas',
         'Suporte prioritário'
       ],
@@ -49,7 +49,7 @@ export class PlanosAssinaturaComponent {
       preco: '119,90', 
       features: [
         'Até 15 supervisões simultâneas',
-        '0% de taxa por supervisão',
+        '4% de taxa por supervisão',
         'Perfil Premium no topo das buscas',
         'Relatórios de desempenho'
       ],
