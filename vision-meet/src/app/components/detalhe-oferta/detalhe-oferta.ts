@@ -32,7 +32,7 @@ export class DetalheOfertaComponent implements OnInit {
   private db: any;
   vagasArray: { img: string; alt: string }[] = [];
   inscritoIndex: number | null = null;
-
+  
 
   constructor(
     private route: ActivatedRoute,
@@ -103,7 +103,7 @@ export class DetalheOfertaComponent implements OnInit {
         sobreSupervisor: data['sobreSupervisor'] || '',
         sobreSupervisao: data['descricao'] || '',
         vagasTotais,
-        vagasOcupadas,
+        vagasOcupadas: vagasOcupadas,
         vagasArray: this.vagasArray,
         dataInscricaoFim: disponibilidadeDate,
         data: disponibilidadeDate,
@@ -143,6 +143,7 @@ export class DetalheOfertaComponent implements OnInit {
  if (vagaIndex !== -1) {
    this.vagasArray[vagaIndex].img = '/assets/images/renato.jpeg';
    this.inscritoIndex = vagaIndex;
+   this.supervisao.vagasOcupadas++;  
  }
  alert("Você se inscreveu nesta sala de supervisão");
   }
