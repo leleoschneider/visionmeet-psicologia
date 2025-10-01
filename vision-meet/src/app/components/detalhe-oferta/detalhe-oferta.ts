@@ -143,17 +143,20 @@ export class DetalheOfertaComponent implements OnInit {
  if (vagaIndex !== -1) {
    this.vagasArray[vagaIndex].img = '/assets/images/renato.jpeg';
    this.inscritoIndex = vagaIndex;
-   this.supervisao.vagasOcupadas++;  
+   this.vagasArray[vagaIndex].alt = 'Leonardo';
+   this.supervisao.vagasOcupadas++;
+     
  }
- alert("Você se inscreveu nesta sala de supervisão");
+
   }
 
    sairDaSala() {
     if (this.inscritoIndex !== null) {
       this.vagasArray[this.inscritoIndex].img = '/assets/images/sofa-vazio.png';
+      this.vagasArray[this.inscritoIndex].alt = 'vaga 1';
       this.inscritoIndex = null;
     }
-  alert("Você cancelou sua inscrição");
+
   }
 
 }

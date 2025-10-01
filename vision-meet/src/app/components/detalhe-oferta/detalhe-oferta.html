@@ -31,7 +31,7 @@
     <div class="vagas-section">
       <h2>VAGAS DISPONÍVEIS: {{ 5- supervisao.vagasOcupadas }}/{{ supervisao.vagasTotais }}</h2>
       <div class="vagas-container">
-        <div *ngFor="let vaga of supervisao.vagasArray" class="vaga-item">
+        <div *ngFor="let vaga of supervisao.vagasArray; let index" class="vaga-item">
           <div class="vaga-avatar" [class.ocupado]="vaga.img.includes('ocupado')">
             <img [src]="vaga.img" [alt]="vaga.alt">
           </div>
