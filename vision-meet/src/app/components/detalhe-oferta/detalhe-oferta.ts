@@ -8,6 +8,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule, MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { DenunciaDialog } from '../dialogs/denuncia-dialog/denuncia-dialog';
 import { AvaliacaoDialog } from '../dialogs/avaliacao-dialog/avaliacao-dialog';
+import { AddDialog } from '../dialogs/message/add-dialog/add-dialog';
+import { RemoveDialog } from '../dialogs/message/remove-dialog/remove-dialog';
 
 
 @Component({
@@ -32,7 +34,7 @@ export class DetalheOfertaComponent implements OnInit {
   private db: any;
   vagasArray: { img: string; alt: string }[] = [];
   inscritoIndex: number | null = null;
-
+  
 
   constructor(
     private route: ActivatedRoute,
@@ -103,7 +105,7 @@ export class DetalheOfertaComponent implements OnInit {
         sobreSupervisor: data['sobreSupervisor'] || '',
         sobreSupervisao: data['descricao'] || '',
         vagasTotais,
-        vagasOcupadas,
+        vagasOcupadas: vagasOcupadas,
         vagasArray: this.vagasArray,
         dataInscricaoFim: disponibilidadeDate,
         data: disponibilidadeDate,
@@ -138,21 +140,46 @@ export class DetalheOfertaComponent implements OnInit {
       panelClass: 'minimal-dialog-container'
       });
   }
+  OpenModalAddDialog(): void {
+      this.dialog.open(AddDialog, {
+      width: '320px',
+      maxWidth: '90vw',
+      autoFocus: 'dialog',
+      panelClass: 'minimal-dialog-container'
+      });
+    }
+    OpenModalRemoveDialog(): void {
+        this.dialog.open(RemoveDialog, {
+        width: '320px',
+        maxWidth: '90vw',
+        autoFocus: 'dialog',
+        panelClass: 'minimal-dialog-container'
+        });
+      }
+
+
      inscrever() {
  const vagaIndex = this.vagasArray.findIndex(v => v.img.includes('sofa-vazio'));
  if (vagaIndex !== -1) {
    this.vagasArray[vagaIndex].img = '/assets/images/renato.jpeg';
    this.inscritoIndex = vagaIndex;
+   this.vagasArray[vagaIndex].alt = 'Leonardo';
+   this.supervisao.vagasOcupadas++;
+   this.OpenModalAddDialog();
+     
  }
- alert("Você se inscreveu nesta sala de supervisão");
+
   }
 
    sairDaSala() {
     if (this.inscritoIndex !== null) {
       this.vagasArray[this.inscritoIndex].img = '/assets/images/sofa-vazio.png';
+      this.vagasArray[this.inscritoIndex].alt = 'vaga 1';
       this.inscritoIndex = null;
+      this.supervisao.vagasOcupadas--;
+      this.OpenModalRemoveDialog();
     }
-  alert("Você cancelou sua inscrição");
+
   }
 
 }
