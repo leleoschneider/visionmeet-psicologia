@@ -1,20 +1,41 @@
-import { Component } from '@angular/core';
-import { FiltroSidebarComponent } from '../filtro-sidebar/filtro-sidebar';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FiltroSidebarComponent } from '../filtro-sidebar/filtro-sidebar';
+import { CardSupervisaoComponent } from '../../components/card-supervisao/card-supervisao';
+
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 @Component({
-  selector: 'minhas-supervisoes',
+  selector: 'app-minhas-supervisoes',
   standalone: true, 
   imports: [
-    FiltroSidebarComponent,
     CommonModule,
-    MatIconModule 
+    FiltroSidebarComponent,
+    CardSupervisaoComponent, 
+    MatIconModule,
+    MatDialogModule
   ],
   templateUrl: './minhas-supervisoes.html',
-  styleUrl: './minhas-supervisoes.css'
+  styleUrls: ['./minhas-supervisoes.css']
 })
 export class MinhasSupervisoesComponent {
+
+  private dialog = inject(MatDialog);
+
+  abrirModalFiltro(): void {
+    const dialogRef = this.dialog.open(FiltroSidebarComponent, {
+      width: '95vw',
+      maxWidth: '500px',
+      panelClass: 'filtro-dialog-container',
+      autoFocus: false,
+    });
+
+    dialogRef.afterClosed().subscribe((resultado: unknown) => {
+      console.log('O modal de filtro foi fechado', resultado);
+    });
+  }
+
   supervisoes = [
     {
       foto: '/assets/images/homem-sorrindo.png',
@@ -74,8 +95,4 @@ export class MinhasSupervisoesComponent {
       horario: '14:00h'
     }
   ];
-
-  counter(i: number) {
-    return new Array(i);
-  }
 }
