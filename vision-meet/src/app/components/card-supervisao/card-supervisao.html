@@ -1,0 +1,67 @@
+<div class="card-supervisao">
+  <aside class="card-supervisao__supervisor">
+    <img class="supervisor__foto" [src]="supervisao.foto" alt="Foto de {{ supervisao.nome }}">
+    <p class="supervisor__nome">{{ supervisao.nome }}</p>
+    <p class="supervisor__cargo">{{ supervisao.cargo }}</p>
+    <div class="supervisor__estrelas">
+      <mat-icon *ngFor="let i of counter(supervisao.estrelas)">star</mat-icon>
+    </div>
+    <p class="supervisor__crp">CRP: {{ supervisao.crp }}</p>
+  </aside>
+
+  <div class="card-supervisao__divider"></div>
+
+  <main class="card-supervisao__detalhes">
+    
+    <header class="detalhes__header">
+      <div>
+        <h3 class="detalhes__titulo">{{ supervisao.titulo }}</h3>
+        <p class="detalhes__subtitulo">{{ supervisao.subtitulo }}</p>
+      </div>
+      <span class="badge" [ngClass]="{
+        'badge--inscrito': supervisao.situacao === 'Inscrito',
+        'badge--disponivel': supervisao.situacao === 'Disponível'
+      }">
+        {{ supervisao.situacao }}
+      </span>
+    </header>
+
+    <div class="content-divider"></div>
+
+    <div class="detalhes__conteudo">
+      <section class="secao">
+        <h4 class="secao__titulo">PARTICIPANTES ({{supervisao.participantes.length}}/5)</h4>
+        <div class="participantes-list">
+          <div class="participante" *ngFor="let participante of supervisao.participantes">
+            <img [src]="participante.foto" alt="Foto de {{ participante.nome }}" class="participante__foto">
+            <p class="participante__nome">{{ participante.nome }}</p>
+          </div>
+        </div>
+      </section>
+      
+      <div class="content-divider"></div>
+
+      <div class="detalhes__bottom-section">
+        <section class="secao">
+          <h4 class="secao__titulo">AGENDA</h4>
+          <div class="agenda-info">
+            <div class="info-com-icone">
+              <mat-icon>event_repeat</mat-icon>
+              <span>{{ supervisao.frequencia }}</span>
+            </div>
+            <div class="info-com-icone">
+              <mat-icon>calendar_today</mat-icon>
+              <span>{{ supervisao.data }}</span>
+            </div>
+            <div class="info-com-icone">
+              <mat-icon>schedule</mat-icon>
+              <span>{{ supervisao.horario }}</span>
+            </div>
+          </div>
+        </section>
+        
+        <button class="visualizar-button">VISUALIZAR</button>
+      </div>
+    </div>
+  </main>
+</div>
