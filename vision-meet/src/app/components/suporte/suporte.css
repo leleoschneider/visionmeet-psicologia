@@ -264,4 +264,8 @@
   .faq-content {
     padding: 0 16px 24px 16px;
   }
+
+  .mat-expansion-panel-header{
+    padding: 50px 10px 50px 10px;
+  }
 }

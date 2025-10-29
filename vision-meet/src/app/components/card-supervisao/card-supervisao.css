@@ -16,7 +16,7 @@
   box-shadow: 0 8px 20px rgba(42, 58, 100, 0.12);
 }
 
-.card-supervisao__supervisor {
+.card-supervisao-supervisor {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -24,9 +24,9 @@
   text-align: center;
   flex-shrink: 0;
   width: 200px;
-  padding-right: 24px;
+  padding: 12px;
 }
-.supervisor__foto { 
+.supervisor-foto { 
   width: 120px;
   height: 120px;
   border-radius: 50%;
@@ -34,50 +34,45 @@
   margin-bottom: 12px;
 }
 
-.supervisor__nome {
+.supervisor-nome {
   font-size: 1.2rem;
   font-weight: 600;
   color: #0b204c;
   margin: 0 0 4px 0;
 }
 
-.supervisor__cargo {
+.supervisor-cargo {
   margin: 0 0 8px 0;
   color: #555;
   font-size: 0.9rem;
 }
 
-.supervisor__estrelas {
+.supervisor-estrelas {
   color: #FFC107;
   margin-bottom: 8px;
 }
 
-.supervisor__crp {
+.supervisor-crp {
   font-size: 0.8rem;
   color: #777;
   margin: 0;
 }
 
-.card-supervisao__divider {
-  width: 1px;
-  background-color: #E0D8CC;
-}
-
-.card-supervisao__detalhes {
+.card-supervisao-detalhes {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
   padding-left: 24px;
   min-width: 0;
 }
-.detalhes__header {
+.detalhes-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   flex-shrink: 0;
   gap: 16px;
 }
-.detalhes__titulo {
+.detalhes-titulo {
   font-size: 1.6rem;
   font-weight: 700; 
   color: #0b204c;
@@ -85,7 +80,7 @@
   line-height: 1.4;
 }
 
-.detalhes__subtitulo {
+.detalhes-subtitulo {
   font-size: 1rem;
   color: #666;
   margin: 4px 0 0;
@@ -110,14 +105,14 @@
   background-color: #43A047;
 }
 
-.detalhes__conteudo {
+.detalhes-conteudo {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
   padding-top: 5px;
 }
 
-.secao__titulo {
+.secao-titulo {
   font-size: 0.75rem;
   font-weight: 600;
   color: #888;
@@ -138,14 +133,14 @@
   text-align: center;
   max-width: 60px;
 }
-.participante__foto {
+.participante-foto {
   width: 50px;
   height: 50px;
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 8px;
 }
-.participante__nome {
+.participante-nome {
   font-size: 0.85rem;
   color: #333;
   line-height: 1.2;
@@ -157,7 +152,7 @@
   margin: 16px 0;
 }
 
-.detalhes__bottom-section {
+.detalhes-bottom-section {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -201,15 +196,15 @@
     flex-wrap: wrap;
   }
 
-  .card-supervisao__supervisor {
+  .card-supervisao-supervisor {
     width: 160px;
     padding-right: 16px;
   }
-  .supervisor__foto {
+  .supervisor-foto {
     width: 100px;
     height: 100px;
   }
-  .card-supervisao__detalhes {
+  .card-supervisao-detalhes {
     padding-left: 16px;
   }
 }
@@ -219,12 +214,8 @@
     flex-direction: column;
     padding: 16px;
   }
-
-  .card-supervisao__divider {
-    display: none;
-  }
   
-  .card-supervisao__supervisor {
+  .card-supervisao-supervisor {
     width: 100%;
     padding-right: 0;
     padding-bottom: 16px;
@@ -232,20 +223,20 @@
     margin-bottom: 16px;
   }
 
-  .card-supervisao__detalhes {
+  .card-supervisao-detalhes {
     padding-left: 0;
   }
   
-  .detalhes__header {
-    flex-direction: column;
-    align-items: flex-start;
+  .detalhes-header {
+    flex-direction: row;
+    align-items: center;
   }
   
   .participantes-list {
     justify-content: flex-start;
   }
 
-  .detalhes__bottom-section {
+  .detalhes-bottom-section {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;

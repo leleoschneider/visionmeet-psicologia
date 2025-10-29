@@ -2,9 +2,9 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FiltroSidebarComponent } from '../filtro-sidebar/filtro-sidebar';
 import { CardSupervisaoComponent } from '../../components/card-supervisao/card-supervisao';
-
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { FiltroDialogComponent } from '../dialogs/filtro-dialog/filtro-dialog';
 
 @Component({
   selector: 'app-minhas-supervisoes',
@@ -20,19 +20,22 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
   styleUrls: ['./minhas-supervisoes.css']
 })
 export class MinhasSupervisoesComponent {
-
   private dialog = inject(MatDialog);
 
   abrirModalFiltro(): void {
-    const dialogRef = this.dialog.open(FiltroSidebarComponent, {
-      width: '95vw',
+    const dialogRef = this.dialog.open(FiltroDialogComponent, {
+      width: '80vw',
       maxWidth: '500px',
       panelClass: 'filtro-dialog-container',
       autoFocus: false,
     });
 
-    dialogRef.afterClosed().subscribe((resultado: unknown) => {
-      console.log('O modal de filtro foi fechado', resultado);
+    dialogRef.afterClosed().subscribe(resultado => {
+      if (resultado && resultado.aplicou) {
+        console.log('Filtros aplicados!', resultado);
+      } else {
+        console.log('O modal de filtro foi cancelado.');
+      }
     });
   }
 
