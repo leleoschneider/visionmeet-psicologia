@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { CriarOfertaDialogComponent } from '../dialogs/criar-oferta-dialog/criar-oferta-dialog';
 import { FiltroSidebarComponent } from '../filtro-sidebar/filtro-sidebar';
 import { CardOfertaComponent } from '../../components/card-oferta/card-oferta';
@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { Firebase } from '../../services/firebase/firebase';
 import { collection, getDocs, getFirestore, Timestamp } from 'firebase/firestore';
+import { FiltroDialogComponent } from '../dialogs/filtro-dialog/filtro-dialog';
 
 
 @Component({
@@ -22,7 +23,8 @@ import { collection, getDocs, getFirestore, Timestamp } from 'firebase/firestore
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatIconModule
+    MatIconModule,
+    MatDialogModule
   ], 
   templateUrl: './pagina-ofertas.html',
   styleUrls: ['./pagina-ofertas.css']
@@ -84,6 +86,29 @@ export class PaginaOfertasComponent {
       } else {
         console.log('Criação de oferta foi cancelada.');
       }
+
+      
     });
   }
+  abrirModalFiltro(): void {
+  // A função open começa aqui...
+  const dialogRef = this.dialog.open(FiltroDialogComponent, {
+    width: '95vw',
+    maxWidth: '500px',
+    panelClass: 'filtro-dialog-container',
+    autoFocus: false,
+    // A propriedade 'position' que discutimos também pode ser adicionada aqui
+    position: { top: '24px' } 
+  }); // <--- O objeto de configuração fecha aqui, mas a expressão continua!
+
+  // Agora, encadeamos o .afterClosed() diretamente no dialogRef
+  dialogRef.afterClosed().subscribe(resultado => {
+    if (resultado && resultado.aplicou) {
+      console.log('Filtros aplicados!', resultado);
+      // Aqui você pode chamar uma função para refazer a busca de ofertas com os filtros
+    } else {
+      console.log('O modal de filtro foi cancelado.');
+    }
+  });
+}
 }
