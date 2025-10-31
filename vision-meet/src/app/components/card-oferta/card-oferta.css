@@ -13,7 +13,7 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   transition: box-shadow 0.3s ease;
   background-color: #FFF8F0;
-  
+  padding: 24px;
 }
 
 .oferta-card:hover {
@@ -32,6 +32,7 @@
   font-weight: 700;
   color: var(--primary-color);
   margin: 0 0 4px 0;
+  line-height: 1.3;
 }
 
 .tipo, .crp {
@@ -42,11 +43,16 @@
 
 .header-data {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
   font-size: 0.8rem; 
   color: var(--secondary-text-color);
-  white-space: nowrap; 
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.header-data mat-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .descricao {
@@ -117,4 +123,38 @@
   padding: 10px 20px;
   font-size: 0.9rem;
   transition: background-color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  mat-card-content {
+    padding: 8px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .descricao {
+    font-size: 0.9rem;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  
+  .autor-info {
+    justify-content: center;
+  }
+
+  .button-visualizar {
+    width: 100%;
+  }
 }
