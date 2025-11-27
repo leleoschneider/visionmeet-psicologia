@@ -1,0 +1,38 @@
+<mat-card class="oferta-card">
+  <mat-card-content>
+    <div class="card-header">
+      <div class="header-info">
+        <h2>{{ oferta.titulo }}</h2>
+        <p class="tipo">{{ oferta.tipo }}</p>
+        <p class="crp">{{ oferta.crp }}</p>
+      </div>
+      <div class="header-data">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ oferta.dataPublicacao }}</span>
+      </div>
+    </div>
+
+    <p class="descricao">{{ oferta.descricao }}</p>
+
+    <div class="tags-container">
+      @for (tag of oferta.tags; track tag) {
+        <span class="tag">{{ tag }}</span>
+      }
+    </div>
+
+    <hr class="divider">
+
+    <div class="card-footer">
+      <div class="autor-info">
+        <span class="autor-nome">{{ oferta.autorNome }}</span>
+        <div class="estrelas">
+          @for(estrela of getEstrelas(oferta.autorAvaliacao); track $index) {
+            <mat-icon [class.filled]="estrela === 1">star</mat-icon>
+          }
+        </div>
+      </div>
+      <button class="button-visualizar" mat-raised-button color="primary" [routerLink]="['/detalhe-oferta', oferta.id]" >VISUALIZAR</button>
+    </div>
+
+  </mat-card-content>
+</mat-card>

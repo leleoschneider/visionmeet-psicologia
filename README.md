@@ -1,93 +1,133 @@
-# visionmeet-projeto
+# Guia do Desenvolvedor - Projeto Vision Meet
 
+Este documento serve como guia técnico central para o desenvolvimento e manutenção da plataforma Vision Meet.
 
+---
 
-## Getting started
+## 1. Visão Geral do Projeto
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+O **Vision Meet** é uma aplicação web desenvolvida em **Angular** com **Firebase** como backend. O objetivo é criar um marketplace para conectar psicólogos a supervisores clínicos.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+-   **Frontend:** Single-Page Application (SPA) construída com Angular.
+-   **Backend:** Firebase (Authentication para usuários e Firestore para banco de dados).
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 2. Stack de Tecnologias
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/vsnmeet-group/visionmeet-projeto.git
-git branch -M main
-git push -uf origin main
-```
+-   **Framework Principal:** Angular 12+
+-   **Linguagem:** TypeScript 4+
+-   **Backend as a Service (BaaS):** Firebase
+    -   `@angular/fire` para integração.
+    -   **Authentication:** Gerenciamento de usuários (login, cadastro).
+    -   **Firestore:** Banco de dados NoSQL para perfis, ofertas de supervisão, etc.
+-   **Estilização:** CSS3 / SCSS
+-   **Gerenciador de Pacotes:** NPM
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.com/vsnmeet-group/visionmeet-projeto/-/settings/integrations)
+## 3. Configuração do Ambiente de Desenvolvimento
 
-## Collaborate with your team
+### Pré-requisitos
+-   Node.js (versão 14 ou superior)
+-   Angular CLI (`npm install -g @angular/cli`)
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Passos para Instalação
 
-## Test and Deploy
+1.  **Instale as dependências do projeto:**
+    ```bash
+    npm install
+    ```
 
-Use the built-in continuous integration in GitLab.
+2.  **Configure as variáveis de ambiente do Firebase:**
+    -   Este projeto precisa se conectar a um projeto Firebase para funcionar.
+    -   Acesse o arquivo `src/environments/environment.ts`.
+    -   Substitua o objeto `firebaseConfig` pelas credenciais do seu projeto Firebase.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+    ```typescript
+    // src/environments/environment.ts
+    export const environment = {
+      production: false,
+      firebaseConfig: {
+        apiKey: "COLE_SUA_API_KEY_AQUI",
+        authDomain: "COLE_SEU_AUTH_DOMAIN_AQUI",
+        projectId: "COLE_SEU_PROJECT_ID_AQUI",
+        storageBucket: "COLE_SEU_STORAGE_BUCKET_AQUI",
+        messagingSenderId: "COLE_SEU_MESSAGING_SENDER_ID_AQUI",
+        appId: "COLE_SEU_APP_ID_AQUI"
+      }
+    };
+    ```
+    > **Importante:** Faça o mesmo no arquivo `src/environments/environment.prod.ts` se for fazer o build de produção.
 
-***
+3.  **Inicie o servidor de desenvolvimento:**
+    ```bash
+    ng serve
+    ```
+    A aplicação estará disponível em `http://localhost:4200/`.
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 4. Estrutura do Projeto
 
-## Suggestions for a good README
+A estrutura de pastas principal segue as convenções do Angular:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+src/
+├── app/
+│ ├── components/ # Componentes reutilizáveis (botões, cards, etc.)
+│ ├── pages/ # Componentes de página (home, login, perfil)
+│ ├── services/ # Lógica de negócio e comunicação com Firebase
+│ │ ├── auth.service.ts
+│ │ └── firestore.service.ts
+│ ├── models/ # Interfaces e tipos de dados (User, Oferta)
+│ ├── guards/ # Guards de rota (ex: AuthGuard)
+│ └── app-routing.module.ts
+├── assets/ # Imagens, fontes e outros arquivos estáticos
+└── environments/ # Configurações de ambiente (Firebase)
 
-## Name
-Choose a self-explaining name for your project.
+code
+Code
+download
+content_copy
+expand_less
+### Principais Módulos e Serviços
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+-   **`AuthService`**: Responsável por toda a lógica de autenticação (login, cadastro, logout, verificação de usuário logado) com o Firebase Authentication.
+-   **`FirestoreService`**: Responsável por todas as operações de CRUD (Create, Read, Update, Delete) com o banco de dados Firestore (buscar perfis, criar ofertas, etc.).
+-   **`AuthGuard`**: Guardião de rotas que impede o acesso a páginas protegidas por usuários não autenticados.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 5. Scripts NPM
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+-   **`npm start` ou `ng serve`**: Inicia o servidor de desenvolvimento.
+-   **`npm run build` ou `ng build`**: Compila a aplicação para produção na pasta `dist/`.
+-   **`npm test` ou `ng test`**: Executa os testes unitários (Karma).
+-   **`npm run lint` ou `ng lint`**: Analisa o código em busca de erros de estilo.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+---
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 6. Backend (Firebase)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Coleções no Firestore
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+As principais coleções no banco de dados são:
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+-   `users`: Armazena os dados de perfil de todos os usuários (Psicólogos e Supervisores). O ID do documento é o mesmo `uid` do Firebase Auth.
+-   `ofertas-supervisao`: Armazena todas as ofertas de supervisão criadas pelos Supervisores.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Regras de Segurança
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+As regras de segurança do Firestore devem ser configuradas para garantir que:
+-   Um usuário só possa editar o seu próprio perfil.
+-   Apenas usuários autenticados possam ler dados da plataforma.
+-   Apenas Supervisores possam criar ou editar `ofertas-supervisao`.
 
-## License
-For open source projects, say how it is licensed.
+---
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 7. Próximos Passos e Melhorias (TODO)
+
+-   [ ] Implementar um sistema de chat em tempo real (ex: usando Firestore).
+-   [ ] Integrar um gateway de pagamento para transações na plataforma.
+-   [ ] Refatorar o sistema de avaliação para ser mais robusto.
+-   [ ] Criar testes unitários para os principais serviços (`AuthService`, `FirestoreService`).

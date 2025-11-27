@@ -1,0 +1,20 @@
+<div class="page-container">
+  <aside class="sidebar">
+    <filtro-sidebar></filtro-sidebar>
+  </aside>
+  <main class="main-content">
+  
+    <button class="mobile-filter-trigger" (click)="abrirModalFiltro()">
+      <mat-icon>filter_list</mat-icon>
+      <span>Filtrar</span>
+    </button>
+
+    <div class="title-container">
+      <h1 class="page-title">Minhas Supervisões</h1>
+    </div>
+
+    <div class="supervisoes-list">
+      <app-card-supervisao *ngFor="let supervisao of supervisoes" [supervisao]="supervisao"></app-card-supervisao>
+    </div>
+  </main>
+</div>

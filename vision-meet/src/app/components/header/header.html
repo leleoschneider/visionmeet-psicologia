@@ -1,0 +1,40 @@
+<div class="header-container">
+  <mat-toolbar class="header-toolbar">
+    <div class="header-logo">
+      <a routerLink="/">
+        <img class="imagem-logo" src="./assets/images/logovisionmeetbranco.png" alt="Vision Meet Logo">
+      </a>
+    </div>
+    
+    <nav class="header-links desktop-links">
+      @if (usuarioLogado){
+        <a routerLink="/perfil-usuario">Perfil</a>
+        <a routerLink="/pagina-ofertas">Ofertas</a>
+        <a routerLink="/minhas-supervisoes" routerLinkActive="active-link">Supervisão</a>
+        <a routerLink="/sobre-nos" routerLinkActive="active-link">Sobre Nós</a>
+        <a routerLink="/suporte" routerLinkActive="active-link">Suporte</a>
+        <a class="logout-button" *ngIf="usuarioLogado" (click)="OpenModalLogout()">Sair</a>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active-link">Login</a>
+        <a routerLink="/tipo-perfil" routerLinkActive="active-link">Cadastro</a>
+        <a routerLink="/sobre-nos" routerLinkActive="active-link">Sobre Nós</a>
+        <a routerLink="/suporte" routerLinkActive="active-link">Suporte</a>
+
+      }
+    </nav>
+
+    <button mat-icon-button (click)="toggleMenu()" class="menu-button">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  @if (isMenuOpen) {
+    <div class="mobile-menu">
+      <a routerLink="/login" routerLinkActive="active-link" (click)="toggleMenu()">LOGIN</a>
+      <a routerLink="/tipo-perfil" routerLinkActive="active-link" (click)="toggleMenu()">CADASTRO</a>
+      <a routerLink="/minhas-supervisoes" routerLinkActive="active-link" (click)="toggleMenu()">SUPERVISÃO</a>
+      <a routerLink="/sobre-nos" routerLinkActive="active-link" (click)="toggleMenu()">SOBRE NÓS</a>
+      <a routerLink="/suporte" routerLinkActive="active-link" (click)="toggleMenu()">SUPORTE</a>
+    </div>
+  }
+</div>

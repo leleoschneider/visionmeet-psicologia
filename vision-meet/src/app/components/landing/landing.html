@@ -1,0 +1,97 @@
+<section class="hero-section">
+  <div class="hero-content">
+    <img src="assets/images/logovisionmeet.png" alt="Vision Meet Logo" class="logo">
+    <h1>Supervisão em psicologia de maneira prática e acessível!</h1>
+    
+<div class="search-container">
+  <input type="text" placeholder="Supervisor...">
+
+  <button mat-flat-button class="search-button" aria-label="Buscar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+  </button>
+</div>
+    <p class="search-hint">Pesquisar por <a href="#">profissionais</a>.</p>
+  </div>
+</section>
+
+<section class="professionals-section">
+  <h2>Conheça nossos profissionais!</h2>
+  <p class="subtitle">Inicie a sua jornada de autoconhecimento com o VISION MEET.</p>
+
+  <div class="cards-container">
+    @for(oferta of paginatedOfertas; track oferta.id) {
+      <card-landing [oferta]="oferta"></card-landing>
+    }
+  </div>
+
+  <div class="pagination-container">
+    <nav class="pagination-controls">
+      <button mat-icon-button (click)="previousPage()" [disabled]="currentPage === 1">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      @for(page of pages; track page) {
+        <button 
+          mat-mini-fab 
+          [class.active]="currentPage === page"
+          (click)="goToPage(page)">
+          {{ page }}
+        </button>
+      }
+
+      <button mat-icon-button (click)="nextPage()" [disabled]="currentPage === totalPages">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </nav>
+
+    <a href="#" class="see-more-link">
+      Saiba mais <mat-icon>arrow_forward</mat-icon>
+    </a>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <h2>Planos sob medida para supervisores!</h2>
+  <p class="subtitle">Escolha o plano que melhor se adapta ao seu momento profissional.</p>
+  <planos-assinatura></planos-assinatura>
+</section>
+
+<section class="how-it-works-section">
+  <h2>Para começar, é fácil demais:</h2>
+  <p class="subtitle">Basta seguir o passo-a-passo.</p>
+
+  <div class="steps-container">
+    <div class="step-card">
+      <img src="assets/icons/add-user.png" alt="Ícone de criar conta">
+      <p>Crie uma conta</p>
+    </div>
+    <div class="step-card">
+      <img src="assets/icons/offer.png" alt="Ícone de fazer oferta">
+      <p>Faça a sua oferta</p>
+    </div>
+    <div class="step-card">
+      <img src="assets/icons/hired.png" alt="Ícone de ser contratado">
+      <p>Espere ser contratado</p>
+    </div>
+    <div class="step-card">
+      <img src="assets/icons/idea.png" alt="Ícone de começar a supervisão">
+      <p>Comece a supervisão</p>
+    </div>
+  </div>
+</section>
+
+    
+<section class="final-cta-section">
+  <img src="assets/images/mulhersorrindo.png" alt="Pessoas colaborando em um projeto" class="cta-image">
+
+ 
+  <div class="cta-content">
+    <h2>AGORA, é só aproveitar o VISION MEET!</h2>
+    <button mat-flat-button class="cta-button" routerLink="/cadastro-inicial">Cadastro</button>
+  </div>
+</section>
+
+  
