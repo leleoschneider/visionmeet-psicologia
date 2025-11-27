@@ -24,10 +24,12 @@
         <span>Publicado em {{ supervisao.dataCriacao | date:'MMMM, yyyy' }}</span>
       </p>
     </div>
+
     <div class="description-card">
       <h2>Sobre a supervisão</h2>
       <p>{{ supervisao.sobreSupervisao }}</p>
     </div>
+
     <div class="vagas-section">
       <h2>VAGAS DISPONÍVEIS: {{ 5- supervisao.vagasOcupadas }}/{{ supervisao.vagasTotais }}</h2>
       <div class="vagas-container">
@@ -39,6 +41,7 @@
         </div>
       </div>
     </div>
+
     <div class="details-section">
       <p class="inscricoes-info">
         <mat-icon>watch_later</mat-icon>
@@ -75,9 +78,10 @@
         </div>
       </div>
     </div>
+
     <div class="cta-section">
-        <button *ngIf="inscritoIndex === null" class="inscrever-button" (click)="inscrever()">INSCREVA-SE</button>
-        <button *ngIf="inscritoIndex !== null" class="inscrever-button" (click)="sairDaSala()">SAIR DA SALA</button>
+      <button *ngIf="inscritoIndex === null" class="inscrever-button" (click)="inscrever()">INSCREVA-SE</button>
+      <button *ngIf="inscritoIndex !== null" class="inscrever-button" (click)="sairDaSala()">SAIR DA SALA</button>
     </div>
 
   </main>

@@ -1,3 +1,12 @@
+body, html {
+  overflow-x: hidden;
+}
+
+:host {
+  display: block;
+  overflow-x: hidden;
+}
+
 .container {
   display: flex;
   flex-direction: column;
@@ -214,6 +223,7 @@
   font-weight: 700;
   color: #2a2f4c;
   margin-bottom: 0.5rem;
+  white-space: nowrap; 
 }
 
 .section-subtitle {
@@ -313,4 +323,15 @@
     width: 100%;
     margin-top: 3rem;
   }
+
+  .section-title {
+    font-size: 2.3rem;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .story-section {
+  padding: 1.5rem 1.5rem;
+  border-radius: 50px;
+}
 }
