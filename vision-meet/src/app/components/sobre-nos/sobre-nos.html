@@ -1,0 +1,130 @@
+
+<div class="main-container">
+<main class="about-us-container">
+  <section class="hero-section" appAnimateOnScroll>
+    <div class="hero-content">
+      <p class="kicker">SOBRE NÓS</p>
+      <h1 class="headline">
+        Impulsionando sua jornada profissional através da 
+        <span class="highlight">supervisão</span>.
+      </h1>
+      <p class="sub-headline">
+        O Vision Meet é mais do que uma plataforma: é uma comunidade dedicada ao aprimoramento contínuo da prática psicológica no Brasil. 
+        Nascemos para derrubar barreiras e criar pontes entre psicólogos e supervisores experientes, promovendo um ambiente seguro, ético 
+        e acessível para o desenvolvimento profissional.
+      </p>
+    </div>
+    <div class="hero-image-wrapper">
+      <div class="background-shape"></div>
+      <div class="dots-pattern"></div>
+      <img 
+        src="assets/images/logovisionmeetbranco.png" 
+        alt="Pessoa trabalhando em um escritório moderno"
+      >
+    </div>
+  </section>
+
+  <section class="team-section" appAnimateOnScroll>
+    <div class="container-title">
+      <h2 class="section-title">Nossa Equipe</h2>
+      <p class="section-subtitle">As pessoas por trás da nossa missão.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-profile" *ngFor="let member of teamMembers">
+        <img 
+          [src]="member.imageUrl" 
+          [alt]="'Foto de ' + member.name" 
+          class="profile-image"
+        >
+        
+        <div class="profile-info">
+          <h3 class="profile-name">{{ member.name }}</h3>
+          <p class="profile-role">{{ member.role }}</p>
+        </div>
+
+        <div class="profile-socials">
+          <a 
+            [href]="member.linkedin" 
+            target="_blank" 
+            *ngIf="member.linkedin" 
+            class="icon-link" 
+            aria-label="LinkedIn profile"
+          >
+            <img 
+              src="assets/icons/linkedin.svg" 
+              alt="LinkedIn Icon" 
+              class="social-icon"
+            >
+          </a>
+          <a 
+            [href]="member.gitlab" 
+            target="_blank" 
+            *ngIf="member.gitlab" 
+            class="icon-link" 
+            aria-label="GitLab profile"
+          >
+            <img 
+              src="assets/icons/gitlab.svg" 
+              alt="GitLab Icon" 
+              class="social-icon"
+            >
+          </a>
+          <a 
+            [href]="member.email" 
+            *ngIf="member.email" 
+            class="icon-link" 
+            aria-label="Send email"
+          >
+            <img 
+              src="assets/icons/mail.svg" 
+              alt="Email Icon" 
+              class="social-icon"
+            >
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section" appAnimateOnScroll>
+    <h2 class="section-title">A História do Vision Meet</h2>
+    <br>
+    <div class="story-content">
+      <p>
+        O início da carreira em psicologia é uma fase repleta de descobertas, aprendizados e também de grandes desafios. 
+        Depois de anos de estudo e dedicação à teoria, chega o momento de dar os primeiros passos na prática clínica — e 
+        é natural que surjam dúvidas, inseguranças e a necessidade de orientação especializada.
+      </p>
+      <p>
+        Nesse processo, a supervisão clínica desempenha um papel fundamental: ela oferece suporte, direcionamento e 
+        segurança para que o psicólogo em formação ou recém-formado possa aprimorar suas habilidades, discutir casos 
+        de forma ética e desenvolver a confiança necessária para sua atuação profissional.
+      </p>
+      <p>
+        No entanto, encontrar supervisores qualificados, alinhados à sua abordagem teórica e acessíveis geograficamente 
+        nem sempre é fácil. Muitas vezes, a falta de opções, os custos elevados ou a distância acabam se tornando barreiras 
+        para o desenvolvimento de novos profissionais.
+      </p>
+      <p>
+        Foi ao reconhecer essa necessidade que nasceu o Vision Meet: uma solução digital criada para democratizar o acesso 
+        à supervisão clínica de qualidade. Nossa plataforma conecta psicólogos a supervisores experientes de diversas abordagens, 
+        proporcionando encontros online seguros, acessíveis e enriquecedores.
+      </p>   
+      <p>
+        Aqui, acreditamos que nenhum profissional deve se sentir sozinho em sua trajetória. Queremos ser o elo que aproxima, 
+        fortalece e inspira a prática clínica em todo o Brasil.
+      </p>
+      <p>
+        Nossa missão é clara: 
+        <b>facilitar e democratizar o acesso à supervisão clínica de excelência</b>, promovendo o desenvolvimento contínuo, 
+        a prática ética e o fortalecimento da saúde mental na sociedade.
+      </p>
+      <p>
+        No Vision Meet, cada encontro é uma oportunidade de crescimento — para você, para sua carreira e para todos aqueles 
+        que serão beneficiados pelo seu trabalho como psicólogo.
+      </p>
+    </div>
+  </section>
+</main>
+</div>

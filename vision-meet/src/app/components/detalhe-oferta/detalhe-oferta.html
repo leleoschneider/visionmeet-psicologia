@@ -1,0 +1,88 @@
+<div *ngIf="supervisao" class="page-wrapper">
+  <main class="content-main">
+
+    <section class="supervisor-card">
+      <div class="supervisor-visuals">
+        <img class="supervisor-photo" [src]="supervisao.supervisor.foto" [alt]="supervisao.supervisor.nome">
+        <div class="rating-stars">
+          <mat-icon *ngFor="let i of [].constructor(supervisao.supervisor.estrelas)">star</mat-icon>
+          <mat-icon *ngFor="let i of [].constructor(5 - supervisao.supervisor.estrelas)">star_outline</mat-icon>
+        </div>
+      </div>
+      <div class="supervisor-details">
+        <h2>{{ supervisao.supervisor.nome }}</h2>
+        <p class="cargo">{{ supervisao.supervisor.cargo }}</p>
+        <p class="crp">CRP: {{ supervisao.supervisor.crp }}</p>
+        <p class="linha-teorica">Linha teórica: <strong>{{ supervisao.supervisor.linhaTeorica }}</strong></p>
+      </div>
+    </section>
+
+    <div class="offer-title">
+      <h1>{{ supervisao.titulo }}</h1>
+      <p class="meta-info">
+        <mat-icon>schedule</mat-icon>
+        <span>Publicado em {{ supervisao.dataCriacao | date:'MMMM, yyyy' }}</span>
+      </p>
+    </div>
+
+    <div class="description-card">
+      <h2>Sobre a supervisão</h2>
+      <p>{{ supervisao.sobreSupervisao }}</p>
+    </div>
+
+    <div class="vagas-section">
+      <h2>VAGAS DISPONÍVEIS: {{ 5- supervisao.vagasOcupadas }}/{{ supervisao.vagasTotais }}</h2>
+      <div class="vagas-container">
+        <div *ngFor="let vaga of supervisao.vagasArray; let index" class="vaga-item">
+          <div class="vaga-avatar" [class.ocupado]="vaga.img.includes('ocupado')">
+            <img [src]="vaga.img" [alt]="vaga.alt">
+          </div>
+          <p>{{ vaga.alt }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-section">
+      <p class="inscricoes-info">
+        <mat-icon>watch_later</mat-icon>
+        Inscrições abertas até: {{ supervisao.dataInscricaoFim | date:'HH:mm \'de\' dd/MM/yyyy' }}
+      </p>
+      <div class="details-grid">
+        <div class="detail-item">
+          <mat-icon>calendar_month</mat-icon>
+          <div class="detail-text">
+            <strong>DATA:</strong>
+            <span>{{ supervisao.data | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+        <div class="detail-item">
+          <mat-icon>schedule</mat-icon>
+          <div class="detail-text">
+            <strong>HORA:</strong>
+            <span>{{ supervisao.horario }}</span>
+          </div>
+        </div>
+        <div class="detail-item">
+          <mat-icon>location_on</mat-icon>
+          <div class="detail-text">
+            <strong>ENDEREÇO:</strong>
+            <span>{{ supervisao.endereco }}</span>
+          </div>
+        </div>
+        <div class="detail-item">
+          <mat-icon>hourglass_empty</mat-icon>
+          <div class="detail-text">
+            <strong>FREQUÊNCIA:</strong>
+            <span>{{ supervisao.frequencia }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <button *ngIf="inscritoIndex === null" class="inscrever-button" (click)="inscrever()">INSCREVA-SE</button>
+      <button *ngIf="inscritoIndex !== null" class="inscrever-button" (click)="sairDaSala()">SAIR DA SALA</button>
+    </div>
+
+  </main>
+</div>

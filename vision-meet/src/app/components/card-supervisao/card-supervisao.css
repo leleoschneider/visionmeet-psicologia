@@ -1,0 +1,254 @@
+:host {
+  display: block;
+}
+
+.card-supervisao {
+  background-color: #FFF8F0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(42, 58, 100, 0.08);
+  display: flex;
+  align-items: stretch;
+  padding: 24px;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-supervisao:hover {
+  box-shadow: 0 8px 20px rgba(42, 58, 100, 0.12);
+}
+
+.card-supervisao-supervisor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+  width: 200px;
+  padding: 12px;
+}
+.supervisor-foto { 
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.supervisor-nome {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0b204c;
+  margin: 0 0 4px 0;
+}
+
+.supervisor-cargo {
+  margin: 0 0 8px 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.supervisor-estrelas {
+  color: #FFC107;
+  margin-bottom: 8px;
+}
+
+.supervisor-crp {
+  font-size: 0.8rem;
+  color: #777;
+  margin: 0;
+}
+
+.card-supervisao-detalhes {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding-left: 24px;
+  min-width: 0;
+}
+.detalhes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  gap: 16px;
+}
+.detalhes-titulo {
+  font-size: 1.6rem;
+  font-weight: 700; 
+  color: #0b204c;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.detalhes-subtitulo {
+  font-size: 1rem;
+  color: #666;
+  margin: 4px 0 0;
+}
+
+.badge {
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.badge--inscrito {
+  background-color: #3f51b5;
+}
+
+.badge--disponivel {
+  background-color: #43A047;
+}
+
+.detalhes-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding-top: 5px;
+}
+
+.secao-titulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #888;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0 0 16px 0; 
+}
+
+.participantes-list {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.participante {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 60px;
+}
+.participante-foto {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+.participante-nome {
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 1.2;
+}
+
+.content-divider {
+  height: 1px;
+  background-color: #E0D8CC;
+  margin: 16px 0;
+}
+
+.detalhes-bottom-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.agenda-info {
+  display: flex;
+  gap: 24px;
+}
+.info-com-icone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #333;
+}
+.info-com-icone mat-icon {
+  font-size: 20px;
+  color: #555;
+}
+
+.visualizar-button {
+  background-color: #0b204c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+  flex-shrink: 0;
+}
+.visualizar-button:hover {
+  background-color: #1a3a75;
+}
+
+@media (max-width: 1170px) {
+  .participantes-list,
+  .agenda-info {
+    flex-wrap: wrap;
+  }
+
+  .card-supervisao-supervisor {
+    width: 160px;
+    padding-right: 16px;
+  }
+  .supervisor-foto {
+    width: 100px;
+    height: 100px;
+  }
+  .card-supervisao-detalhes {
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-supervisao {
+    flex-direction: column;
+    padding: 16px;
+  }
+  
+  .card-supervisao-supervisor {
+    width: 100%;
+    padding-right: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E0D8CC;
+    margin-bottom: 16px;
+  }
+
+  .card-supervisao-detalhes {
+    padding-left: 0;
+  }
+  
+  .detalhes-header {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .participantes-list {
+    justify-content: flex-start;
+  }
+
+  .detalhes-bottom-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .agenda-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .visualizar-button {
+    width: 100%;
+  }
+}

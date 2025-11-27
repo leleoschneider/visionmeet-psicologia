@@ -1,0 +1,17 @@
+<div class="confirm-dialog">
+  
+  <div class="icon-container">
+    <mat-icon color="primary">logout</mat-icon>
+  </div>
+
+  <h2 mat-dialog-title>Encerrar Sessão?</h2>
+  <div mat-dialog-content>
+    <p>Você será desconectado da sua conta Vision Meet.</p>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button class="button-cancelar" mat-stroked-button (click)="onCancelar()">Cancelar</button>
+    <button class="button-sair" mat-flat-button color="primary" (click)="Desconectar()">Sair</button>
+  </div>
+
+</div>

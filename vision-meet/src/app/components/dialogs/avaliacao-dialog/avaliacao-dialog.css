@@ -1,0 +1,123 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 800px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.input-text{
+    width: 95%;
+    font-size: 18px;
+}
+.titulo{
+    color: #0b204c;
+    font-size: 28px;
+}
+.modal-body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.x{
+    background-color: #0b204c;
+    color: white;
+    border-radius: 4px;
+}
+.desc{
+    font-size: 22px;
+}
+.qual{
+    font-size: 22px;
+    text-align: start;
+}
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+.left{
+    max-width: 150px;
+    max-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+.avatar{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+}
+.dados{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+.motivo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 95%;
+}
+.detalhes{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 360px;
+    width: 95%;
+
+}
+.text-input{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.modal-footer {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  width: 100%;
+  justify-content: end;
+}
+.select{
+    width: 95%;
+}
+button.confirm {
+  background: #0b204c;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+.cancelar{
+    background: #545252;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}

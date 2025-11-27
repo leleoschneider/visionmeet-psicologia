@@ -1,0 +1,32 @@
+<div class="page-container">
+
+  <aside class="sidebar">
+    <filtro-sidebar></filtro-sidebar>
+    <button class="button-criar-oferta" mat-raised-button color="primary" (click)="abrirModalCriarOferta()">
+      CRIAR UMA OFERTA
+    </button>
+  </aside>
+
+
+  <main class="main-content">
+    
+    <button class="mobile-filter-trigger" (click)="abrirModalFiltro()">
+      <mat-icon>filter_list</mat-icon>
+      <span>Filtrar</span>
+    </button>
+
+    <div class="search-bar-container">
+       <mat-form-field appearance="outline" class="search-input">
+        <input matInput placeholder="Buscar Psicólogo...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="ofertas-list">
+      @for (oferta of ofertas; track [oferta.id]) {
+        <app-card-oferta [oferta]="oferta"></app-card-oferta>
+      }
+    </div>
+  </main>
+</div>
+

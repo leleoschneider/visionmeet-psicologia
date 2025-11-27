@@ -1,0 +1,135 @@
+<div class="modal-header">
+  <img class="form-logo" [src]="'./assets/images/logovisionmeet.png'" alt="Logo VisionMeet">
+  <h2 mat-dialog-title>Criar Nova Oferta de Supervisão</h2>
+</div>
+
+<mat-dialog-content class="modal-content">
+  <form [formGroup]="ofertaForm" class="form-container">
+
+    <div class="full-width-section">
+      <mat-form-field appearance="outline">
+        <mat-label>Título da Oferta</mat-label>
+        <input matInput formControlName="titulo" placeholder="Ex: Supervisão em TCC" />
+        <mat-error *ngIf="ofertaForm.get('titulo')?.invalid && ofertaForm.get('titulo')?.touched">
+          O título deve ter pelo menos 5 caracteres
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput formControlName="descricao" rows="4" placeholder="Explique em detalhes sua supervisão..."></textarea>
+        <mat-error *ngIf="ofertaForm.get('descricao')?.invalid && ofertaForm.get('descricao')?.touched">
+          A descrição deve ter pelo menos 20 caracteres
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="modal-grid">
+
+      <div class="grid-column">
+
+        <div class="form-section">
+          <h3 class="section-title">Abordagem Teórica</h3>
+          <mat-form-field appearance="outline">
+            <mat-label>Linha Principal</mat-label>
+            <mat-select formControlName="lnTeoricaPrincipal">
+              <mat-option *ngFor="let item of abordagensTeoricas" [value]="item">{{ item }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-section" formGroupName="publicoAlvo">
+          <h3 class="section-title">Público Alvo</h3>
+          <div class="options-container vertical">
+            <mat-checkbox formControlName="recemFormados">Recém-formados</mat-checkbox>
+            <mat-checkbox formControlName="comExperiencia">Com experiência</mat-checkbox>
+            <mat-checkbox formControlName="mudancaDeArea">Mudança de área</mat-checkbox>
+            <mat-checkbox formControlName="especialistas">Especialistas</mat-checkbox>
+            <mat-checkbox formControlName="outros">Outros</mat-checkbox>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid-column">
+
+        <div class="form-section">
+          <h3 class="section-title">Formato e Participantes</h3>
+          <mat-radio-group formControlName="formatoSupervisao" class="options-container">
+            <mat-radio-button value="individual">Individual</mat-radio-button>
+            <mat-radio-button value="grupo">Grupo</mat-radio-button>
+          </mat-radio-group>
+          <div class="participant-fields" formGroupName="participantes">
+            <mat-form-field appearance="outline">
+              <mat-label>Mín.</mat-label>
+              <input matInput type="number" formControlName="min" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Máx.</mat-label>
+              <input matInput type="number" formControlName="max" />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="form-section" formGroupName="modalidade">
+          <h3 class="section-title">Modalidade</h3>
+          <div class="options-container vertical">
+            <mat-checkbox formControlName="online">Online</mat-checkbox>
+            <mat-checkbox formControlName="presencial">Presencial</mat-checkbox>
+            <mat-checkbox formControlName="hibrido">Híbrido</mat-checkbox>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="full-width-section" formGroupName="localizacao">
+        <h3 class="section-title">Localização (para Presencial/Híbrido)</h3>
+        <div class="location-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>CEP</mat-label>
+              <input matInput formControlName="cep" placeholder="12345-678" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Cidade/Estado</mat-label>
+              <input matInput formControlName="cidadeEstado" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="span-two">
+              <mat-label>Endereço</mat-label>
+              <input matInput formControlName="endereco" />
+            </mat-form-field>
+        </div>
+    </div>
+
+    <div class="modal-grid">
+      <div class="grid-column">
+        <div class="form-section" formGroupName="plataformas">
+          <h3 class="section-title">Plataformas Online</h3>
+          <div class="options-container vertical">
+            <mat-checkbox formControlName="teams">Teams</mat-checkbox>
+            <mat-checkbox formControlName="googleMeet">Google Meet</mat-checkbox>
+            <mat-checkbox formControlName="zoom">Zoom</mat-checkbox>
+          </div>
+        </div>
+      </div>
+      <div class="grid-column">
+        <div class="form-section" formGroupName="formasPagamento">
+          <h3 class="section-title">Formas de Pagamento</h3>
+          <div class="options-container vertical">
+            <mat-checkbox formControlName="pix">Pix</mat-checkbox>
+            <mat-checkbox formControlName="cartaoCredito">Cartão de Crédito</mat-checkbox>
+            <mat-checkbox formControlName="mercadoPago">Mercado Pago</mat-checkbox>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="modal-actions">
+  <button class="button-cancelar" mat-stroked-button (click)="onCancelar()">Cancelar</button>
+  <button class="button-criar" routerLink="pagina-pagamento" mat-flat-button color="primary" (click)="onSalvar()" [disabled]="ofertaForm.invalid">
+    Pagamento
+  </button>
+</mat-dialog-actions>

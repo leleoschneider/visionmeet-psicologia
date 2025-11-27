@@ -1,0 +1,8 @@
+mat-dialog-content {
+  padding: 0 !important;
+    max-height: none !important;
+}
+
+mat-dialog-actions {
+  background-color: #FFF8F0;
+}
